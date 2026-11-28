@@ -8,6 +8,8 @@ import {
   getInsightUrl,
   getRelatedInsights,
   insights,
+  parseInlineLinks,
+  stripInlineLinks,
   type Insight,
   type InsightSection,
 } from "@/lib/insights"
@@ -74,7 +76,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         card: "summary_large_image",
         title: `${topic.seoTitle} | SmartCore`,
         description: topic.seoDescription,
-        images: ["/twitter-image"],
       },
     }
   }
@@ -104,12 +105,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       publishedTime: insight.publishedAt,
       modifiedTime: insight.updatedAt,
       authors: [author.url],
+      section: insight.category,
+      tags: insight.keywords.slice(0, 6),
     },
     twitter: {
       card: "summary_large_image",
       title: `${insight.seoTitle} | SmartCore`,
       description: insight.seoDescription,
-      images: ["/twitter-image"],
     },
   }
 }
@@ -262,7 +264,9 @@ export default async function InsightArticlePage({ params }: PageProps) {
                   {insight.faq.map((item) => (
                     <div key={item.question} className="py-5">
                       <h3 className="text-lg font-medium">{item.question}</h3>
-                      <p className="mt-2 text-sm leading-6 text-foreground/68">{item.answer}</p>
+                      <p className="mt-2 text-sm leading-6 text-foreground/68">
+                        <InlineText text={item.answer} />
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -325,8 +329,8 @@ export default async function InsightArticlePage({ params }: PageProps) {
                 <p className="font-mono text-[11px] uppercase tracking-normal text-foreground/45">Primary topic</p>
                 <p className="mt-2 text-sm leading-6 text-foreground/78">{insight.targetQuery}</p>
                 <div className="my-5 h-px bg-foreground/10" />
-                <p className="font-mono text-[11px] uppercase tracking-normal text-foreground/45">Search intent</p>
-                <p className="mt-2 text-sm leading-6 text-foreground/70">{insight.searchIntent}</p>
+                <p className="font-mono text-[11px] uppercase tracking-normal text-foreground/45">Last reviewed</p>
+                <p className="mt-2 text-sm leading-6 text-foreground/70">{formatDate(insight.updatedAt)}</p>
                 {insight.outcome && (
                   <>
                     <div className="my-5 h-px bg-foreground/10" />
@@ -517,7 +521,7 @@ function InsightTopicPage({ topic }: { topic: InsightTopic }) {
                   <p className="mt-4 text-sm leading-6 text-foreground/65">{topicInsight.seoDescription}</p>
                 </div>
                 <div className="mt-8 flex items-center justify-between gap-4">
-                  <span className="font-mono text-[11px] text-foreground/45">{topicInsight.searchIntent}</span>
+                  <span className="font-mono text-[11px] text-foreground/45">{topicInsight.readingTime}</span>
                   <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </div>
               </Link>
@@ -554,6 +558,26 @@ function InsightTopicPage({ topic }: { topic: InsightTopic }) {
   )
 }
 
+function InlineText({ text }: { text: string }) {
+  return (
+    <>
+      {parseInlineLinks(text).map((segment, index) =>
+        segment.href ? (
+          <Link
+            key={`${segment.href}-${index}`}
+            href={segment.href}
+            className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+          >
+            {segment.text}
+          </Link>
+        ) : (
+          <span key={index}>{segment.text}</span>
+        ),
+      )}
+    </>
+  )
+}
+
 function ArticleSection({ section }: { section: InsightSection }) {
   return (
     <section>
@@ -561,7 +585,7 @@ function ArticleSection({ section }: { section: InsightSection }) {
       <div className="mt-5 space-y-5">
         {section.paragraphs.map((paragraph) => (
           <p key={paragraph} className="text-base leading-8 text-foreground/72">
-            {paragraph}
+            <InlineText text={paragraph} />
           </p>
         ))}
       </div>
@@ -571,7 +595,9 @@ function ArticleSection({ section }: { section: InsightSection }) {
           {section.bullets.map((bullet) => (
             <div key={bullet} className="flex gap-3 border-l border-foreground/15 pl-4">
               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1275d8]" />
-              <p className="text-sm leading-6 text-foreground/70">{bullet}</p>
+              <p className="text-sm leading-6 text-foreground/70">
+                <InlineText text={bullet} />
+              </p>
             </div>
           ))}
         </div>
@@ -612,8 +638,14 @@ function buildArticleJsonLd(insight: Insight, articleUrl: string) {
     "@context": "https://schema.org",
     "@type": "Article",
     "@id": `${articleUrl}#article`,
+    url: articleUrl,
     headline: insight.title,
     description: insight.seoDescription,
+    image: [`${articleUrl}/opengraph-image`],
+    articleSection: insight.category,
+    isPartOf: {
+      "@id": `${siteConfig.url}/#website`,
+    },
     articleBody: getArticlePlainText(insight),
     wordCount: getArticlePlainText(insight).split(/\s+/).filter(Boolean).length,
     keywords: insight.keywords,
@@ -672,37 +704,31 @@ function buildFaqJsonLd(insight: Insight, articleUrl: string) {
       name: item.question,
       acceptedAnswer: {
         "@type": "Answer",
-        text: item.answer,
+        text: stripInlineLinks(item.answer),
       },
     })),
   }
 }
 
 function buildBreadcrumbJsonLd(insight: Insight, articleUrl: string) {
+  const primaryTopic = getTopicsForInsight(insight.slug)[0]
+  const trail = [
+    { name: "Home", item: siteConfig.url },
+    { name: "Insights", item: `${siteConfig.url}/insights` },
+    ...(primaryTopic ? [{ name: primaryTopic.title, item: getInsightTopicUrl(primaryTopic.slug) }] : []),
+    { name: insight.title, item: articleUrl },
+  ]
+
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "@id": `${articleUrl}#breadcrumb`,
-    itemListElement: [
-      {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: siteConfig.url,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Insights",
-        item: `${siteConfig.url}/insights`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: insight.title,
-        item: articleUrl,
-      },
-    ],
+    itemListElement: trail.map((entry, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: entry.name,
+      item: entry.item,
+    })),
   }
 }
 

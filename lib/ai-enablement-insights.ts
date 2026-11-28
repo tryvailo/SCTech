@@ -59,7 +59,7 @@ export const aiEnablementInsights: Insight[] = [
   {
     slug: "what-is-ai-enablement",
     title: "What Is AI Enablement? From Experiments to an Operating Capability",
-    seoTitle: "What Is AI Enablement? A Practical Operating Model",
+    seoTitle: "What Is AI Enablement? A Practical Guide",
     description:
       "A practical definition of AI enablement, the capabilities it includes, and how to turn disconnected pilots into governed, adopted workflows.",
     seoDescription:
@@ -78,6 +78,8 @@ export const aiEnablementInsights: Insight[] = [
       "enterprise AI adoption",
       "AI operating model",
       "AI center of excellence",
+      "AI transformation",
+      "AI enablement framework",
     ],
     summary:
       "AI enablement is the organisational capability that connects business priorities, safe technology use, delivery, adoption, and measurable outcomes. It is what turns isolated AI experiments into repeatable ways of working that teams can own.",
@@ -105,7 +107,7 @@ export const aiEnablementInsights: Insight[] = [
         heading: "Why organisations need AI enablement",
         paragraphs: [
           "Most organisations do not lack AI ideas. They lack a reliable way to decide which ideas deserve investment, what evidence is required, who approves risk, who owns the workflow after launch, and how value will be measured.",
-          "This creates a familiar pattern: employees use tools informally, several teams run overlapping pilots, security and legal teams intervene late, and leadership sees activity without a credible portfolio of outcomes. AI enablement replaces that pattern with an operating loop.",
+          "This creates a familiar pattern: employees use tools informally, several teams run overlapping pilots, security and legal teams intervene late, and leadership sees activity without a credible portfolio of outcomes. AI enablement replaces that pattern with an operating loop. When that loop starts changing how work is done across functions, it becomes an [AI transformation roadmap](/insights/ai-transformation-roadmap).",
           "The UK Government's 2026 AI adoption guidance describes the practical challenge in similar terms: firms need to integrate AI into workflows, systems, and products while establishing clear guardrails, vendor expectations, and data controls.",
         ],
       },
@@ -128,11 +130,11 @@ export const aiEnablementInsights: Insight[] = [
       {
         heading: "The six capabilities in a practical AI enablement model",
         paragraphs: [
-          "A useful enablement function does not need to begin as a permanent department. It needs six capabilities with named owners and simple artefacts that can mature over time.",
+          "A useful enablement function does not need to begin as a permanent department. It needs six capabilities with named owners and simple artefacts that can mature over time. Teams usually build them in the order described in the [AI adoption framework](/insights/ai-adoption-framework).",
         ],
         bullets: [
           "Use-case intake: capture the business problem, users, current process, constraints, expected value, and accountable sponsor.",
-          "Prioritisation: score value, feasibility, data readiness, adoption effort, time to evidence, and downside risk.",
+          "Prioritisation: score value, feasibility, data readiness, adoption effort, time to evidence, and downside risk (see [AI use case prioritization](/insights/ai-use-case-prioritization)).",
           "Proportionate governance: classify use cases by consequence and attach the minimum controls required for each tier.",
           "Product and workflow delivery: redesign the operating process around the AI task, human review, exceptions, and downstream ownership.",
           "Adoption and capability: provide role-based guidance, champions, office hours, feedback routes, and manager reinforcement.",
@@ -172,7 +174,7 @@ export const aiEnablementInsights: Insight[] = [
       {
         heading: "When an interim enablement model fits",
         paragraphs: [
-          "An interim model fits when leadership needs one accountable lead but the work spans strategy, product, automation, data, governance, and adoption. A coordinated team can provide those capabilities for the cost envelope of a senior hire while keeping one commercial and delivery owner.",
+          "An interim model fits when leadership needs one accountable lead but the work spans strategy, product, automation, data, governance, and adoption. The options are compared in [fractional AI officer vs interim head of AI](/insights/fractional-ai-officer-vs-interim-head-of-ai), and SmartCore offers both as [fractional AI leadership](/#ai-leadership). A coordinated team can provide those capabilities for the cost envelope of a senior hire while keeping one commercial and delivery owner.",
           "It is a poor fit when the real requirement is frontier-model research, a permanent platform engineering function, or an undefined request to 'do AI'. In those cases, a specialist hire or a narrower technical supplier is more honest.",
         ],
       },
@@ -208,16 +210,16 @@ export const aiEnablementInsights: Insight[] = [
       sources.nistRmf,
     ],
     related: [
+      "ai-transformation-roadmap",
+      "ai-adoption-framework",
       "ai-readiness-assessment",
       "ai-governance-framework-for-adoption",
-      "ai-workflow-automation-examples",
-      "ai-automation-consulting-tool-or-custom-workflow",
     ],
   },
   {
     slug: "ai-readiness-assessment",
     title: "AI Readiness Assessment: A Practical Scorecard Before You Invest",
-    seoTitle: "AI Readiness Assessment: Practical Business Scorecard",
+    seoTitle: "AI Readiness Assessment: A Business Scorecard",
     description:
       "A seven-dimension AI readiness assessment for finding viable use cases, exposing blockers, and defining the next 90 days of work.",
     seoDescription:
@@ -235,6 +237,7 @@ export const aiEnablementInsights: Insight[] = [
       "AI readiness checklist",
       "AI implementation consulting",
       "AI use case prioritisation",
+      "AI readiness",
     ],
     summary:
       "An AI readiness assessment should produce a prioritised action plan, not a maturity label. Score the organisation and individual use cases across value, workflow clarity, data, risk, technology, people, and ownership, then fund only the work that can reach credible evidence.",
@@ -264,7 +267,7 @@ export const aiEnablementInsights: Insight[] = [
         heading: "Start with business readiness, not model readiness",
         paragraphs: [
           "AI readiness is often reduced to data platforms and technical skills. Those matter, but they do not prove that a workflow should change or that anyone will own the result. Begin with the business problem, current baseline, decision rights, users, and acceptable failure modes.",
-          "Microsoft's AI adoption planning guidance similarly connects skills, resources, use-case prioritisation, proof of concept, and responsible AI. The assessment should therefore test the whole delivery system rather than one technology layer.",
+          "Microsoft's AI adoption planning guidance similarly connects skills, resources, use-case prioritisation, proof of concept, and responsible AI. The assessment should therefore test the whole delivery system rather than one technology layer. Organisational readiness answers 'can we do this?'; the [AI adoption framework](/insights/ai-adoption-framework) then tracks how far each team has actually moved.",
         ],
       },
       {
@@ -288,7 +291,7 @@ export const aiEnablementInsights: Insight[] = [
       {
         heading: "How to score individual use cases",
         paragraphs: [
-          "Use-case selection needs a second score because organisational readiness is not evenly distributed. A customer-support summarisation workflow and an automated credit decision can exist in the same company but require very different evidence and controls.",
+          "Use-case selection needs a second score because organisational readiness is not evenly distributed. A step-by-step version is in [how to prioritise AI use cases](/insights/ai-use-case-prioritization). A customer-support summarisation workflow and an automated credit decision can exist in the same company but require very different evidence and controls.",
         ],
         bullets: [
           "Value: frequency, labour or delay removed, customer impact, strategic relevance, and measurability.",
@@ -365,10 +368,10 @@ export const aiEnablementInsights: Insight[] = [
     ],
     sources: [sources.microsoftPlan, sources.microsoftStrategy, sources.ukAdoptionPlan, sources.nistRmf, sources.icoAi],
     related: [
+      "ai-use-case-prioritization",
       "what-is-ai-enablement",
-      "ai-governance-framework-for-adoption",
+      "ai-adoption-framework",
       "how-to-know-if-a-workflow-is-worth-automating",
-      "ai-workflow-automation-examples",
     ],
   },
   {
@@ -419,7 +422,7 @@ export const aiEnablementInsights: Insight[] = [
         heading: "What an AI governance framework is",
         paragraphs: [
           "An AI governance framework is the set of decision rights, processes, controls, and evidence used to direct and oversee AI across its lifecycle. NIST organises AI risk management around four connected functions: Govern, Map, Measure, and Manage. The framework is voluntary and designed for organisations that build, deploy, or use AI systems.",
-          "For an operating team, the important translation is simple: know what AI is being used, understand the context and consequence, test what matters, assign ownership, and respond when performance or conditions change.",
+          "For an operating team, the important translation is simple: know what AI is being used, understand the context and consequence, test what matters, assign ownership, and respond when performance or conditions change. Governance is one workstream in a wider [AI transformation roadmap](/insights/ai-transformation-roadmap), not a separate project.",
         ],
       },
       {
@@ -467,7 +470,7 @@ export const aiEnablementInsights: Insight[] = [
       {
         heading: "Connect governance to adoption",
         paragraphs: [
-          "Governance supports adoption when employees can understand the approved path and receive a timely answer. Publish examples, decision trees, tool guidance, short templates, office hours, and a service-level expectation for reviews.",
+          "Governance supports adoption when employees can understand the approved path and receive a timely answer. Publish examples, decision trees, tool guidance, short templates, office hours, and a service-level expectation for reviews. Champions and a short weekly team slot, described in the [AI adoption framework](/insights/ai-adoption-framework), are the easiest way to keep that guidance alive.",
           "The UK Government's human-centred framework separates adoption into Adopt, Sustain, and Optimise. That is a useful reminder that launch approval is not the end: people need continued support, feedback, and improvement after the first rollout.",
         ],
       },
@@ -524,10 +527,10 @@ export const aiEnablementInsights: Insight[] = [
     ],
     sources: [sources.nistRmf, sources.nistCore, sources.icoAi, sources.ukAdoptionPlan, sources.ukPeopleFactor],
     related: [
+      "ai-adoption-framework",
       "what-is-ai-enablement",
       "ai-readiness-assessment",
       "content-fact-checking-automation",
-      "how-to-know-if-a-workflow-is-worth-automating",
     ],
   },
   {
@@ -537,11 +540,11 @@ export const aiEnablementInsights: Insight[] = [
     description:
       "A practical comparison of fractional AI leadership, interim appointments, full-time hiring, and consultancy delivery for mid-market organisations.",
     seoDescription:
-      "Compare a fractional AI officer, interim Head of AI, full-time hire, and AI consultancy by mandate, cost shape, accountability, delivery capacity, and handover.",
+      "Compare a fractional AI officer, an interim head of AI, a full-time hire and an AI consultancy by mandate, accountability, delivery capacity and handover.",
     category: "Guide",
     readingTime: "10 min read",
     publishedAt: "2026-08-19",
-    updatedAt: "2026-08-19",
+    updatedAt: "2026-11-28",
     targetQuery: "fractional AI officer",
     searchIntent: "Commercial Investigation",
     keywords: [
@@ -551,6 +554,8 @@ export const aiEnablementInsights: Insight[] = [
       "AI enablement consultant",
       "AI transformation lead",
       "head of AI contract",
+      "fractional head of AI",
+      "fractional AI leadership",
     ],
     summary:
       "Choose a fractional AI officer when the organisation needs recurring senior judgement but not a full-time executive. Choose an interim Head of AI for a time-bound leadership mandate, a full-time hire for permanent organisational ownership, and a consultancy for a defined work package with multidisciplinary delivery.",
@@ -591,8 +596,8 @@ export const aiEnablementInsights: Insight[] = [
       {
         heading: "What current market signals show",
         paragraphs: [
-          "The UK contract market is real but still specialised. IT Jobs Watch reported a £750 median daily rate for Head of AI contract vacancies in the six months to 31 July 2026, with the upper quartile above £1,100. The Institute of Interim Management reported a £907 average across the wider interim market in 2026, with private-sector rates above £1,000 for the first time.",
-          "These figures are market signals rather than a guaranteed rate for a particular consultant. Sector knowledge, executive credibility, delivery evidence, onsite requirements, IR35 status, and the ability to own outcomes materially affect price.",
+          "The UK market for contract and interim AI leadership is real but still specialised. IT Jobs Watch tracks a steady flow of Head of AI contract vacancies, and the Institute of Interim Management's 2026 survey shows continued demand for interim leaders across the private sector. Both sources are worth checking for current rate benchmarks before you set a budget.",
+          "Market benchmarks are signals, not a guaranteed figure for a particular person. Sector knowledge, executive credibility, delivery evidence, onsite requirements, IR35 status and the ability to own outcomes all affect the commercial terms. For companies that are not ready for a full appointment, a fixed-scope [AI Opportunity Sprint](/#ai-leadership) or a [12-month AI transformation roadmap](/insights/ai-transformation-roadmap) with fractional ownership is often the lower-risk start.",
         ],
       },
       {
@@ -657,10 +662,10 @@ export const aiEnablementInsights: Insight[] = [
     ],
     sources: [sources.iim2026, sources.itJobsWatchHeadAi, sources.ukAdoptionResearch, sources.microsoftPlan],
     related: [
+      "ai-transformation-roadmap",
       "what-is-ai-enablement",
-      "ai-readiness-assessment",
       "ai-governance-framework-for-adoption",
-      "customer-service-automation-with-ai",
+      "ai-readiness-assessment",
     ],
   },
   {
@@ -670,11 +675,11 @@ export const aiEnablementInsights: Insight[] = [
     description:
       "A practical guide to customer-service automation across ticket triage, agent assistance, QA, knowledge gaps, escalation, and Voice of Customer intelligence.",
     seoDescription:
-      "Learn how to automate customer service beyond chatbots using ticket classification, agent assistance, QA, knowledge-gap detection, escalation, and Voice of Customer analytics.",
+      "Automate customer service beyond the chatbot: ticket triage, agent assist, QA of every conversation, knowledge gaps and feedback analysis, with human review.",
     category: "Guide",
-    readingTime: "12 min read",
+    readingTime: "14 min read",
     publishedAt: "2026-08-19",
-    updatedAt: "2026-08-19",
+    updatedAt: "2026-11-28",
     targetQuery: "customer service automation",
     searchIntent: "Commercial Investigation",
     keywords: [
@@ -686,6 +691,8 @@ export const aiEnablementInsights: Insight[] = [
       "customer experience automation",
       "voice of customer analytics",
       "support QA automation",
+      "ticket triage automation",
+      "Zendesk AI automation",
     ],
     summary:
       "The strongest customer-service automation programmes do not begin with full autonomous resolution. They begin with measurable support workflows such as classification, routing, agent assistance, QA coverage, knowledge-gap detection, escalation, and evidence-backed Voice of Customer analysis.",
@@ -748,9 +755,26 @@ export const aiEnablementInsights: Insight[] = [
         ],
       },
       {
+        heading: "What a customer support automation workflow looks like",
+        paragraphs: [
+          "Most support automation does not need a new platform. It connects the helpdesk the team already uses, an orchestration layer, a language model and the channels where people already work. A typical setup for a team on Zendesk looks like this.",
+        ],
+        table: {
+          columns: ["Step", "What happens", "Who checks it"],
+          rows: [
+            ["Intake", "A new ticket or chat arrives in Zendesk and triggers an n8n workflow", "No check needed"],
+            ["Preparation", "Personal data the model does not need is removed; customer history and order data are attached", "Rules, logged"],
+            ["Classification", "An LLM labels intent, product, urgency, language and risk, with a confidence score", "Low-confidence labels go to a person"],
+            ["Assistance", "The model drafts a reply using only approved help-centre articles and policies, with links", "The agent edits and sends"],
+            ["Routing", "The ticket is tagged and assigned; risky topics always go to a senior queue", "Queue owner"],
+            ["Insight", "A weekly Slack summary lists new issue types, rising topics and knowledge gaps", "Support lead"],
+          ],
+        },
+      },
+      {
         heading: "How to choose the first pilot",
         paragraphs: [
-          "Choose a workflow with sufficient volume, accessible historical examples, a known reviewer, a manual fallback, and a business metric that can change within six to ten weeks.",
+          "Choose a workflow with sufficient volume, accessible historical examples, a known reviewer, a manual fallback, and a business metric that can change within six to ten weeks. If several candidates compete, score them with an [AI use case prioritization](/insights/ai-use-case-prioritization) method first.",
         ],
         table: {
           columns: ["Check", "Good signal", "Warning"],
@@ -762,6 +786,19 @@ export const aiEnablementInsights: Insight[] = [
             ["Measurement", "Baseline for time, quality, repeat contact, or escalation", "Success defined as number of AI outputs"],
           ],
         },
+      },
+      {
+        heading: "A six-week customer service automation pilot",
+        paragraphs: [
+          "A focused pilot can show a measured result in about six weeks if the workflow, data access and owner are agreed up front. It starts with a [workflow audit](/#how-it-works) and runs on real tickets with human review throughout.",
+        ],
+        bullets: [
+          "Week 1: agree the workflow and success metric, export a representative sample of resolved tickets, record the baseline.",
+          "Week 2: build the evaluation set with the QA lead, including edge cases and escalations.",
+          "Weeks 3 and 4: build the workflow in shadow mode, where AI labels and drafts are produced but not used, and compare them with what agents did.",
+          "Week 5: switch on agent-assist for one queue, with every output reviewed.",
+          "Week 6: compare results with the baseline and decide whether to scale, adjust or stop.",
+        ],
       },
       {
         heading: "Metrics that prevent false success",
@@ -780,7 +817,7 @@ export const aiEnablementInsights: Insight[] = [
       {
         heading: "Where Review Intelligence fits",
         paragraphs: [
-          "Public reviews are a useful customer signal but rarely the whole operational picture. Their value increases when themes can be compared with ticket reasons, chat transcripts, surveys, product releases, and escalation history.",
+          "Public reviews are a useful customer signal but rarely the whole operational picture (see [AI review analysis](/insights/review-intelligence-automation)). Their value increases when themes can be compared with ticket reasons, chat transcripts, surveys, product releases, and escalation history.",
           "A broader Voice of Customer workflow can preserve the original evidence, classify themes consistently, flag sample limitations, and route findings to CX, product, support, and leadership owners. This turns review automation from a reporting exercise into part of an operating system.",
         ],
       },
@@ -802,6 +839,11 @@ export const aiEnablementInsights: Insight[] = [
           "Use a representative set of real interactions with accepted outcomes, edge cases, escalation examples, and reviewer decisions. Track both operational measures and errors such as unsupported answers, incorrect routing, and missed risk signals.",
       },
       {
+        question: "Which tools are used for customer support automation?",
+        answer:
+          "Usually the existing helpdesk, such as Zendesk, an orchestration tool such as n8n, one or more LLMs, and Slack or email for summaries and alerts. Building on the current helpdesk avoids a migration and keeps agents in the tool they know.",
+      },
+      {
         question: "Can Trustpilot reviews be combined with customer-support data?",
         answer:
           "Yes. Reviews, tickets, chats, calls, and surveys can be normalised into a shared taxonomy while retaining source links and confidence. Access rights, retention, personal data, and platform terms must be handled appropriately.",
@@ -809,10 +851,10 @@ export const aiEnablementInsights: Insight[] = [
     ],
     sources: [sources.nberSupport, sources.mckinseyStateAi, sources.ukAdoptionResearch, sources.icoAi],
     related: [
+      "ai-use-case-prioritization",
       "review-intelligence-automation",
-      "ai-workflow-automation-examples",
       "how-to-know-if-a-workflow-is-worth-automating",
-      "what-is-ai-enablement",
+      "ai-workflow-automation-examples",
     ],
   },
 ]

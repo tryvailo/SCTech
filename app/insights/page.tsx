@@ -6,13 +6,17 @@ import { insightTopics } from "@/lib/insight-topics"
 import { siteConfig } from "@/lib/seo"
 
 const pageDescription =
-  "Practical guides on AI enablement, adoption, governance, and workflow automation for US and UK operations teams."
+  "Practical guides on AI transformation, AI adoption, AI enablement, governance and AI workflow automation for UK and US operations teams."
 
 export const metadata: Metadata = {
-  title: "AI Enablement and Workflow Automation Insights",
+  title: "AI Transformation and Workflow Automation Guides",
   description: pageDescription,
   keywords: [
     "AI workflow automation",
+    "AI transformation",
+    "AI transformation roadmap",
+    "AI adoption framework",
+    "AI use case prioritization",
     "AI enablement",
     "AI readiness assessment",
     "AI governance framework",
@@ -33,14 +37,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "/insights",
-    title: "AI Enablement and Workflow Automation Insights | SmartCore",
+    title: "AI Transformation and Workflow Automation Guides | SmartCore",
     description: pageDescription,
     siteName: siteConfig.name,
     locale: "en_GB",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Enablement and Workflow Automation Insights | SmartCore",
+    title: "AI Transformation and Workflow Automation Guides | SmartCore",
     description: pageDescription,
     images: ["/twitter-image"],
   },
@@ -74,7 +78,7 @@ const readerPaths = [
     eyebrow: "Set direction",
     title: "Build an AI programme worth funding",
     description: "Clarify readiness, priorities, controls, and ownership before expanding disconnected experiments.",
-    slugs: ["what-is-ai-enablement", "ai-readiness-assessment", "ai-governance-framework-for-adoption"],
+    slugs: ["ai-transformation-roadmap", "ai-adoption-framework", "ai-use-case-prioritization"],
   },
   {
     eyebrow: "Choose a delivery path",
@@ -91,9 +95,9 @@ const readerPaths = [
     title: "Start with a measurable operating problem",
     description: "Find repeatable work where speed, quality, capacity, or decision-making can improve within weeks.",
     slugs: [
+      "what-is-ai-workflow-automation",
       "customer-service-automation-with-ai",
       "how-to-know-if-a-workflow-is-worth-automating",
-      "ai-workflow-automation-examples",
     ],
   },
 ]
@@ -104,7 +108,7 @@ const implementationExampleSlugs = [
   "document-processing-data-extraction-automation",
   "product-data-cleanup-automation",
   "market-competitor-monitoring-automation",
-  "content-fact-checking-automation",
+  "reporting-coordination-automation",
 ]
 
 export default function InsightsPage() {

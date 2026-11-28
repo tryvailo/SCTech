@@ -3,7 +3,18 @@ import { insights, getInsightUrl } from "@/lib/insights"
 import { insightTopics, getInsightTopicUrl } from "@/lib/insight-topics"
 import { siteConfig } from "@/lib/seo"
 
+function getLatestInsightDate(): Date {
+  const latest = insights
+    .map((insight) => insight.updatedAt)
+    .sort()
+    .at(-1)
+
+  return latest ? new Date(`${latest}T00:00:00Z`) : new Date()
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
+  const latestInsightDate = getLatestInsightDate()
+
   return [
     {
       url: siteConfig.url,
@@ -13,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteConfig.url}/insights`,
-      lastModified: new Date(),
+      lastModified: latestInsightDate,
       changeFrequency: "weekly",
       priority: 0.8,
     },
@@ -25,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: siteConfig.experts.alexTryvailo.url,
-      lastModified: new Date("2026-08-11T00:00:00Z"),
+      lastModified: new Date(`${siteConfig.experts.alexTryvailo.profileUpdatedAt}T00:00:00Z`),
       changeFrequency: "monthly",
       priority: 0.55,
     },

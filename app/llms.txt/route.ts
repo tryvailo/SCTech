@@ -13,11 +13,16 @@ export function GET() {
   const priorityInsights = insights
     .filter((insight) =>
       [
+        "ai-transformation-roadmap",
+        "ai-adoption-framework",
+        "ai-use-case-prioritization",
         "what-is-ai-enablement",
         "fractional-ai-officer-vs-interim-head-of-ai",
         "ai-readiness-assessment",
         "ai-governance-framework-for-adoption",
         "customer-service-automation-with-ai",
+        "what-is-ai-workflow-automation",
+        "reporting-coordination-automation",
         "ai-workflow-automation-examples",
         "ai-workflow-automation-tools",
         "zapier-make-n8n-vs-custom-ai-automation",
@@ -49,15 +54,22 @@ Sectors: e-commerce and marketplaces, B2B SaaS, retail tech, and document-heavy 
 ## Core Pages
 
 - [Home](${siteConfig.url}/): AI workflow automation (audit, pilot, run), plus fractional or interim AI leadership.
-- [Insights](${siteConfig.url}/insights): Practical guides for AI enablement, readiness, adoption, governance, workflow automation, document processing, product data enrichment, and market monitoring.
+- [Insights](${siteConfig.url}/insights): Practical guides for AI transformation roadmaps, AI adoption frameworks, use-case prioritization, AI enablement, readiness, governance, workflow automation (support, documents, product data, reporting) and market monitoring.
 - [Contact](${siteConfig.url}/#contact): Discuss a workflow to automate or fractional or interim AI leadership.
 - [Privacy Notice](${siteConfig.url}/privacy): How enquiry data is handled.
-- [Alex Tryvailo, PhD](${siteConfig.experts.alexTryvailo.url}): SmartCore author and AI Enablement Lead for AI adoption, governance, workflow automation, LLM evaluation, and data quality. LinkedIn: ${siteConfig.experts.alexTryvailo.linkedin}
+- [Alex Tryvailo, PhD](${siteConfig.experts.alexTryvailo.url}): SmartCore author and AI enablement lead for AI transformation, adoption, governance, workflow automation, LLM evaluation and data quality. LinkedIn: ${siteConfig.experts.alexTryvailo.linkedin}
 - [RSS Feed](${siteConfig.url}/feed.xml): Latest SmartCore insights.
 
 ## Topic Hubs
 
 ${topicHubs}
+
+## Methodology in Brief
+
+- AI transformation runs on two tracks: a central track that automates the few cross-system workflows big enough to matter, and a team enablement track that helps each team remove its own friction with approved tools.
+- The first 90 days aim for one measured workflow in production; months 4 to 12 scale by function and transfer ownership to named internal leads.
+- Use cases are scored on frequency and pain, value, feasibility, risk, ownership and time to evidence, then pressure-tested with five questions (function, contradiction, resources, separation, complexity check) before anything is built.
+- Adoption is measured by reused workflows and redesigned processes, not licences or training attendance.
 
 ## Priority Resources
 

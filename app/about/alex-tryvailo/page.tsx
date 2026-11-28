@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight, ExternalLink, Linkedin } from "lucide-react"
 import { insights } from "@/lib/insights"
+import { insightTopics } from "@/lib/insight-topics"
 import { siteConfig } from "@/lib/seo"
 
 const alex = siteConfig.experts.alexTryvailo
@@ -9,7 +10,7 @@ const alex = siteConfig.experts.alexTryvailo
 export const metadata: Metadata = {
   title: "Alex Tryvailo, PhD",
   description:
-    "Alex Tryvailo, PhD writes and reviews SmartCore guidance on AI enablement, adoption, governance, workflow automation, and LLM evaluation.",
+    "Alex Tryvailo, PhD writes and reviews SmartCore guidance on AI transformation, AI enablement, adoption, governance, workflow automation and LLM evaluation.",
   alternates: {
     canonical: "/about/alex-tryvailo",
   },
@@ -32,6 +33,13 @@ export const metadata: Metadata = {
 }
 
 const authoredInsights = insights
+
+const editorialStandards = [
+  "Articles describe methods SmartCore uses in AI enablement and workflow automation work. They do not name clients or publish confidential client data.",
+  "External facts and statistics are linked to their original or primary source in the references of each article. Where a study has a small sample, the article says so.",
+  "No vendor pays for placement. Tools such as n8n, Slack, Zendesk and LLM providers are named because they are used in practice, not as endorsements.",
+  "Each article shows the date it was last reviewed. Articles are revisited when tools, regulation or practice change.",
+]
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -124,7 +132,30 @@ export default function AlexTryvailoPage() {
           </aside>
 
           <div>
-            <h2 className="text-3xl font-light tracking-normal">SmartCore articles by Alex</h2>
+            <h2 className="text-3xl font-light tracking-normal">How these guides are written</h2>
+            <div className="mt-6 grid gap-3">
+              {editorialStandards.map((standard) => (
+                <div key={standard} className="flex gap-3 border-l border-foreground/15 pl-4">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1275d8]" />
+                  <p className="text-sm leading-6 text-foreground/70">{standard}</p>
+                </div>
+              ))}
+            </div>
+
+            <h2 className="mt-12 text-3xl font-light tracking-normal">Topics Alex covers</h2>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {insightTopics.map((topic) => (
+                <Link
+                  key={topic.slug}
+                  href={`/insights/${topic.slug}`}
+                  className="rounded-full border border-foreground/12 px-3 py-1.5 text-sm text-foreground/75 transition-colors hover:border-foreground/30 hover:text-foreground"
+                >
+                  {topic.title}
+                </Link>
+              ))}
+            </div>
+
+            <h2 className="mt-12 text-3xl font-light tracking-normal">SmartCore articles by Alex</h2>
             <div className="mt-6 grid gap-4">
               {authoredInsights.map((insight) => (
                 <Link

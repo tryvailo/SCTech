@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
     default: siteConfig.title,
-    template: `%s | ${siteConfig.shortName}`,
+    template: "%s | SmartCore",
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,

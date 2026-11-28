@@ -27,50 +27,60 @@ export interface InsightTopic {
 export const insightTopics: InsightTopic[] = [
   {
     slug: "ai-enablement",
-    title: "AI Enablement",
-    seoTitle: "AI Enablement: Adoption, Governance and Delivery",
+    title: "AI Enablement and Transformation",
+    seoTitle: "AI Enablement and AI Transformation Guides",
     description:
-      "Practical guidance for moving from scattered AI experiments to prioritised use cases, proportionate governance, adoption, and measurable delivery.",
+      "Practical guidance for moving from scattered AI experiments to a roadmap, prioritised use cases, proportionate governance, adoption and measurable delivery.",
     seoDescription:
-      "Explore AI enablement, readiness assessment, adoption strategy, governance frameworks, operating models, and delivery controls for US and UK organisations.",
+      "Guides to AI enablement, AI transformation roadmaps, AI adoption frameworks, use-case prioritization, readiness, governance and fractional AI leadership.",
     eyebrow: "Topic hub",
-    targetQuery: "AI enablement",
+    targetQuery: "AI enablement and transformation",
     keywords: [
+      "AI enablement",
+      "AI transformation",
+      "AI transformation roadmap",
+      "AI adoption framework",
+      "AI maturity model",
+      "AI use case prioritization",
       "AI readiness assessment",
-      "AI adoption strategy",
       "AI governance framework",
-      "AI implementation consulting",
       "AI operating model",
-      "enterprise AI adoption",
     ],
-    updatedAt: "2026-08-19",
+    updatedAt: "2026-11-28",
     category: "Topic Hub",
     primaryCta: "Discuss an Enablement Programme",
     intro: [
-      "AI enablement is the operating capability that turns AI interest into repeatable business outcomes. It connects strategy, use-case selection, governance, delivery, adoption, and measurement rather than treating each pilot as an isolated technology project.",
-      "Use this hub to assess readiness, create practical guardrails, choose a first portfolio of use cases, and decide what the organisation should own after an initial enablement programme.",
+      "AI enablement is the operating capability that turns AI interest into repeatable business outcomes. AI transformation is what happens when that capability changes how work is actually done, one workflow at a time.",
+      "Use this hub to plan a 12-month roadmap, place teams on an adoption maturity model, choose and pressure-test use cases, set practical guardrails and decide who should own AI after the first programme.",
     ],
     fit: [
-      "Organisations with several AI experiments but no shared intake, prioritisation, governance, or measurement model.",
+      "Mid-sized organisations with several AI experiments but no shared roadmap, intake, prioritisation, governance or measurement.",
       "Business and operations leaders who need usable workflows, not a research-heavy machine-learning programme.",
-      "Teams that need an interim enablement lead plus access to automation, product, data, and change-delivery capability.",
+      "Companies that need a fractional or interim AI lead plus access to automation, product, data and change-delivery capability.",
     ],
     decisionQuestions: [
-      "Which business problems are valuable, feasible, and safe enough to address first?",
-      "What minimum guardrails let teams move quickly without creating unmanaged data, legal, or operational risk?",
-      "Who owns use-case intake, delivery, adoption, measurement, and continuous improvement after the first programme?",
+      "Which business problems are valuable, feasible and safe enough to address first?",
+      "What minimum guardrails let teams move quickly without unmanaged data, legal or operational risk?",
+      "Who owns use-case intake, delivery, adoption, measurement and continuous improvement after the first programme?",
     ],
     articleSlugs: [
       "what-is-ai-enablement",
-      "fractional-ai-officer-vs-interim-head-of-ai",
+      "ai-transformation-roadmap",
+      "ai-adoption-framework",
+      "ai-use-case-prioritization",
       "ai-readiness-assessment",
       "ai-governance-framework-for-adoption",
+      "fractional-ai-officer-vs-interim-head-of-ai",
       "customer-service-automation-with-ai",
-      "ai-workflow-automation-examples",
       "how-to-know-if-a-workflow-is-worth-automating",
-      "ai-automation-consulting-tool-or-custom-workflow",
+      "ai-workflow-automation-examples",
     ],
     nextSteps: [
+      {
+        label: "Plan the first 12 months",
+        detail: "Sequence a 90-day start, two delivery tracks and the operating model that keeps AI work owned.",
+        href: "/insights/ai-transformation-roadmap",
+      },
       {
         label: "Choose the engagement model",
         detail: "Compare fractional leadership, an interim appointment, a permanent hire, and a defined consultancy mandate.",
@@ -101,18 +111,18 @@ export const insightTopics: InsightTopic[] = [
   {
     slug: "ai-workflow-automation",
     title: "AI Workflow Automation",
-    seoTitle: "AI Workflow Automation Hub",
+    seoTitle: "AI Workflow Automation: Guides and Examples",
     description:
       "Guides, examples, buying questions, and implementation controls for teams evaluating AI workflow automation.",
     seoDescription:
-      "Explore AI automation services, workflow automation tools, examples, consulting options, assessment checklists, and implementation controls for operations teams.",
+      "AI workflow automation guides for operations teams: definitions, examples, support and reporting automation, tools, services, checklists and review controls.",
     eyebrow: "Topic hub",
     targetQuery: "AI workflow automation",
-    updatedAt: "2026-08-11",
+    updatedAt: "2026-11-28",
     category: "Topic Hub",
     primaryCta: "Assess One Workflow",
     intro: [
-      "AI workflow automation is strongest when a team starts with one recurring operational loop, not a broad AI transformation idea.",
+      "AI workflow automation is strongest when a team starts with one recurring operational loop, such as support triage, document intake, product data or a weekly report, and measures it against a baseline.",
       "Use this hub to compare AI automation services, workflow automation tools, consultants, custom workflows, review controls, and first-pilot criteria before choosing a build path.",
     ],
     fit: [
@@ -126,9 +136,10 @@ export const insightTopics: InsightTopic[] = [
       "Where should human review, evidence, and monitoring sit in the operating loop?",
     ],
     articleSlugs: [
+      "what-is-ai-workflow-automation",
       "ai-workflow-automation-examples",
       "customer-service-automation-with-ai",
-      "what-is-ai-workflow-automation",
+      "reporting-coordination-automation",
       "how-to-know-if-a-workflow-is-worth-automating",
       "ai-workflow-automation-tools",
       "zapier-make-n8n-vs-custom-ai-automation",
@@ -138,6 +149,11 @@ export const insightTopics: InsightTopic[] = [
       "ai-automation-consultant-us-uk-operations-teams",
     ],
     nextSteps: [
+      {
+        label: "Understand the basics",
+        detail: "How AI workflow automation differs from rule-based automation and AI agents, and how a controlled workflow runs.",
+        href: "/insights/what-is-ai-workflow-automation",
+      },
       {
         label: "Start with examples",
         detail: "Scan repeatable workflow patterns before picking a tool or vendor.",
