@@ -90,6 +90,12 @@ const jsonLd = {
       legalName: siteConfig.name,
       alternateName: siteConfig.shortName,
       url: siteConfig.url,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteConfig.url}/logo.png`,
+        width: 512,
+        height: 512,
+      },
       email: siteConfig.email,
       description: siteConfig.description,
       address: {
@@ -183,24 +189,6 @@ const jsonLd = {
       description: siteConfig.description,
       publisher: {
         "@id": `${siteConfig.url}/#organization`,
-      },
-      inLanguage: "en-GB",
-    },
-    {
-      "@type": "WebPage",
-      "@id": `${siteConfig.url}/#webpage`,
-      url: siteConfig.url,
-      name: siteConfig.title,
-      description: siteConfig.description,
-      isPartOf: {
-        "@id": `${siteConfig.url}/#website`,
-      },
-      about: {
-        "@id": `${siteConfig.url}/#organization`,
-      },
-      primaryImageOfPage: {
-        "@type": "ImageObject",
-        url: `${siteConfig.url}/opengraph-image`,
       },
       inLanguage: "en-GB",
     },

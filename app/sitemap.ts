@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: siteConfig.url,
-      lastModified: new Date(),
+      lastModified: new Date(`${siteConfig.homeUpdatedAt}T00:00:00Z`),
       changeFrequency: "monthly",
       priority: 1,
     },

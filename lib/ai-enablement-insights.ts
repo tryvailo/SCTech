@@ -82,11 +82,8 @@ export const aiEnablementInsights: Insight[] = [
       "AI enablement",
       "AI enablement strategy",
       "AI enablement programme",
-      "AI adoption",
       "enterprise AI adoption",
-      "AI operating model",
       "AI center of excellence",
-      "AI transformation",
       "AI enablement framework",
     ],
     summary:
@@ -247,7 +244,6 @@ export const aiEnablementInsights: Insight[] = [
       "AI adoption readiness",
       "AI readiness checklist",
       "AI implementation consulting",
-      "AI use case prioritisation",
       "AI readiness",
     ],
     summary:

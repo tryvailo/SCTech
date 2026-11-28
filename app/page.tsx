@@ -4,6 +4,7 @@ import Link from "next/link"
 import { Shader, ChromaFlow, Swirl } from "shaders/react"
 import { CustomCursor } from "@/components/custom-cursor"
 import { GrainOverlay } from "@/components/grain-overlay"
+import { HomeJsonLd } from "@/components/home-json-ld"
 import { AutomationSection } from "@/components/sections/automation-section"
 import { LeadershipSection } from "@/components/sections/leadership-section"
 import { HowWeWorkSection } from "@/components/sections/how-we-work-section"
@@ -190,6 +191,7 @@ export default function Home() {
 
   return (
     <main className="relative h-[100dvh] w-full overflow-hidden bg-background">
+      <HomeJsonLd />
       <CustomCursor />
       <GrainOverlay />
 

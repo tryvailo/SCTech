@@ -16,6 +16,7 @@ import {
 import {
   getInsightTopic,
   getInsightTopicUrl,
+  getPrimaryTopicForInsight,
   getTopicInsights,
   getTopicsForInsight,
   insightTopics,
@@ -53,16 +54,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {
       title: topic.seoTitle,
       description: topic.seoDescription,
-      keywords: [
-        topic.targetQuery,
-        ...(topic.keywords ?? []),
-        "AI workflow automation",
-        "workflow automation consulting",
-        "AI automation consulting",
-        "custom workflow automation",
-      ],
+      keywords: [topic.targetQuery, ...(topic.keywords ?? [])],
       alternates: {
         canonical: `/insights/${topic.slug}`,
+        types: {
+          "application/rss+xml": "/feed.xml",
+        },
       },
       openGraph: {
         type: "website",
@@ -94,6 +91,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     creator: author.name,
     alternates: {
       canonical: `/insights/${insight.slug}`,
+      types: {
+        "application/rss+xml": "/feed.xml",
+      },
     },
     openGraph: {
       type: "article",
@@ -134,6 +134,7 @@ export default async function InsightArticlePage({ params }: PageProps) {
   const articleUrl = getInsightUrl(insight.slug)
   const articleJsonLd = buildArticleJsonLd(insight, articleUrl)
   const faqJsonLd = buildFaqJsonLd(insight, articleUrl)
+  const webPageJsonLd = buildWebPageJsonLd(insight, articleUrl)
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(insight, articleUrl)
 
   return (
@@ -142,6 +143,12 @@ export default async function InsightArticlePage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(articleJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(webPageJsonLd).replace(/</g, "\\u003c"),
         }}
       />
       <script
@@ -466,7 +473,9 @@ function InsightTopicPage({ topic }: { topic: InsightTopic }) {
           </h1>
           <div className="mt-6 max-w-3xl space-y-4 text-lg leading-8 text-foreground/72 md:text-xl md:leading-9">
             {topic.intro.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+              <p key={paragraph}>
+                <InlineText text={paragraph} />
+              </p>
             ))}
           </div>
         </div>
@@ -633,7 +642,14 @@ function ArticleSection({ section }: { section: InsightSection }) {
   )
 }
 
+function toIsoDate(value: string): string {
+  return `${value}T00:00:00+00:00`
+}
+
 function buildArticleJsonLd(insight: Insight, articleUrl: string) {
+  const articleBody = getArticlePlainText(insight)
+  const author = siteConfig.experts.alexTryvailo
+
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -646,21 +662,23 @@ function buildArticleJsonLd(insight: Insight, articleUrl: string) {
     isPartOf: {
       "@id": `${siteConfig.url}/#website`,
     },
-    articleBody: getArticlePlainText(insight),
-    wordCount: getArticlePlainText(insight).split(/\s+/).filter(Boolean).length,
+    articleBody,
+    wordCount: articleBody.split(/\s+/).filter(Boolean).length,
     keywords: insight.keywords,
-    datePublished: insight.publishedAt,
-    dateModified: insight.updatedAt,
-    mainEntityOfPage: articleUrl,
+    datePublished: toIsoDate(insight.publishedAt),
+    dateModified: toIsoDate(insight.updatedAt),
+    mainEntityOfPage: {
+      "@id": `${articleUrl}#webpage`,
+    },
     author: {
       "@type": "Person",
-      "@id": `${siteConfig.experts.alexTryvailo.url}#person`,
-      name: siteConfig.experts.alexTryvailo.name,
-      jobTitle: siteConfig.experts.alexTryvailo.role,
-      description: siteConfig.experts.alexTryvailo.bio,
-      url: siteConfig.experts.alexTryvailo.url,
-      sameAs: siteConfig.experts.alexTryvailo.sameAs,
-      knowsAbout: siteConfig.experts.alexTryvailo.expertise,
+      "@id": `${author.url}#person`,
+      name: author.name,
+      jobTitle: author.role,
+      description: author.bio,
+      url: author.url,
+      sameAs: author.sameAs,
+      knowsAbout: author.expertise,
       affiliation: {
         "@id": `${siteConfig.url}/#organization`,
       },
@@ -668,28 +686,42 @@ function buildArticleJsonLd(insight: Insight, articleUrl: string) {
     publisher: {
       "@id": `${siteConfig.url}/#organization`,
     },
-    reviewedBy: insight.reviewer
+    about: {
+      "@type": "Thing",
+      name: insight.targetQuery,
+    },
+    inLanguage: "en-GB",
+  }
+}
+
+function buildWebPageJsonLd(insight: Insight, articleUrl: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${articleUrl}#webpage`,
+    url: articleUrl,
+    name: `${insight.seoTitle} | SmartCore`,
+    description: insight.seoDescription,
+    isPartOf: {
+      "@id": `${siteConfig.url}/#website`,
+    },
+    breadcrumb: {
+      "@id": `${articleUrl}#breadcrumb`,
+    },
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: `${articleUrl}/opengraph-image`,
+    },
+    datePublished: toIsoDate(insight.publishedAt),
+    dateModified: toIsoDate(insight.updatedAt),
+    ...(insight.reviewer
       ? {
-          "@type": "Person",
-          "@id": `${siteConfig.experts.alexTryvailo.url}#person`,
-          name: insight.reviewer.name,
-          url: siteConfig.experts.alexTryvailo.url,
-          sameAs: siteConfig.experts.alexTryvailo.sameAs,
-          knowsAbout: siteConfig.experts.alexTryvailo.expertise,
-          affiliation: {
-            "@type": "Organization",
-            name: insight.reviewer.affiliation,
-            url: siteConfig.url,
+          reviewedBy: {
+            "@id": `${siteConfig.experts.alexTryvailo.url}#person`,
           },
+          lastReviewed: toIsoDate(insight.updatedAt),
         }
-      : insight.editorialNote
-        ? {
-            "@type": "Organization",
-            name: siteConfig.name,
-            url: siteConfig.url,
-          }
-        : undefined,
-    about: insight.targetQuery,
+      : {}),
     inLanguage: "en-GB",
   }
 }
@@ -711,7 +743,7 @@ function buildFaqJsonLd(insight: Insight, articleUrl: string) {
 }
 
 function buildBreadcrumbJsonLd(insight: Insight, articleUrl: string) {
-  const primaryTopic = getTopicsForInsight(insight.slug)[0]
+  const primaryTopic = getPrimaryTopicForInsight(insight.slug)
   const trail = [
     { name: "Home", item: siteConfig.url },
     { name: "Insights", item: `${siteConfig.url}/insights` },
@@ -747,8 +779,11 @@ function buildTopicJsonLd(topic: InsightTopic, topicUrl: string, topicInsights: 
     publisher: {
       "@id": `${siteConfig.url}/#organization`,
     },
-    about: topic.targetQuery,
-    dateModified: topic.updatedAt,
+    about: {
+      "@type": "Thing",
+      name: topic.targetQuery,
+    },
+    dateModified: toIsoDate(topic.updatedAt),
     inLanguage: "en-GB",
     mainEntity: {
       "@type": "ItemList",

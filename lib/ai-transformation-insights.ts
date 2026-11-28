@@ -52,7 +52,7 @@ export const aiTransformationInsights: Insight[] = [
     description:
       "A practical AI transformation roadmap for mid-sized companies: two delivery tracks, a 90-day start, a 12-month plan and the operating model that makes it stick.",
     seoDescription:
-      "Plan an AI transformation in 12 months: two delivery tracks, a 90-day start with one measured workflow, the AI operating model, metrics and the traps to avoid.",
+      "Plan an AI transformation in 12 months: two delivery tracks, a 90-day start with one measured workflow, the AI operating model, metrics and traps to avoid.",
     category: "Operating Model",
     readingTime: "14 min read",
     publishedAt: "2026-11-28",
@@ -99,7 +99,7 @@ export const aiTransformationInsights: Insight[] = [
         paragraphs: [
           "AI transformation is the process of redesigning how a company's work is done so that AI handles the repetitive reading, sorting, drafting and checking, while people keep the judgement, exceptions and decisions. It is narrower than digital transformation and more practical than an AI strategy: the unit of change is a workflow, not a technology platform.",
           "Mid-sized companies face a specific version of the problem. There is rarely an AI department, the same leaders who would sponsor AI also run daily operations, and the core systems (a CRM, a helpdesk such as Zendesk, an ERP or PIM, shared drives and Slack) are already busy. The common failure is a string of pilots that look good in a demo and never reach production because nobody owns the workflow afterwards.",
-          "MIT's Project NANDA, in its 2025 report The GenAI Divide, found that most of the organisations and deployments it reviewed had no measurable P&L impact from generative AI, and that back-office automation produced some of the clearest returns. The research sample was modest (interviews, a survey and a review of public deployments), so treat the headline figure as a warning rather than a benchmark. The practical lesson holds: a roadmap has to be built around workflows that change, owners who run them and results that are measured.",
+          "MIT's Project NANDA, in its 2025 report The GenAI Divide, found that most of the organisations and deployments it reviewed had no measurable P&L impact from generative AI, and that back-office automation produced some of the clearest returns. The research sample was modest (interviews, a survey and a review of public deployments), so treat the headline figure as a warning rather than a benchmark. The practical lesson holds: a roadmap has to be built around workflows that change, owners who run them and results that are measured. The other guides in the [AI enablement and transformation hub](/insights/ai-enablement) cover each part in more depth.",
         ],
       },
       {
@@ -496,7 +496,6 @@ export const aiTransformationInsights: Insight[] = [
       "AI use cases for business",
       "AI use case framework",
       "AI opportunity assessment",
-      "AI agent vs workflow automation",
       "AI proof of concept",
     ],
     summary:

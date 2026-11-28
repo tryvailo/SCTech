@@ -554,7 +554,7 @@ export const insights: Insight[] = [
         heading: "AI workflow automation definition",
         paragraphs: [
           "AI workflow automation is the design of a repeatable business process where AI handles classification, extraction, drafting, summarisation or decision support inside clear operational boundaries. IBM describes workflow automation as using software to complete tasks with little human input; the AI version extends that to tasks that need reading or judgement. The AI step is one part of the process, surrounded by rules about what it may use, checks on what it produces and a route to a person when it is unsure.",
-          "It is different from giving employees a chatbot. A chatbot helps one person with one task when they remember to use it. A workflow has known inputs, expected outputs, quality checks, escalation paths and a way for people to approve or correct results before the output matters, and it runs whether or not anyone opens a chat window.",
+          "It is different from giving employees a chatbot. A chatbot helps one person with one task when they remember to use it. A workflow has known inputs, expected outputs, quality checks, escalation paths and a way for people to approve or correct results before the output matters, and it runs whether or not anyone opens a chat window. The [AI workflow automation hub](/insights/ai-workflow-automation) collects guides on tools, services and specific workflows.",
         ],
       },
       {
@@ -682,7 +682,7 @@ export const insights: Insight[] = [
   {
     slug: "how-to-know-if-a-workflow-is-worth-automating",
     title: "AI Automation Assessment Checklist: How To Choose the Right Workflow",
-    seoTitle: "Is a Workflow Worth Automating? AI Checklist",
+    seoTitle: "AI Automation Assessment Checklist for Workflows",
     description:
       "A practical assessment checklist for choosing which workflow to automate with AI before investing in a pilot or production build.",
     seoDescription:
@@ -696,8 +696,6 @@ export const insights: Insight[] = [
     keywords: [
       "AI automation assessment",
       "AI automation assessment checklist",
-      "AI readiness assessment",
-      "AI readiness checklist",
       "workflow automation checklist",
       "automation feasibility checklist",
       "process automation candidates",
@@ -944,8 +942,6 @@ export const insights: Insight[] = [
     targetQuery: "custom AI solutions",
     searchIntent: "Commercial Investigation",
     keywords: [
-      "AI automation consulting",
-      "AI automation consultant",
       "AI consulting services",
       "AI workflow automation consulting",
       "workflow automation consultant",
@@ -1414,7 +1410,7 @@ export const insights: Insight[] = [
   {
     slug: "ai-automation-agency-vs-consultant",
     title: "AI Automation Agency vs Consultant vs In-House Team",
-    seoTitle: "AI Automation Agency vs Consultant: How to Choose",
+    seoTitle: "AI Automation Agency vs Consultant vs In-House",
     description:
       "A commercial guide to choosing between an AI automation agency, an AI automation consultant, an internal team, or a custom workflow partner.",
     seoDescription:
@@ -1432,8 +1428,6 @@ export const insights: Insight[] = [
       "AI automation agency UK",
       "AI automation agencies US",
       "AI automation agencies UK",
-      "AI automation consultant",
-      "AI automation consultancy",
       "AI workflow automation consultant",
       "AI implementation partner",
       "AI automation implementation partner",
@@ -2709,12 +2703,12 @@ export const insights: Insight[] = [
   },
   {
     slug: "review-intelligence-automation",
-    title: "From Review Monitoring to Market Signals: A Production LLM Case Study",
-    seoTitle: "AI Review Analysis: From Feedback to Market Signals",
+    title: "AI Review Analysis in Production: From Review Monitoring to Market Signals",
+    seoTitle: "AI Review Analysis: Feedback to Market Signals",
     description:
       "What 300 hand-labeled reviews taught us about production LLM monitoring, drift, and turning customer feedback into usable market intelligence.",
     seoDescription:
-      "A production LLM case study on review monitoring, hand-labeled evaluation, model drift, and turning customer feedback into reliable market signals.",
+      "AI review analysis in production: review monitoring, hand-labelled evaluation, model drift and turning customer feedback into reliable market signals.",
     category: "Automation Example",
     readingTime: "10 min read",
     publishedAt: "2026-07-23",
@@ -2973,7 +2967,7 @@ export const insights: Insight[] = [
     description:
       "How AI workflows can turn tickets, documents, spreadsheets, and team updates into consistent reports, summaries, and release notes.",
     seoDescription:
-      "How reporting automation with AI turns tickets, spreadsheets, documents and team updates into consistent, evidence-linked reports, approved by an owner before they go out.",
+      "How reporting automation with AI turns tickets, spreadsheets, documents and team updates into consistent, evidence-linked reports that an owner approves.",
     category: "Automation Example",
     readingTime: "11 min read",
     publishedAt: "2026-07-23",
@@ -3157,7 +3151,7 @@ export const insights: Insight[] = [
   {
     slug: "market-competitor-monitoring-automation",
     title: "Competitor Monitoring Tools and Market Monitoring Automation",
-    seoTitle: "Competitor Monitoring Tools vs Custom AI Workflows",
+    seoTitle: "Competitor Monitoring Tools vs AI Workflows",
     description:
       "How AI workflows can track approved public sources, classify competitor changes, preserve evidence, and turn market signals into reviewable decision briefs.",
     seoDescription:

@@ -32,7 +32,6 @@ export function GET() {
   <category>${escapeXml(insight.category)}</category>
   <dc:creator>${escapeXml(siteConfig.experts.alexTryvailo.name)}</dc:creator>
   <pubDate>${new Date(`${insight.publishedAt}T00:00:00Z`).toUTCString()}</pubDate>
-  <lastBuildDate>${new Date(`${insight.updatedAt}T00:00:00Z`).toUTCString()}</lastBuildDate>
 </item>`
     })
     .join("\n")

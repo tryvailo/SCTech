@@ -50,7 +50,7 @@ export const insightTopics: InsightTopic[] = [
     category: "Topic Hub",
     primaryCta: "Discuss an Enablement Programme",
     intro: [
-      "AI enablement is the operating capability that turns AI interest into repeatable business outcomes. AI transformation is what happens when that capability changes how work is actually done, one workflow at a time.",
+      "[AI enablement](/insights/what-is-ai-enablement) is the operating capability that turns AI interest into repeatable business outcomes. [AI transformation](/insights/ai-transformation-roadmap) is what happens when that capability changes how work is actually done, one workflow at a time.",
       "Use this hub to plan a 12-month roadmap, place teams on an adoption maturity model, choose and pressure-test use cases, set practical guardrails and decide who should own AI after the first programme.",
     ],
     fit: [
@@ -111,18 +111,18 @@ export const insightTopics: InsightTopic[] = [
   {
     slug: "ai-workflow-automation",
     title: "AI Workflow Automation",
-    seoTitle: "AI Workflow Automation: Guides and Examples",
+    seoTitle: "AI Workflow Automation Guides for Ops Teams",
     description:
       "Guides, examples, buying questions, and implementation controls for teams evaluating AI workflow automation.",
     seoDescription:
       "AI workflow automation guides for operations teams: definitions, examples, support and reporting automation, tools, services, checklists and review controls.",
     eyebrow: "Topic hub",
-    targetQuery: "AI workflow automation",
+    targetQuery: "AI workflow automation guides",
     updatedAt: "2026-11-28",
     category: "Topic Hub",
     primaryCta: "Assess One Workflow",
     intro: [
-      "AI workflow automation is strongest when a team starts with one recurring operational loop, such as support triage, document intake, product data or a weekly report, and measures it against a baseline.",
+      "[AI workflow automation](/insights/what-is-ai-workflow-automation) is strongest when a team starts with one recurring operational loop, such as support triage, document intake, product data or a weekly report, and measures it against a baseline.",
       "Use this hub to compare AI automation services, workflow automation tools, consultants, custom workflows, review controls, and first-pilot criteria before choosing a build path.",
     ],
     fit: [
@@ -185,7 +185,7 @@ export const insightTopics: InsightTopic[] = [
     seoDescription:
       "Compare document processing automation, invoice extraction, validation workflows, review queues, and production controls for operations teams.",
     eyebrow: "Topic hub",
-    targetQuery: "intelligent document processing",
+    targetQuery: "document processing automation",
     updatedAt: "2026-08-11",
     category: "Topic Hub",
     primaryCta: "Assess One Document Workflow",
@@ -237,7 +237,7 @@ export const insightTopics: InsightTopic[] = [
     seoDescription:
       "Explore product data enrichment, PIM cleanup, catalogue image QA, attribute validation, and review workflows for ecommerce teams.",
     eyebrow: "Topic hub",
-    targetQuery: "product data enrichment",
+    targetQuery: "product data automation",
     updatedAt: "2026-08-11",
     category: "Topic Hub",
     primaryCta: "Assess One Product Data Workflow",
@@ -347,6 +347,13 @@ export function getTopicInsights(topic: InsightTopic): Insight[] {
   return topic.articleSlugs
     .map((slug) => insights.find((insight) => insight.slug === slug))
     .filter((insight): insight is Insight => Boolean(insight))
+}
+
+/** The hub where the insight sits earliest in the reading path is treated as its primary topic. */
+export function getPrimaryTopicForInsight(insightSlug: string): InsightTopic | undefined {
+  return insightTopics
+    .filter((topic) => topic.articleSlugs.includes(insightSlug))
+    .sort((a, b) => a.articleSlugs.indexOf(insightSlug) - b.articleSlugs.indexOf(insightSlug))[0]
 }
 
 export function getTopicsForInsight(insightSlug: string) {

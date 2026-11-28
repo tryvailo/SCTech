@@ -10,39 +10,40 @@ export function GET() {
     .map((topic) => `- [${topic.title}](${getInsightTopicUrl(topic.slug)}): ${topic.description}`)
     .join("\n")
 
-  const priorityInsights = insights
-    .filter((insight) =>
-      [
-        "ai-transformation-roadmap",
-        "ai-adoption-framework",
-        "ai-use-case-prioritization",
-        "what-is-ai-enablement",
-        "fractional-ai-officer-vs-interim-head-of-ai",
-        "ai-readiness-assessment",
-        "ai-governance-framework-for-adoption",
-        "customer-service-automation-with-ai",
-        "what-is-ai-workflow-automation",
-        "reporting-coordination-automation",
-        "ai-workflow-automation-examples",
-        "ai-workflow-automation-tools",
-        "zapier-make-n8n-vs-custom-ai-automation",
-        "ai-workflow-automation-services",
-        "ai-automation-agency-vs-consultant",
-        "ai-automation-consultant-us-uk-operations-teams",
-        "invoice-processing-automation",
-        "market-competitor-monitoring-automation",
-        "product-data-cleanup-automation",
-        "document-processing-data-extraction-automation",
-        "review-intelligence-automation",
-        "how-to-know-if-a-workflow-is-worth-automating",
-      ].includes(insight.slug),
-    )
+  const prioritySlugs = [
+    "ai-transformation-roadmap",
+    "ai-adoption-framework",
+    "ai-use-case-prioritization",
+    "what-is-ai-enablement",
+    "fractional-ai-officer-vs-interim-head-of-ai",
+    "ai-readiness-assessment",
+    "ai-governance-framework-for-adoption",
+    "customer-service-automation-with-ai",
+    "what-is-ai-workflow-automation",
+    "reporting-coordination-automation",
+    "ai-workflow-automation-examples",
+    "ai-workflow-automation-tools",
+    "zapier-make-n8n-vs-custom-ai-automation",
+    "ai-workflow-automation-services",
+    "ai-automation-agency-vs-consultant",
+    "ai-automation-consultant-us-uk-operations-teams",
+    "invoice-processing-automation",
+    "market-competitor-monitoring-automation",
+    "product-data-cleanup-automation",
+    "document-processing-data-extraction-automation",
+    "review-intelligence-automation",
+    "how-to-know-if-a-workflow-is-worth-automating",
+  ]
+
+  const priorityInsights = prioritySlugs
+    .map((slug) => insights.find((insight) => insight.slug === slug))
+    .filter((insight): insight is (typeof insights)[number] => Boolean(insight))
     .map((insight) => `- [${insight.title}](${getInsightUrl(insight.slug)}): ${insight.description}`)
     .join("\n")
 
   const content = `# ${siteConfig.name}
 
-${siteConfig.description}
+> ${siteConfig.description}
 
 SmartCore Technologies automates operational workflows for UK and US teams. Fractional and interim AI leadership is a second service for companies that need someone to own AI.
 
