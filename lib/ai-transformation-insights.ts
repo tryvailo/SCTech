@@ -71,7 +71,7 @@ export const aiTransformationInsights: Insight[] = [
       "AI transformation consulting",
     ],
     summary:
-      "An AI transformation roadmap is a sequenced plan for changing how work gets done with AI, not a list of tools to buy. For a mid-sized company it works best as two tracks running side by side: a central track that automates the few workflows big enough to matter, and an enablement track that helps every team remove its own friction. The first 90 days should put one measured workflow into production. The next nine months turn that into an operating model the company owns.",
+      "An AI transformation roadmap is a sequenced plan for changing how work gets done with AI. For a mid-sized company it works best as two tracks running side by side: a central track that automates the few workflows big enough to matter, and an enablement track that helps every team remove its own friction. The first 90 days should put one measured workflow into production. The next nine months turn that into an operating model the company owns.",
     answerBox: {
       heading: "A 12-month AI transformation roadmap in four steps",
       paragraphs: [
@@ -80,7 +80,7 @@ export const aiTransformationInsights: Insight[] = [
       bullets: [
         "Days 1 to 30: baseline current work and AI use, score 15 to 25 use cases, publish usage guardrails.",
         "Days 31 to 60: put one high-frequency workflow live on real data, with human review.",
-        "Days 61 to 90: measure the result, train the first champions, agree a 12-month backlog.",
+        "Days 61 to 90: measure the result, extend the champion group, agree a 12-month backlog.",
         "Months 4 to 12: scale by function, build shared components, then transfer ownership to named internal leads.",
       ],
     },
@@ -88,7 +88,7 @@ export const aiTransformationInsights: Insight[] = [
     editorialNote:
       "Written by Alex Tryvailo, PhD, from the operating model SmartCore uses for AI enablement and workflow automation engagements. No client data is used.",
     takeaways: [
-      "AI transformation changes workflows, ownership and decisions. Buying licences or running training alone does not count.",
+      "AI transformation changes workflows, ownership and decisions. Licences and training are inputs.",
       "Run two tracks together: governed automation for the biggest constraints, and team enablement for everyday friction.",
       "The first 90 days should end with one workflow in production and a measured result, not a strategy deck.",
       "Measure workflows changed, cycle time, error rate and reuse, not seats licensed or hours trained.",
@@ -98,15 +98,15 @@ export const aiTransformationInsights: Insight[] = [
         heading: "What AI transformation means for a mid-sized company",
         paragraphs: [
           "AI transformation is the process of redesigning how a company's work is done so that AI handles the repetitive reading, sorting, drafting and checking, while people keep the judgement, exceptions and decisions. It is narrower than digital transformation and more practical than an AI strategy: the unit of change is a workflow, not a technology platform.",
-          "Mid-sized companies face a specific version of the problem. There is rarely an AI department, the same leaders who would sponsor AI also run daily operations, and the core systems (a CRM, a helpdesk such as Zendesk, an ERP or PIM, shared drives and Slack) are already busy. The common failure is not a lack of ideas. It is a string of pilots that look good in a demo and never reach production because nobody owns the workflow afterwards.",
-          "MIT's Project NANDA reported in 2025 that most of the generative AI pilots it studied showed no measurable P&L impact, and that back-office automation produced some of the clearest returns. The research sample was modest, so treat the figure as a warning rather than a benchmark. The practical lesson holds: a roadmap has to be built around workflows that change, owners who run them and results that are measured.",
+          "Mid-sized companies face a specific version of the problem. There is rarely an AI department, the same leaders who would sponsor AI also run daily operations, and the core systems (a CRM, a helpdesk such as Zendesk, an ERP or PIM, shared drives and Slack) are already busy. The common failure is a string of pilots that look good in a demo and never reach production because nobody owns the workflow afterwards.",
+          "MIT's Project NANDA, in its 2025 report The GenAI Divide, found that most of the organisations and deployments it reviewed had no measurable P&L impact from generative AI, and that back-office automation produced some of the clearest returns. The research sample was modest (interviews, a survey and a review of public deployments), so treat the headline figure as a warning rather than a benchmark. The practical lesson holds: a roadmap has to be built around workflows that change, owners who run them and results that are measured.",
         ],
       },
       {
         heading: "Why the roadmap needs two tracks",
         paragraphs: [
           "Eliyahu Goldratt's Theory of Constraints makes a point that applies to AI: improving anything other than the bottleneck does not speed up the whole system. The people who stand at a bottleneck every day are usually best placed to see it. If every AI request has to go through one central team, that team becomes the next bottleneck.",
-          "So the roadmap runs two tracks at once. The central track takes on the handful of constraints big enough to justify a governed, engineered [workflow automation](/#automation). The enablement track teaches teams to remove the smaller friction in their own work, with approved tools and clear limits (see the [AI adoption framework](/insights/ai-adoption-framework)), and sends anything cross-system or high-risk back to the central track.",
+          "So the roadmap runs two tracks at once. The central track takes on the handful of constraints big enough to justify a governed, engineered [workflow automation](/#automation): usually support triage, document intake, product data or recurring reporting. The enablement track teaches teams to remove the smaller friction in their own work, with approved tools and clear limits (see the [AI adoption framework](/insights/ai-adoption-framework)), and sends anything cross-system or high-risk back to the central track.",
         ],
         table: {
           columns: ["Track", "What it targets", "Who builds it", "How it is measured"],
@@ -190,7 +190,7 @@ export const aiTransformationInsights: Insight[] = [
       {
         heading: "The AI operating model: who owns what",
         paragraphs: [
-          "An AI operating model answers one question: who decides, who builds, who runs and who checks. It is the practical core of [AI enablement](/insights/what-is-ai-enablement). Mid-sized companies do not need a large structure, but every role below needs a named person, even if one person covers two roles.",
+          "An AI operating model answers one question: who decides, who builds, who runs and who checks. It is the practical core of [AI enablement](/insights/what-is-ai-enablement). MIT CISR's enterprise AI maturity research also sets out the capabilities a company needs as it moves through each stage, which is a useful cross-check for this list. Mid-sized companies do not need a large structure, but every role below needs a named person, even if one person covers two roles.",
         ],
         table: {
           columns: ["Role", "Owns", "Common mistake"],
@@ -208,7 +208,7 @@ export const aiTransformationInsights: Insight[] = [
         heading: "How to decide what goes on the roadmap",
         paragraphs: [
           "Rank candidate use cases by frequency and pain first, then by value, feasibility, risk and ownership, using a simple [AI use case prioritization](/insights/ai-use-case-prioritization) score. A use case without a named owner who will run it after launch should not be funded, however interesting it is.",
-          "Pressure-test the top candidates before building. Ask first whether a proposed solution has slipped into the requirement. 'We need an AI agent' is a solution. 'More customer requests should be resolved correctly without waiting for an agent' is the requirement, and it may be met with retrieval, rules and human escalation rather than an autonomous agent.",
+          "Before building, pressure-test the top two or three candidates with the [five questions](/insights/ai-use-case-prioritization) in the prioritization guide. Most of the time the test reduces the AI autonomy the first idea assumed, which makes the workflow cheaper to run and easier to control.",
         ],
       },
       {
@@ -316,7 +316,7 @@ export const aiTransformationInsights: Insight[] = [
     answerBox: {
       heading: "The five stages of AI adoption",
       paragraphs: [
-        "Most organisations have teams at different stages at the same time. The aim is not to push everyone to stage five, but to move the workflows that matter and make the next step easy.",
+        "Most organisations have teams at different stages at the same time. Aim to move the workflows that matter and make each next step easy; not every team needs to reach stage five.",
       ],
       bullets: [
         "Stage 1, Experimenting: individuals try tools informally, often without approval.",
@@ -340,7 +340,7 @@ export const aiTransformationInsights: Insight[] = [
         heading: "What an AI adoption framework is for",
         paragraphs: [
           "An AI adoption framework gives leaders a shared picture of where teams are today, what the next step looks like and what support each step needs. Without one, adoption tends to split in two: a few power users get far ahead using unapproved tools, while most people try AI once, get a poor answer and stop.",
-          "External maturity models point in the same direction. MIT CISR's Enterprise AI Maturity model, based on a 2022 survey of 721 companies, describes four stages from experimentation to enterprise-wide use and found that financial performance improved at each stage. Carnegie Mellon's Software Engineering Institute is developing a five-level AI adoption maturity model across several capability dimensions. The framework below is narrower and more operational, and it assumes the basics from an [AI readiness assessment](/insights/ai-readiness-assessment) are in place: it describes adoption at the level of teams and workflows, which is where mid-sized companies can act.",
+          "External maturity models point in the same direction. MIT CISR's Enterprise AI Maturity model, based on a 2022 survey of 721 companies, describes four stages from experimentation to enterprise-wide use and and the authors report that financial performance improved at each stage. Carnegie Mellon's Software Engineering Institute has published an overview of a preliminary AI adoption maturity model with five levels across several capability dimensions. The framework below is narrower and more operational, and it assumes the basics from an [AI readiness assessment](/insights/ai-readiness-assessment) are in place: it describes adoption at the level of teams and workflows, which is where mid-sized companies can act.",
         ],
       },
       {
@@ -362,7 +362,7 @@ export const aiTransformationInsights: Insight[] = [
       {
         heading: "Capability tiers: not everyone needs the same training",
         paragraphs: [
-          "One of the most common adoption mistakes is giving everyone the same course. Beginners are overwhelmed and advanced users learn nothing. Four tiers cover most organisations.",
+          "One of the most common adoption mistakes is giving everyone the same course. Beginners are overwhelmed and advanced users learn nothing. Depth matters too: in an NBER field study of customer-support agents, a generative AI assistant helped less experienced workers most, which argues for investing in the foundational and self-serve tiers early. Four tiers cover most organisations.",
         ],
         table: {
           columns: ["Tier", "Who", "What they can do"],
@@ -377,7 +377,7 @@ export const aiTransformationInsights: Insight[] = [
       {
         heading: "The team enablement loop",
         paragraphs: [
-          "Adoption moves fastest when the AI lead or a champion spends real time inside one team rather than running workshops for everyone. The loop has six steps and repeats, because once one bottleneck clears, the next one becomes visible.",
+          "Adoption moves fastest when the AI lead or a champion spends real time inside one team instead of running workshops for everyone. The loop is the delivery side of [AI enablement](/insights/what-is-ai-enablement). It has six steps and repeats, because once one bottleneck clears, the next one becomes visible.",
         ],
         bullets: [
           "Embed: spend time inside one team and its real work, not in a training room.",
@@ -417,7 +417,7 @@ export const aiTransformationInsights: Insight[] = [
         heading: "A 30-day adoption experiment",
         paragraphs: [
           "A simple way to move teams from stage two to stage three is a 30-day experiment with explicit permission to try. Each participant picks one recurring task (the [workflow checklist](/insights/how-to-know-if-a-workflow-is-worth-automating) helps here), records how long it takes and how good the output is today, redesigns it with AI inside the guardrails, runs it on real work, documents the new workflow, measures the change and shares it with the team.",
-          "The output is a verified workflow, not a certificate. Even a small group running this produces a backlog of tested ideas, and the best ones become candidates for the central automation track.",
+          "The output is a verified workflow. Even a small group running this produces a backlog of tested ideas, and the best ones become candidates for the central automation track.",
         ],
       },
       {
@@ -500,7 +500,7 @@ export const aiTransformationInsights: Insight[] = [
       "AI proof of concept",
     ],
     summary:
-      "Prioritising AI use cases means finding candidates with sharp questions, scoring them on frequency, value, feasibility, risk and ownership, and then pressure-testing the top few before anyone builds. Spend most care on the pressure test: many AI requests are proposed solutions in disguise, and the best design often needs less AI autonomy than the first idea assumed.",
+      "An AI use case prioritization framework does three jobs: it finds candidates with sharp questions, scores them on frequency, value, feasibility, risk and ownership, and pressure-tests the top few before anyone builds. Spend most care on the pressure test: many AI requests are proposed solutions in disguise, and the best design often needs less AI autonomy than the first idea assumed.",
     answerBox: {
       heading: "Prioritise AI use cases in three steps",
       paragraphs: [
@@ -518,7 +518,7 @@ export const aiTransformationInsights: Insight[] = [
     takeaways: [
       "Open-ended 'what could we do with AI?' sessions produce long, weak lists. Sharper questions produce better candidates.",
       "No use case should be funded without a named owner who will run it after launch.",
-      "'We need an AI agent' is a proposed solution, not a requirement. Restate it as the function you need.",
+      "'We need an AI agent' describes a solution. Restate it as the function you need.",
       "Test the riskiest assumption first, often whether low-risk cases can be identified reliably.",
     ],
     sections: [
@@ -555,7 +555,7 @@ export const aiTransformationInsights: Insight[] = [
             ["Frequency and pain", "The task happens daily or weekly and people complain about it"],
             ["Value", "Clear effect on hours, cycle time, errors, revenue protected or risk"],
             ["Feasibility", "Inputs are accessible, systems have APIs, examples exist for testing"],
-            ["Risk", "A wrong output is caught by review before it causes harm"],
+            ["Risk", "A wrong output is caught by review before it causes harm (the NIST AI RMF 'Map' function is a useful checklist)"],
             ["Ownership", "A named person will run the workflow and its exceptions after launch"],
             ["Time to evidence", "A result can be compared with a baseline within weeks"],
           ],
@@ -564,7 +564,7 @@ export const aiTransformationInsights: Insight[] = [
       {
         heading: "Step 3: Pressure-test the top candidates with five questions",
         paragraphs: [
-          "The five questions below come from TRIZ, a structured method for inventive problem solving. They are useful because they challenge the first version of the problem before a team becomes attached to a solution.",
+          "The five questions below are adapted from TRIZ, a structured method for inventive problem solving. They are useful because they challenge the first version of the problem before a team becomes attached to a solution.",
         ],
         table: {
           columns: ["Question", "What to ask", "What it prevents"],
@@ -580,10 +580,10 @@ export const aiTransformationInsights: Insight[] = [
       {
         heading: "Worked example: 'we need an AI agent for customer support'",
         paragraphs: [
-          "Function: the need is for more customer requests to be resolved correctly without waiting for an agent. An autonomous agent is one possible design, not the requirement.",
+          "Function: the need is for more customer requests to be resolved correctly without waiting for a human agent. An autonomous agent is one possible design, not the requirement.",
           "Contradiction: more AI autonomy brings faster resolution and lower cost, but also less predictable behaviour, wrong actions and compliance risk. The useful statement is that the system must be autonomous enough to resolve requests and controlled enough not to make unsafe decisions.",
           "Resources: the support operation already has a knowledge base, helpdesk history in a tool such as Zendesk, customer records, business rules, permissions, escalation paths and experienced agents. All of these can be part of the solution.",
-          "Separate: autonomy and control do not have to apply equally to every request. Low-risk requests can be answered automatically, as in most [customer service automation](/insights/customer-service-automation-with-ai) that works. Medium-risk requests can have AI propose an answer that deterministic rules check. High-risk requests can have AI gather context and prepare a recommendation while a person decides. At this point it is fair to ask whether one autonomous agent is needed at all, or whether retrieval, an LLM, rules, existing workflows and human escalation do the job better.",
+          "Separate: autonomy and control do not have to apply equally to every request. Low-risk requests can be answered automatically, as in most [customer service automation](/insights/customer-service-automation-with-ai) that works. Medium-risk requests can have AI propose an answer that deterministic rules check. High-risk requests can have AI gather context and prepare a recommendation while a person decides. OWASP lists excessive agency among the top risks for LLM applications, so at this point it is fair to ask whether one autonomous agent is needed at all, or whether retrieval, an LLM, rules, existing workflows and human escalation do the job better.",
           "Complexity check: the redesign introduces request classification, routing, evaluation, policy rules and monitoring. That is real work, but it is easier to test and reverse than an unrestricted agent. It also tells you what to test first.",
         ],
       },

@@ -553,14 +553,14 @@ export const insights: Insight[] = [
       {
         heading: "AI workflow automation definition",
         paragraphs: [
-          "AI workflow automation is the design of a repeatable business process where AI handles classification, extraction, drafting, summarisation or decision support inside clear operational boundaries. The AI step is one part of the process, surrounded by rules about what it may use, checks on what it produces and a route to a person when it is unsure.",
+          "AI workflow automation is the design of a repeatable business process where AI handles classification, extraction, drafting, summarisation or decision support inside clear operational boundaries. IBM describes workflow automation as using software to complete tasks with little human input; the AI version extends that to tasks that need reading or judgement. The AI step is one part of the process, surrounded by rules about what it may use, checks on what it produces and a route to a person when it is unsure.",
           "It is different from giving employees a chatbot. A chatbot helps one person with one task when they remember to use it. A workflow has known inputs, expected outputs, quality checks, escalation paths and a way for people to approve or correct results before the output matters, and it runs whether or not anyone opens a chat window.",
         ],
       },
       {
         heading: "AI workflow automation vs rule-based automation vs AI agents",
         paragraphs: [
-          "The three terms overlap in vendor marketing, but they solve different problems. Most production systems combine them: rules for the predictable parts, AI for the parts that need reading or judgement, and limited autonomy only where the risk is low.",
+          "The three terms overlap in vendor marketing, but they solve different problems. McKinsey's 2025 State of AI survey found that most organisations have not yet scaled AI beyond pilots, so it pays to be clear about which approach each step needs. Most production systems combine the three: rules for the predictable parts, AI for the parts that need reading or judgement, and limited autonomy only where the risk is low.",
         ],
         table: {
           columns: ["Approach", "What it does well", "Where it breaks", "Typical example"],
@@ -606,12 +606,12 @@ export const insights: Insight[] = [
       {
         heading: "Where AI workflow automation fits best",
         paragraphs: [
-          "Most teams should look for workflows where people copy data between systems, read large volumes of text or images, prepare recurring summaries, or turn messy inputs into structured decisions. Four areas account for most strong first candidates. Each area has its own guide: [customer service automation](/insights/customer-service-automation-with-ai), [intelligent document processing](/insights/document-processing-data-extraction-automation), [product data enrichment](/insights/product-data-cleanup-automation) and [reporting automation](/insights/reporting-coordination-automation).",
+          "Most teams should look for workflows where people copy data between systems, read large volumes of text or images, prepare recurring summaries, or turn messy inputs into structured decisions. In SmartCore's workflow audits, four areas produce most of the strong first candidates. Each area has its own guide: [customer service automation](/insights/customer-service-automation-with-ai), [intelligent document processing](/insights/document-processing-data-extraction-automation), [product data enrichment](/insights/product-data-cleanup-automation) and [reporting automation](/insights/reporting-coordination-automation).",
         ],
         table: {
           columns: ["Area", "Typical workflows", "What to measure"],
           rows: [
-            ["Customer support and feedback", "Ticket triage and routing, draft replies with review, QA of every conversation, review and survey analysis", "First response time, handling time, QA coverage"],
+            ["Customer support and feedback", "Ticket triage and routing, draft replies with review, risk-based QA of conversations, review and survey analysis", "First response time, handling time, QA coverage"],
             ["Documents and back office", "Invoices, orders, quotes and supplier documents turned into validated records", "Processing time, rekeying, error rate"],
             ["Product data and catalogue", "Attribute enrichment, image checks, catalogue issue detection, approved updates to a PIM or store", "Time to publish, data errors, coverage"],
             ["Reporting and decision support", "Operational summaries, release notes, market and competitor monitoring", "Preparation time, consistency, decisions made on time"],
@@ -635,7 +635,7 @@ export const insights: Insight[] = [
         heading: "When AI workflow automation is not a good fit",
         paragraphs: [
           "A workflow is not ready for AI automation when the task is rare, subjective, poorly documented, or dependent on context that is not available to the system. In those cases, the right first step is usually process mapping, a clearer form or data cleanup.",
-          "The goal is not to remove every manual step. The goal is to reduce repetitive work while keeping human judgement where it protects quality, trust or commercial outcomes. To test a specific candidate, use the [AI automation assessment checklist](/insights/how-to-know-if-a-workflow-is-worth-automating), or see how SmartCore runs a [workflow audit and pilot](/#how-it-works).",
+          "Aim to reduce repetitive work while keeping human judgement where it protects quality, trust or revenue. To test a specific candidate, use the [AI automation assessment checklist](/insights/how-to-know-if-a-workflow-is-worth-automating), or see how SmartCore runs a [workflow audit and pilot](/#how-it-works).",
         ],
       },
     ],
@@ -2973,7 +2973,7 @@ export const insights: Insight[] = [
     description:
       "How AI workflows can turn tickets, documents, spreadsheets, and team updates into consistent reports, summaries, and release notes.",
     seoDescription:
-      "How reporting automation with AI turns tickets, spreadsheets, documents and team updates into consistent, evidence-linked reports people can act on.",
+      "How reporting automation with AI turns tickets, spreadsheets, documents and team updates into consistent, evidence-linked reports, approved by an owner before they go out.",
     category: "Automation Example",
     readingTime: "11 min read",
     publishedAt: "2026-07-23",
@@ -3007,24 +3007,18 @@ export const insights: Insight[] = [
         "Production requirement: approved sources, audience-specific templates, missing-context flags, and human sign-off.",
       ],
     },
-    outcome: {
-      value: "200-800",
-      label: "hours/year modelled effort reduction",
-      detail:
-        "A prior release-reporting workflow modelled 200-800 hours of annual effort reduction, depending on release cadence and number of teams involved.",
-    },
     takeaways: [
       "The value is consistency: fewer missed updates, clearer summaries, and less manual assembly work.",
       "Inputs often come from Jira, docs, spreadsheets, Slack, deployment notes, and internal knowledge bases.",
       "A good workflow groups changes by audience and purpose before drafting.",
-      "Human approval is essential before reports or release notes are shared broadly.",
+      "Get human approval before reports or release notes are shared widely.",
     ],
     sections: [
       {
         heading: "What reporting automation is",
         paragraphs: [
           "Reporting automation is the process of generating recurring reports automatically from the systems where the work happens, such as a helpdesk, ERP, project tracker, spreadsheets and team chat. Traditional automated reporting pulls numbers into a fixed template. AI reporting automation adds the part people used to write by hand: grouping updates into themes, explaining what changed since the last report, flagging missing context and adjusting the language for each audience.",
-          "It is one of the four areas where AI workflow automation pays back most reliably, alongside support, documents and product data, because the work repeats on a schedule, the inputs already exist and the quality of the output is easy to judge. If you are still deciding where to start, the [AI workflow automation examples](/insights/ai-workflow-automation-examples) show how reporting compares with other first projects.",
+          "It is one of the four areas SmartCore focuses on, alongside support, documents and product data, because the work repeats on a schedule, the inputs already exist and the quality of the output is easy to judge. If you are still deciding where to start, the [AI workflow automation examples](/insights/ai-workflow-automation-examples) show how reporting compares with other first projects.",
         ],
       },
       {
@@ -3043,18 +3037,17 @@ export const insights: Insight[] = [
         },
       },
       {
-        heading: "Why Manual Reporting Loses Context",
+        heading: "Why manual reporting loses context",
         paragraphs: [
           "Internal reporting often depends on one person pulling context from tickets, documents, messages, and spreadsheets. When that person is busy, updates become late, inconsistent, or too technical for the intended audience.",
           "This is a classic automation candidate because the work is repeated, the inputs are available, and the output format can usually be standardised.",
         ],
       },
       {
-        heading: "How AI Reporting Automation Works",
+        heading: "How AI reporting automation works",
         paragraphs: [
           "A reporting workflow collects source updates, groups them into themes, rewrites them for the target audience, adds missing context, and sends a draft for approval.",
-          "Atlassian's release-note guidance and Rovo examples show the same operating pattern: source work items, select fields, draft or summarise, adjust for audience, then review before publishing.",
-          "For one release-reporting workflow, the modelled annual effort reduction was 200-800 hours, depending on deployment frequency, team count, and review requirements.",
+          "Atlassian's release-note guidance shows the same operating pattern: source work items, select fields, draft or summarise, adjust for audience, then review before publishing.",
         ],
         table: {
           columns: ["Input", "Output"],
@@ -3068,7 +3061,7 @@ export const insights: Insight[] = [
         },
       },
       {
-        heading: "Audience-Aware AI Reporting Outputs",
+        heading: "Audience-aware reporting outputs",
         paragraphs: [
           "The same source material should not produce the same report for every audience. Product leaders, support teams, engineering teams, customers, and executives need different language and levels of detail.",
         ],
@@ -3119,7 +3112,7 @@ export const insights: Insight[] = [
         ],
       },
       {
-        heading: "Reporting Automation Controls",
+        heading: "Reporting automation controls",
         paragraphs: [
           "Reporting workflows should keep source links, show what changed since the last report, and require approval before publishing externally or to large internal audiences.",
           "The system should make it easy to correct tone, grouping, and missing context so the next run improves rather than repeating the same editorial work.",

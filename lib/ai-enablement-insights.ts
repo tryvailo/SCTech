@@ -1,4 +1,4 @@
-import type { Insight } from "@/lib/insights"
+import type { Insight, InsightReviewer } from "@/lib/insights"
 
 const sources = {
   nistRmf: {
@@ -55,6 +55,11 @@ const sources = {
   },
 }
 
+const reviewer: InsightReviewer = {
+  name: "Alex Tryvailo, PhD",
+  affiliation: "SmartCore Technologies",
+}
+
 export const aiEnablementInsights: Insight[] = [
   {
     slug: "what-is-ai-enablement",
@@ -70,6 +75,9 @@ export const aiEnablementInsights: Insight[] = [
     updatedAt: "2026-08-19",
     targetQuery: "AI enablement",
     searchIntent: "Informational",
+    reviewer,
+    editorialNote:
+      "Written by Alex Tryvailo, PhD, for SmartCore Technologies from the AI enablement operating model used in SmartCore engagements.",
     keywords: [
       "AI enablement",
       "AI enablement strategy",
@@ -230,6 +238,9 @@ export const aiEnablementInsights: Insight[] = [
     updatedAt: "2026-08-19",
     targetQuery: "AI readiness assessment",
     searchIntent: "Commercial Investigation",
+    reviewer,
+    editorialNote:
+      "Written by Alex Tryvailo, PhD, for SmartCore Technologies as a readiness scorecard for leadership and operations teams.",
     keywords: [
       "AI readiness assessment",
       "AI maturity assessment",
@@ -388,6 +399,9 @@ export const aiEnablementInsights: Insight[] = [
     updatedAt: "2026-08-19",
     targetQuery: "AI governance framework",
     searchIntent: "Implementation",
+    reviewer,
+    editorialNote:
+      "Written by Alex Tryvailo, PhD, for SmartCore Technologies as a practical governance guide aligned with the NIST AI RMF and UK ICO guidance.",
     keywords: [
       "AI governance framework",
       "responsible AI framework",
@@ -547,6 +561,9 @@ export const aiEnablementInsights: Insight[] = [
     updatedAt: "2026-11-28",
     targetQuery: "fractional AI officer",
     searchIntent: "Commercial Investigation",
+    reviewer,
+    editorialNote:
+      "Written by Alex Tryvailo, PhD, for SmartCore Technologies, which offers fractional and interim AI leadership.",
     keywords: [
       "fractional AI officer",
       "fractional chief AI officer",
@@ -574,14 +591,14 @@ export const aiEnablementInsights: Insight[] = [
     takeaways: [
       "Do not select the model by title; select it by mandate, decision rights, capacity, and duration.",
       "One individual rarely covers strategy, governance, product, automation, change, and implementation equally well.",
-      "A company-led service is strongest when deliverables and acceptance criteria are explicit.",
+      "A consultancy-led service works best when deliverables and acceptance criteria are explicit.",
       "A fractional or interim engagement should leave assets and ownership behind, not create permanent dependency.",
     ],
     sections: [
       {
         heading: "The four models solve different problems",
         paragraphs: [
-          "AI leadership is often described as one role even when the brief combines executive alignment, governance, use-case discovery, workflow redesign, technical delivery, training, and benefits measurement. The right commercial model depends on which of those responsibilities are genuinely required now.",
+          "AI leadership is often described as one role even when the brief combines executive alignment, governance, use-case discovery, workflow redesign, technical delivery, training, and benefits measurement. The right model depends on which of those responsibilities are required now. If the gap is the whole operating capability rather than one role, start with [what AI enablement involves](/insights/what-is-ai-enablement).",
         ],
         table: {
           columns: ["Model", "Best fit", "Main limitation"],
@@ -596,21 +613,21 @@ export const aiEnablementInsights: Insight[] = [
       {
         heading: "What current market signals show",
         paragraphs: [
-          "The UK market for contract and interim AI leadership is real but still specialised. IT Jobs Watch tracks a steady flow of Head of AI contract vacancies, and the Institute of Interim Management's 2026 survey shows continued demand for interim leaders across the private sector. Both sources are worth checking for current rate benchmarks before you set a budget.",
+          "The UK market for contract and interim AI leadership is real but still specialised. IT Jobs Watch publishes live UK vacancy and rate data for Head of AI contract roles, and the Institute of Interim Management publishes an annual survey of the interim market. Check both for current benchmarks before you set a budget.",
           "Market benchmarks are signals, not a guaranteed figure for a particular person. Sector knowledge, executive credibility, delivery evidence, onsite requirements, IR35 status and the ability to own outcomes all affect the commercial terms. For companies that are not ready for a full appointment, a fixed-scope [AI Opportunity Sprint](/#ai-leadership) or a [12-month AI transformation roadmap](/insights/ai-transformation-roadmap) with fractional ownership is often the lower-risk start.",
         ],
       },
       {
-        heading: "When a company-led enablement pod is better",
+        heading: "When a consultancy-led delivery pod is better",
         paragraphs: [
           "A pod is useful when the brief is team-shaped: one senior person must align leaders and own the programme, while product, automation, data, or implementation specialists are needed intermittently. The client receives one accountable lead and one delivery plan rather than recruiting several disconnected contractors.",
-          "The pod should not be marketed as several people for the price of one employee. It should be sold as a defined service with named responsibilities, capacity boundaries, milestones, acceptance criteria, change control, and handover.",
+          "A good pod is a defined service with named responsibilities, capacity limits, milestones, acceptance criteria, change control and handover.",
         ],
       },
       {
         heading: "A practical decision checklist",
         paragraphs: [
-          "Use the following questions before opening a permanent role or signing a consultancy engagement.",
+          "Use the following questions before opening a permanent role or signing a consultancy engagement. An [AI readiness assessment](/insights/ai-readiness-assessment) answers several of them, and the [AI governance framework](/insights/ai-governance-framework-for-adoption) shows what the new leader will need to own.",
         ],
         bullets: [
           "Is the mandate permanent, or does the organisation first need a 90–180 day operating model and evidence base?",
@@ -642,7 +659,7 @@ export const aiEnablementInsights: Insight[] = [
       {
         question: "Is a fractional AI officer the same as an AI consultant?",
         answer:
-          "Not exactly. A fractional officer normally holds recurring decision responsibility inside the leadership cadence. A consultant may advise or own a defined project without acting as an embedded executive. Some engagements combine both models explicitly.",
+          "No. A fractional officer normally holds recurring decision responsibility inside the leadership cadence. A consultant may advise or own a defined project without acting as an embedded executive. Some engagements combine both models explicitly.",
       },
       {
         question: "When should a company hire a full-time Head of AI?",
@@ -655,7 +672,7 @@ export const aiEnablementInsights: Insight[] = [
           "Yes, when the client contracts transparently with a consultancy and the Statement of Work defines the accountable lead, supporting roles, deliverables, quality responsibility, information access, and change control.",
       },
       {
-        question: "How should an AI enablement engagement be priced?",
+        question: "How are AI leadership engagements usually structured?",
         answer:
           "Advisory and fractional leadership often use monthly retainers. Interim appointments may use day rates. Assessments and workflow pilots are usually clearer as fixed-scope projects. Delivery pods need an agreed capacity and change-control mechanism.",
       },
@@ -675,13 +692,16 @@ export const aiEnablementInsights: Insight[] = [
     description:
       "A practical guide to customer-service automation across ticket triage, agent assistance, QA, knowledge gaps, escalation, and Voice of Customer intelligence.",
     seoDescription:
-      "Automate customer service beyond the chatbot: ticket triage, agent assist, QA of every conversation, knowledge gaps and feedback analysis, with human review.",
+      "Automate customer service beyond the chatbot: ticket triage, agent assist, risk-based QA, knowledge gaps and feedback analysis, with human review.",
     category: "Guide",
     readingTime: "14 min read",
     publishedAt: "2026-08-19",
     updatedAt: "2026-11-28",
     targetQuery: "customer service automation",
     searchIntent: "Commercial Investigation",
+    reviewer,
+    editorialNote:
+      "Written by Alex Tryvailo, PhD, for SmartCore Technologies as a guide for support and CX leaders. No client data is used.",
     keywords: [
       "customer service automation",
       "automated customer service",
@@ -695,7 +715,7 @@ export const aiEnablementInsights: Insight[] = [
       "Zendesk AI automation",
     ],
     summary:
-      "The strongest customer-service automation programmes do not begin with full autonomous resolution. They begin with measurable support workflows such as classification, routing, agent assistance, QA coverage, knowledge-gap detection, escalation, and evidence-backed Voice of Customer analysis.",
+      "Customer service automation uses AI and workflow tools to handle the repetitive parts of support, such as triage, routing, reply drafting and QA, while agents keep the decisions. The strongest programmes start with these measurable workflows and add autonomous resolution later, for clearly low-risk requests only.",
     answerBox: {
       heading: "What should customer service automation include?",
       paragraphs: [
@@ -711,7 +731,7 @@ export const aiEnablementInsights: Insight[] = [
       ],
     },
     takeaways: [
-      "Start with agent-assist and operational intelligence before autonomous customer decisions.",
+      "Start with agent assist and insight work such as QA and trend detection before autonomous customer decisions.",
       "Support automation is attractive because volume, response time, quality, and repeat contact are measurable.",
       "Reviews are more valuable when analysed together with tickets, conversations, and survey feedback.",
       "The first pilot needs a representative evaluation set and a clear manual fallback.",
@@ -721,8 +741,8 @@ export const aiEnablementInsights: Insight[] = [
         heading: "Why customer service is a strong first workflow",
         paragraphs: [
           "Customer support produces repeated, text-rich work with visible queues, service levels, rework, and escalation. That makes it easier to build a baseline and test whether AI improves an operational outcome.",
-          "In an NBER field study involving 5,179 customer-support agents, access to a generative AI assistant increased productivity by nearly 14 percent on average, with larger gains among less experienced workers. This is evidence for agent assistance in a specific environment, not a universal promise for every contact centre.",
-          "McKinsey's 2025 global survey also identified contact-centre and customer-service automation among commonly reported AI use cases, while noting that scaling from pilots to material value remains difficult for most organisations.",
+          "In an NBER field study involving 5,179 customer-support agents, access to a generative AI assistant increased productivity, measured as issues resolved per hour, by about 14 per cent on average, with larger gains among less experienced workers. This is evidence for agent assistance in a specific environment, not a universal promise for every contact centre.",
+          "McKinsey's 2025 global survey lists service operations among the functions where organisations most often report using AI, and notes that most organisations still struggle to scale from pilots to material value.",
         ],
       },
       {
@@ -774,7 +794,7 @@ export const aiEnablementInsights: Insight[] = [
       {
         heading: "How to choose the first pilot",
         paragraphs: [
-          "Choose a workflow with sufficient volume, accessible historical examples, a known reviewer, a manual fallback, and a business metric that can change within six to ten weeks. If several candidates compete, score them with an [AI use case prioritization](/insights/ai-use-case-prioritization) method first.",
+          "Choose a workflow with sufficient volume, accessible historical examples, a known reviewer, a manual fallback, and a business metric that can change within about six weeks. If several candidates compete, score them with an [AI use case prioritization](/insights/ai-use-case-prioritization) method first.",
         ],
         table: {
           columns: ["Check", "Good signal", "Warning"],
@@ -818,7 +838,7 @@ export const aiEnablementInsights: Insight[] = [
         heading: "Where Review Intelligence fits",
         paragraphs: [
           "Public reviews are a useful customer signal but rarely the whole operational picture (see [AI review analysis](/insights/review-intelligence-automation)). Their value increases when themes can be compared with ticket reasons, chat transcripts, surveys, product releases, and escalation history.",
-          "A broader Voice of Customer workflow can preserve the original evidence, classify themes consistently, flag sample limitations, and route findings to CX, product, support, and leadership owners. This turns review automation from a reporting exercise into part of an operating system.",
+          "A broader Voice of Customer workflow can preserve the original evidence, classify themes consistently, flag sample limitations, and route findings to CX, product, support, and leadership owners. That way, reviews feed decisions in support, product and CX instead of ending up on a monthly slide.",
         ],
       },
     ],
