@@ -250,7 +250,7 @@ export const aiTransformationInsights: Insight[] = [
       {
         question: "Do we need a Chief AI Officer to run an AI transformation?",
         answer:
-          "Not always. Many mid-sized companies start with a [fractional or interim AI lead](/insights/fractional-ai-officer-vs-interim-head-of-ai) who owns the roadmap for the first 6 to 12 months, then decide whether a permanent role is justified by the size of the portfolio.",
+          "Not always. Many mid-sized companies start with a [fractional Chief AI Officer](/insights/fractional-chief-ai-officer) or an interim AI lead who owns the roadmap for the first 6 to 12 months, then decide whether a permanent role is justified by the size of the portfolio.",
       },
       {
         question: "What should the first AI transformation project be?",

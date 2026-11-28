@@ -1,6 +1,7 @@
 import { siteConfig } from "@/lib/seo"
 import { aiEnablementInsights } from "@/lib/ai-enablement-insights"
 import { aiTransformationInsights } from "@/lib/ai-transformation-insights"
+import { aiLeadershipInsights } from "@/lib/ai-leadership-insights"
 
 export type InsightCategory =
   | "Guide"
@@ -207,6 +208,7 @@ const alexTryvailoReviewer: InsightReviewer = {
 
 export const insights: Insight[] = [
   ...aiTransformationInsights,
+  ...aiLeadershipInsights,
   ...aiEnablementInsights,
   {
     slug: "ai-workflow-automation-examples",
@@ -2313,12 +2315,6 @@ export const insights: Insight[] = [
         "Production requirement: issue category, evidence, confidence, reviewer action, and downstream handoff.",
       ],
     },
-    outcome: {
-      value: "2.1M+",
-      label: "catalogue images processed",
-      detail:
-        "A prior controlled QA workflow processed more than 2.1 million product images and converted visual inspection into reviewable exception queues.",
-    },
     takeaways: [
       "The workflow works best when issue categories are explicit and review queues are easy to inspect.",
       "AI should flag exceptions, not silently replace merchandising or brand approval.",
@@ -2338,7 +2334,7 @@ export const insights: Insight[] = [
         paragraphs: [
           "A practical image QA workflow collects assets from catalogue or image-management systems, runs multimodal checks against a defined taxonomy, then routes flags into cleanup, replacement, or human-review queues.",
           "The key is to keep the AI output inspectable. Each flag should include the asset, product identifier, issue category, confidence, and recommended next action.",
-          "In one representative build, the workflow handled more than 2.1 million catalogue images and turned broad manual inspection into a structured queue of visible exceptions. It usually runs alongside [product data enrichment](/insights/product-data-cleanup-automation), so the same reviewers see attribute and image issues together.",
+          "In one representative build, the workflow checked the whole catalogue instead of a manual sample and turned broad visual inspection into a structured queue of visible exceptions. It usually runs alongside [product data enrichment](/insights/product-data-cleanup-automation), so the same reviewers see attribute and image issues together.",
         ],
         table: {
           columns: ["Workflow step", "Operational output"],
@@ -2748,7 +2744,7 @@ export const insights: Insight[] = [
       value: "95%",
       label: "shorter review cycle time",
       detail:
-        "A prior review-intelligence workflow reduced cycle time from 3.5 days to 4 hours while increasing throughput from 16 to 597 reviews per hour.",
+        "A prior review-intelligence workflow cut end-to-end cycle time by about 95% and raised processing throughput roughly 37-fold.",
     },
     takeaways: [
       "The goal is not just sentiment scoring. Teams need themes, evidence, changes over time, and operational ownership.",
@@ -2769,7 +2765,7 @@ export const insights: Insight[] = [
         heading: "How Review Intelligence Automation Works",
         paragraphs: [
           "A review intelligence workflow collects reviews from selected sources, removes duplicates, classifies each review into a taxonomy, extracts evidence snippets, summarises patterns, and publishes dashboards or reports for product and operations teams.",
-          "In a prior workflow, processing increased from 16 to 597 reviews per hour and the end-to-end review cycle moved from 3.5 days to 4 hours. That is roughly a 95% shorter cycle time, before any business-specific interpretation is applied. Reviews become more useful when combined with support tickets and chats, as described in [customer service automation with AI](/insights/customer-service-automation-with-ai).",
+          "In a prior workflow, processing throughput rose roughly 37-fold and the end-to-end review cycle became about 95% shorter, before any business-specific interpretation was applied. Reviews become more useful when combined with support tickets and chats, as described in [customer service automation with AI](/insights/customer-service-automation-with-ai).",
         ],
         table: {
           columns: ["Layer", "What it produces"],
@@ -2786,7 +2782,7 @@ export const insights: Insight[] = [
         heading: "From Review Analytics to Decision Intelligence",
         paragraphs: [
           "A prior ecommerce review-intelligence workflow showed why review analytics should not stop at sentiment charts. The useful product was a decision layer: a health score, top risks and wins, confidence labels, and a path from each summary back to the underlying public review examples.",
-          "The workflow increased coverage from 5.5% of available category reviews to 74.4%, shortened the review cycle from 28 hours to 4 hours, and increased processing throughput from 16 to nearly 600 reviews per hour. Those numbers mattered because the output became easier for decision-makers to use, not because the model produced more labels.",
+          "The workflow increased coverage from 5.5% of available category reviews to 74.4%, shortened the category review cycle by about 86%, and raised processing throughput roughly 37-fold. Those numbers mattered because the output became easier for decision-makers to use, not because the model produced more labels.",
         ],
         table: {
           columns: ["Layer", "Production lesson"],
@@ -2882,12 +2878,6 @@ export const insights: Insight[] = [
         "Production requirement: exact claim, source evidence, verdict, caveat, and editorial approval.",
       ],
     },
-    outcome: {
-      value: "100+",
-      label: "articles/day verification capacity",
-      detail:
-        "A prior source-grounded content workflow supported verification capacity above 100 articles per day with claim-level evidence and editorial review.",
-    },
     takeaways: [
       "AI-generated or supplier-written content should be checked before publication, especially when it makes factual claims.",
       "The workflow should preserve the exact claim, evidence, source, confidence, and reviewer decision.",
@@ -2906,7 +2896,7 @@ export const insights: Insight[] = [
         heading: "How AI Content Fact-Checking Automation Works",
         paragraphs: [
           "A fact-checking workflow extracts factual claims from draft content, checks those claims against approved sources, classifies each claim, and returns an evidence report for editors.",
-          "A representative source-grounded workflow supported more than 100 articles per day of verification capacity by separating claim extraction, evidence retrieval, verdict labels, and editorial approval.",
+          "A representative source-grounded workflow raised daily verification capacity by separating claim extraction, evidence retrieval, verdict labels, and editorial approval, so editors only reviewed claims that needed judgement.",
         ],
         table: {
           columns: ["Step", "Output"],
@@ -3332,7 +3322,7 @@ export const insights: Insight[] = [
         heading: "Production Pattern: Public Review Signals as Market Radar",
         paragraphs: [
           "A prior ecommerce workflow used public review signals as an early market radar. The goal was not reputation management or competitor surveillance. The goal was to read category-level trust signals, classify them consistently, and turn recurring movement into something product, CX, logistics, and leadership teams could review.",
-          "The workflow moved from small manual samples to broader review coverage. Coverage increased from 5.5% of available category reviews to 74.4%, cycle time moved from 28 hours to 4 hours, and throughput increased from 16 reviews per hour to nearly 600. The important lesson was not only speed. The system became useful when the output changed from a spreadsheet to a confidence-labelled decision dashboard.",
+          "The workflow moved from small manual samples to broader review coverage. Coverage increased from 5.5% of available category reviews to 74.4%, cycle time fell by about 86%, and throughput rose roughly 37-fold. The important lesson was not only speed. The system became useful when the output changed from a spreadsheet to a confidence-labelled decision dashboard.",
         ],
         table: {
           columns: ["Workflow layer", "Production lesson"],

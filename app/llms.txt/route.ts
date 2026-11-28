@@ -14,6 +14,7 @@ export function GET() {
     "ai-transformation-roadmap",
     "ai-adoption-framework",
     "ai-use-case-prioritization",
+    "fractional-chief-ai-officer",
     "what-is-ai-enablement",
     "fractional-ai-officer-vs-interim-head-of-ai",
     "ai-readiness-assessment",

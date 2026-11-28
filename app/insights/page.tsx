@@ -54,17 +54,17 @@ const representativeOutcomes = [
   {
     value: "95%",
     label: "shorter review cycle time",
-    detail: "3.5 days to 4 hours in a prior review-intelligence workflow",
+    detail: "end-to-end cycle in a prior review-intelligence workflow",
   },
   {
-    value: "2.1M+",
-    label: "images processed",
-    detail: "catalogue image QA converted into reviewable exception queues",
+    value: "37x",
+    label: "higher review throughput",
+    detail: "same workflow, with confidence labels and human review kept in the loop",
   },
   {
-    value: "100+",
-    label: "articles/day",
-    detail: "source-grounded verification capacity with editorial review",
+    value: "5.5% → 74.4%",
+    label: "review signal coverage",
+    detail: "share of available category reviews analysed instead of manual samples",
   },
   {
     value: "Up to 96%",
@@ -85,6 +85,7 @@ const readerPaths = [
     title: "Decide how the work should be delivered",
     description: "Compare leadership models, service providers, tools, and custom delivery against the mandate you have.",
     slugs: [
+      "fractional-chief-ai-officer",
       "fractional-ai-officer-vs-interim-head-of-ai",
       "ai-workflow-automation-services",
       "ai-automation-consulting-tool-or-custom-workflow",

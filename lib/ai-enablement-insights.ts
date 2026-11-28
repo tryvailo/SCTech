@@ -555,14 +555,13 @@ export const aiEnablementInsights: Insight[] = [
     readingTime: "10 min read",
     publishedAt: "2026-08-19",
     updatedAt: "2026-11-28",
-    targetQuery: "fractional AI officer",
+    targetQuery: "fractional AI officer vs interim head of AI",
     searchIntent: "Commercial Investigation",
     reviewer,
     editorialNote:
       "Written by Alex Tryvailo, PhD, for SmartCore Technologies, which offers fractional and interim AI leadership.",
     keywords: [
       "fractional AI officer",
-      "fractional chief AI officer",
       "interim head of AI",
       "AI enablement consultant",
       "AI transformation lead",
@@ -594,7 +593,7 @@ export const aiEnablementInsights: Insight[] = [
       {
         heading: "The four models solve different problems",
         paragraphs: [
-          "AI leadership is often described as one role even when the brief combines executive alignment, governance, use-case discovery, workflow redesign, technical delivery, training, and benefits measurement. The right model depends on which of those responsibilities are required now. If the gap is the whole operating capability rather than one role, start with [what AI enablement involves](/insights/what-is-ai-enablement).",
+          "AI leadership is often described as one role even when the brief combines executive alignment, governance, use-case discovery, workflow redesign, technical delivery, training, and benefits measurement. The right model depends on which of those responsibilities are required now. For a step-by-step view of the fractional option, see [what a fractional Chief AI Officer does in the first six months](/insights/fractional-chief-ai-officer). If the gap is the whole operating capability rather than one role, start with [what AI enablement involves](/insights/what-is-ai-enablement).",
         ],
         table: {
           columns: ["Model", "Best fit", "Main limitation"],
@@ -675,8 +674,8 @@ export const aiEnablementInsights: Insight[] = [
     ],
     sources: [sources.iim2026, sources.itJobsWatchHeadAi, sources.ukAdoptionResearch, sources.microsoftPlan],
     related: [
+      "fractional-chief-ai-officer",
       "ai-transformation-roadmap",
-      "what-is-ai-enablement",
       "ai-governance-framework-for-adoption",
       "ai-readiness-assessment",
     ],

@@ -70,6 +70,7 @@ export const insightTopics: InsightTopic[] = [
       "ai-use-case-prioritization",
       "ai-readiness-assessment",
       "ai-governance-framework-for-adoption",
+      "fractional-chief-ai-officer",
       "fractional-ai-officer-vs-interim-head-of-ai",
       "customer-service-automation-with-ai",
       "how-to-know-if-a-workflow-is-worth-automating",
