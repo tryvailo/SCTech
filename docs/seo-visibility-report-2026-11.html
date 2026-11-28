@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO-видимость SmartCore: отчёт, ноябрь 2026</title>
+<style>
+:root{--bg:#fafaf8;--fg:#1b1b1f;--muted:#5d5d66;--line:#e2e2dc;--card:#ffffff;--accent:#1275d8;--warm:#c4741c;--ok:#1f8a4c;--warn:#b0560e;--bad:#b3261e;--code:#f0f0ea}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0f12;--fg:#ececf0;--muted:#a3a3ad;--line:#2a2a31;--card:#17171c;--accent:#5aa7f0;--warm:#e3a35b;--ok:#4cc17d;--warn:#e8964a;--bad:#f2867e;--code:#202027}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:40px 24px 80px}
+h1{font-size:34px;line-height:1.2;font-weight:600;margin:0 0 8px}
+h2{font-size:24px;margin:48px 0 12px;padding-top:16px;border-top:1px solid var(--line)}
+h3{font-size:18px;margin:24px 0 8px}
+.muted{color:var(--muted)}
+.lead{font-size:18px;color:var(--muted);max-width:820px}
+code{background:var(--code);padding:1px 6px;border-radius:4px;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:13px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{margin-top:0}
+.kpi{font-size:30px;font-weight:600;line-height:1.2}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin:2px 4px 2px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card);border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);background:var(--code)}
+.tablewrap{overflow-x:auto;border-radius:8px}
+.before{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--bad);margin-bottom:6px}
+.after{color:var(--fg)}
+.n{display:inline-block;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:4px}
+.callout{border-left:4px solid var(--warm);background:var(--card);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+.callout.bad{border-color:var(--bad)}
+.callout.ok{border-color:var(--ok)}
+ol.decisions>li{margin-bottom:16px}
+.prio{font-size:11px;font-weight:600;padding:1px 7px;border-radius:4px;margin-right:6px;color:#fff;white-space:nowrap}
+.p1{background:var(--bad)}.p2{background:var(--warn)}.p3{background:var(--accent)}
+nav.toc{columns:2;font-size:14px}
+a{color:var(--accent)}
+.score td:nth-child(n+2){text-align:center}
+</style>
+</head>
+<body>
+<main>
+<p class="muted">SmartCore Technologies · ветка <code>claude/seo-visibility-b1ec9e</code> · 28 ноября 2026</p>
+<h1>SEO-видимость сайта: аудит, обновление статей и три новые статьи</h1>
+<p class="lead">Всё сделано локально, в отдельной ветке. Ничего не запушено, не смёрджено и не задеплоено. Ниже: что проверено, что найдено, что изменено на каждой странице, новые статьи, итоги двух раундов ревью и вопросы, которые остаются за вами.</p>
+
+<div class="grid" style="margin-top:24px">
+  <div class="card"><div class="kpi">3</div>новые статьи: AI transformation, AI adoption, приоритизация use cases, все на вашей методологии</div>
+  <div class="card"><div class="kpi">22</div>существующие статьи проверены; у 21 обновлены title, description или ключ, 3 переписаны и расширены</div>
+  <div class="card"><div class="kpi">5 000+</div>запросов в месяц (US+UK, Serpstat) по темам transformation, adoption, maturity model и roadmap. Отдельной страницы под них раньше не было</div>
+  <div class="card"><div class="kpi">0</div>длинных тире в тексте сайта; нет цен; нет Gorgias и Claude Code</div>
+</div>
+
+<nav class="toc" style="margin-top:28px">
+<a href="#audit">1. Что проверено</a><br>
+<a href="#findings">2. Что найдено</a><br>
+<a href="#keywords">3. Ключевые слова и карта страниц</a><br>
+<a href="#new">4. Новые статьи</a><br>
+<a href="#pages">5. Изменения по страницам (было → стало)</a><br>
+<a href="#tech">6. Технические изменения</a><br>
+<a href="#review">7. Два раунда ревью</a><br>
+<a href="#decisions">8. Что решить вам</a><br>
+<a href="#preview">9. Как посмотреть локально</a><br>
+<a href="#commits">10. Коммиты</a>
+</nav>
+
+<h2 id="audit">1. Что проверено</h2>
+<ul>
+<li><strong>Все 22 статьи Insights</strong> в <code>lib/insights.ts</code> и <code>lib/ai-enablement-insights.ts</code>: title, description, H1/H2, основной ключ, вступление (есть ли ответ в первых фразах), FAQ, внутренние ссылки, даты, источники, сигналы E-E-A-T.</li>
+<li><strong>5 тематических хабов</strong> (<code>lib/insight-topics.ts</code>) и страница <code>/insights</code>.</li>
+<li><strong>SEO-инфраструктура</strong>: <code>lib/seo.ts</code>, шаблон title, schema в <code>app/layout.tsx</code> и на страницах статей, canonical, OG/Twitter, <code>sitemap.ts</code>, <code>robots.ts</code>, <code>llms.txt</code>, <code>feed.xml</code>.</li>
+<li><strong>Страница автора</strong> <code>/about/alex-tryvailo</code> и <code>siteConfig.experts.alexTryvailo</code>.</li>
+<li><strong>Предыдущие ревью</strong>: <code>docs/insights-seo-review-2026-07-23.md</code>, <code>docs/content-maturity-keyword-audit-2026-08-11.md</code> и план страницы <code>docs/ai-workflow-automation-page-plan.html</code> (он лежит в основной папке, в репозиторий не добавлен).</li>
+<li><strong>Спрос</strong>: Serpstat (Google US и UK, ноябрь 2026), около 130 запросов, плюс web search по выдаче для «AI transformation roadmap» и «AI adoption framework / maturity model».</li>
+<li><strong>Источники методологии</strong>: TRIZ-плейбук из вашей статьи на LinkedIn; <code>constructor-ai-opportunity-playbook.html</code> (две дорожки, 4 уровня навыков, цикл enablement, 10 ловушек); <code>wa-technology-ai-enablement-interview-deck.html</code> (Assess → Enable → Govern, 5-месячная программа); «AI Enablement (AI for Work)»; «AI-Native Organization Playbook». Из материалов AUTODOC взяты только общие идеи, без названия компании и без данных.</li>
+</ul>
+
+<h2 id="findings">2. Что найдено</h2>
+<h3>Технические проблемы (исправлены)</h3>
+<ul>
+<li><strong>Title обрезались в выдаче.</strong> Суффикс был « | SmartCore Technologies» (24 символа), и часть title доходила до 79 символов. Теперь суффикс « | SmartCore», все title статей укладываются в 46–60 символов.</li>
+<li><strong>У статей не было своих картинок для соцсетей и schema.</strong> Все статьи и хабы показывали одну общую картинку, а в Article JSON-LD не было <code>image</code>. Теперь у каждой статьи и хаба своя OG-картинка с заголовком (пререндер при сборке), и она же указана в schema.</li>
+<li><strong>Ошибки в schema.</strong> WebPage главной выводился на каждой странице сайта, то есть каждая статья «называла себя» главной. <code>reviewedBy</code> стоял в Article, хотя в schema.org это свойство WebPage. У Organization не было логотипа. Исправлено: у каждой статьи свой WebPage с <code>reviewedBy</code> и <code>lastReviewed</code>, WebPage главной только на главной, PNG-логотип по адресу <code>/logo.png</code>.</li>
+<li><strong>RSS был невалиден</strong> (<code>lastBuildDate</code> внутри <code>item</code>), а ссылка на RSS пропадала со страниц статей. Исправлено.</li>
+<li><strong>Sitemap</strong> ставил дату изменения главной и /insights в «сегодня» при каждой сборке. Из-за этого Google перестаёт доверять датам. Теперь даты фиксированные.</li>
+<li><strong>В сайдбаре статьи читатель видел служебные SEO-метки</strong> «Search intent: Informational / Commercial Investigation». Заменены на «Last reviewed» и время чтения.</li>
+<li><strong>Внутри текста статей нельзя было ставить ссылки</strong>, был только блок «Related». Добавлена поддержка ссылок вида <code>[текст](/insights/slug)</code> в абзацах, списках, FAQ и вступлениях хабов; в JSON-LD они вырезаются. В статьях теперь около 50 контекстных внутренних ссылок, все проверены на существование страниц.</li>
+<li><strong>Breadcrumbs</strong>: добавлен уровень хаба (Home → Insights → Хаб → Статья), у статей из нескольких хабов основной хаб задан явно.</li>
+</ul>
+<h3>Контент</h3>
+<ul>
+<li><strong>Не было страниц под самые востребованные темы</strong>: AI transformation (1 600/мес US, KD 8), AI adoption (1 300, KD 8), AI maturity model (480, KD 11), AI roadmap (590). Закрыто тремя новыми статьями.</li>
+<li><strong>Каннибализация.</strong> Четыре коммерческие статьи пересекались по «consultant / consulting / agency / services», а статья <code>ai-automation-consulting-tool-or-custom-workflow</code> целилась в «AI automation consulting», у которого по Serpstat почти нет спроса. Теперь у каждой статьи один основной ключ, пересекающиеся ключи убраны. Хабы больше не целятся в те же запросы, что статьи: хаб AI enablement переименован в «AI Enablement and Transformation», хабы документов и товарных данных переведены на «document processing automation» и «product data automation».</li>
+<li><strong>Тонкие статьи.</strong> «What is AI workflow automation» (около 330 слов) и «Reporting automation» (около 270 слов) переписаны под реальный спрос: определение основной услуги и «reporting automation» / «automated reporting» (по 320/мес US). Статья про customer service расширена.</li>
+<li><strong>Цены.</strong> В статье про fractional AI officer были рыночные дневные ставки (£750, £907, £1 100). По вашему правилу убраны, ссылки на источники остались.</li>
+<li><strong>Странные targetQuery</strong> вроде «AI image QA compliance automation product catalogues» и «AI reporting automation internal teams» показывались читателю в сайдбаре. Заменены нормальными запросами.</li>
+<li><strong>E-E-A-T.</strong> У пяти статей про AI enablement не было автора-рецензента и editorial note; добавлены. На странице автора появились раздел «How these guides are written» (стандарты редакции, без новых биографических утверждений) и ссылки на хабы.</li>
+</ul>
+<div class="callout bad"><strong>Не исправлено, нужно ваше решение:</strong> в нескольких старых статьях и на <code>/insights</code> остались конкретные метрики прошлых проектов («a prior workflow…»). Они могут попадать под NDA. Подробности в разделе 8.</div>
+
+<h2 id="keywords">3. Ключевые слова и карта страниц</h2>
+<p class="muted">Serpstat, Google US и UK, ноябрь 2026. KD: сложность 0–100. Прочерк: Serpstat не вернул данных (спрос очень низкий или не измеряется).</p>
+<div class="tablewrap"><table>
+<tr><th>Запрос</th><th>US / мес</th><th>US KD</th><th>UK / мес</th><th>Страница</th></tr>
+<tr><td>AI transformation</td><td>1 600</td><td>8</td><td>390</td><td>новая: ai-transformation-roadmap</td></tr>
+<tr><td>AI transformation strategy / roadmap</td><td>90 / 30</td><td>8 / 1</td><td>10 / 10</td><td>ai-transformation-roadmap</td></tr>
+<tr><td>AI roadmap</td><td>590</td><td>26</td><td>140</td><td>ai-transformation-roadmap (вторичный)</td></tr>
+<tr><td>AI operating model</td><td>70</td><td>1</td><td>50</td><td>ai-transformation-roadmap (раздел)</td></tr>
+<tr><td>AI adoption</td><td>1 300</td><td>8</td><td>320</td><td>новая: ai-adoption-framework</td></tr>
+<tr><td>AI adoption strategy / framework</td><td>210 / 110</td><td>18 / 1</td><td>30 / –</td><td>ai-adoption-framework</td></tr>
+<tr><td>AI maturity model</td><td>480</td><td>11</td><td>110</td><td>ai-adoption-framework</td></tr>
+<tr><td>AI use cases / AI proof of concept</td><td>– / 170</td><td>– / 1</td><td>210 / –</td><td>новая: ai-use-case-prioritization</td></tr>
+<tr><td>AI enablement</td><td>1 000</td><td>7</td><td>–</td><td>what-is-ai-enablement</td></tr>
+<tr><td>AI readiness / readiness assessment</td><td>880 / 720</td><td>4 / 2</td><td>– / 110</td><td>ai-readiness-assessment</td></tr>
+<tr><td>AI governance framework</td><td>1 600</td><td>29</td><td>260</td><td>ai-governance-framework-for-adoption</td></tr>
+<tr><td>AI workflow automation</td><td>1 000</td><td>16</td><td>170</td><td>главная (коммерческий) + what-is-ai-workflow-automation (определение)</td></tr>
+<tr><td>AI automation services</td><td>720</td><td>3</td><td>90</td><td>ai-workflow-automation-services</td></tr>
+<tr><td>AI automation agency</td><td>4 400</td><td>19</td><td>–</td><td>ai-automation-agency-vs-consultant</td></tr>
+<tr><td>AI automation consultant</td><td>260</td><td>3</td><td>–</td><td>ai-automation-consultant-us-uk-operations-teams</td></tr>
+<tr><td>custom AI solutions</td><td>590</td><td>3</td><td>–</td><td>ai-automation-consulting-tool-or-custom-workflow (новый ключ)</td></tr>
+<tr><td>customer service / support automation</td><td>880 / 260</td><td>29 / 12</td><td>–</td><td>customer-service-automation-with-ai</td></tr>
+<tr><td>reporting automation / automated reporting</td><td>320 / 320</td><td>14 / 7</td><td>–</td><td>reporting-coordination-automation (новый ключ)</td></tr>
+<tr><td>intelligent document processing</td><td>1 600</td><td>5</td><td>210</td><td>document-processing-data-extraction-automation</td></tr>
+<tr><td>workflow automation tools</td><td>3 600</td><td>14</td><td>210</td><td>ai-workflow-automation-tools</td></tr>
+<tr><td>review analysis / voice of customer analysis</td><td>210 / 260</td><td>6 / 7</td><td>–</td><td>review-intelligence-automation (новый ключ)</td></tr>
+<tr><td>fractional chief AI officer / head of AI</td><td>–</td><td>–</td><td>–</td><td>fractional-ai-officer-vs-interim-head-of-ai (нишевый запрос, оставлен)</td></tr>
+</table></div>
+
+<h2 id="new">4. Новые статьи</h2>
+<div class="grid">
+<div class="card">
+<h3>AI Transformation Roadmap: A 12-Month Plan for Mid-Sized Companies</h3>
+<p><code>/insights/ai-transformation-roadmap</code> · около 2 000 слов</p>
+<p><span class="tag">AI transformation</span><span class="tag">AI transformation roadmap</span><span class="tag">AI roadmap</span><span class="tag">AI operating model</span></p>
+<p class="muted">Две дорожки: центральная автоматизация самых больших узких мест и enablement команд, с опорой на теорию ограничений Голдратта. Первые 90 дней совпадают с главной: диагностика, пилот к 60-му дню, результат к 90-му. Дальше месяцы 4–12, таблица ролей операционной модели, метрики и 10 ловушек. Источники: Fortune о докладе MIT NANDA, MIT CISR, TOC Institute.</p>
+</div>
+<div class="card">
+<h3>AI Adoption Framework: A Five-Stage Maturity Model for Teams</h3>
+<p><code>/insights/ai-adoption-framework</code> · около 1 800 слов</p>
+<p><span class="tag">AI adoption framework</span><span class="tag">AI adoption</span><span class="tag">AI maturity model</span><span class="tag">stages of AI adoption</span></p>
+<p class="muted">Пять стадий (Experimenting → Using → Reusing → Redesigning → Operating) и четыре уровня навыков (literacy, self-serve, workflow builder, platform builder). Цикл enablement из шести шагов: embed, map, constraint, teach, graduate, escalate. Чемпионы, еженедельный 30-минутный слот, метрики по слоям, 30-дневный эксперимент. Источники: MIT CISR, CMU SEI, NBER.</p>
+</div>
+<div class="card">
+<h3>How to Prioritise AI Use Cases: Five Questions Before You Build</h3>
+<p><code>/insights/ai-use-case-prioritization</code> · около 1 600 слов</p>
+<p><span class="tag">AI use case prioritization</span><span class="tag">how to identify AI use cases</span><span class="tag">AI proof of concept</span></p>
+<p class="muted">Ваш TRIZ-плейбук (function, contradiction, resources, separate/remove/transfer, complexity check) с разбором примера «нам нужен AI-агент для поддержки». Плюс скоринг из аудитов: частота и боль, ценность, реализуемость, риск, владелец, время до результата. Источники: NIST AI RMF, OWASP LLM Top 10.</p>
+</div>
+</div>
+<p>Все три статьи попали в sitemap, RSS, <code>llms.txt</code> (там же появился раздел «Methodology in Brief»), в хаб AI Enablement and Transformation и в пути чтения на <code>/insights</code>. В каждой есть ответ в первых двух фразах, блок Quick answer, 5 FAQ, таблицы, ссылки на разделы главной (<code>/#automation</code>, <code>/#how-it-works</code>, <code>/#ai-leadership</code>) и на соседние статьи.</p>
+<p class="muted">Написание: H1 статьи о приоритизации по-британски («Prioritise»), а title и URL с американским «Prioritization». Это сделано намеренно: сайт на en-GB, а основной поиск идёт по US-написанию.</p>
+
+<h2 id="pages">5. Изменения по страницам (было → стало)</h2>
+<p class="muted">Длина title считается вместе с суффиксом: раньше « | SmartCore Technologies», теперь « | SmartCore». Цифра в рамке показывает количество символов. Даты <code>updatedAt</code> обновлены только там, где существенно менялся текст.</p>
+<div class="tablewrap"><table>
+<tr><th style="width:15%">URL</th><th style="width:24%">Title</th><th style="width:30%">Meta description</th><th style="width:11%">Основной ключ</th><th>Что ещё</th></tr>
+<tr><td><code>/insights/what-is-ai-enablement</code></td>
+<td><div class="before">What Is AI Enablement? A Practical Operating Model | SmartCore Technologies <span class="n">75</span></div><div class="after">What Is AI Enablement? A Practical Guide | SmartCore <span class="n">52</span></div></td>
+<td><div class="before">Learn what AI enablement means, how it differs from AI strategy, training, and implementation, and what a practical 12–20 week enablement programme delivers. <span class="n">157</span></div><div class="after">Learn what AI enablement means, how it differs from AI strategy, training, and implementation, and what a practical 12–20 week enablement programme delivers. <span class="n">157</span></div></td>
+<td><div class="before">AI enablement</div><div class="after">AI enablement</div></td>
+<td>Короче title; ссылки на roadmap, adoption framework, приоритизацию и fractional; убраны ключи, которые теперь у новых статей; автор и editorial note.</td></tr>
+<tr><td><code>/insights/ai-readiness-assessment</code></td>
+<td><div class="before">AI Readiness Assessment: Practical Business Scorecard | SmartCore Technologies <span class="n">78</span></div><div class="after">AI Readiness Assessment: A Business Scorecard | SmartCore <span class="n">57</span></div></td>
+<td><div class="before">Use this practical AI readiness assessment to score strategy, use cases, workflows, data, risk, skills, adoption, and ownership before investing in AI pilots. <span class="n">158</span></div><div class="after">Use this practical AI readiness assessment to score strategy, use cases, workflows, data, risk, skills, adoption, and ownership before investing in AI pilots. <span class="n">158</span></div></td>
+<td><div class="before">AI readiness assessment</div><div class="after">AI readiness assessment</div></td>
+<td>Title укорочен; ключи «AI readiness» (880/мес US) и «AI maturity assessment»; ссылки на новые статьи; автор и editorial note.</td></tr>
+<tr><td><code>/insights/ai-governance-framework-for-adoption</code></td>
+<td><div class="before">AI Governance Framework for Practical Adoption | SmartCore Technologies <span class="n">71</span></div><div class="after">AI Governance Framework for Practical Adoption | SmartCore <span class="n">58</span></div></td>
+<td><div class="before">Build a practical AI governance framework with risk tiers, approved pathways, human oversight, evidence, ownership, and monitoring that supports adoption. <span class="n">154</span></div><div class="after">Build a practical AI governance framework with risk tiers, approved pathways, human oversight, evidence, ownership, and monitoring that supports adoption. <span class="n">154</span></div></td>
+<td><div class="before">AI governance framework</div><div class="after">AI governance framework</div></td>
+<td>Внутренние ссылки, related, автор и editorial note (дата не менялась: изменения мелкие).</td></tr>
+<tr><td><code>/insights/fractional-ai-officer-vs-interim-head-of-ai</code></td>
+<td><div class="before">Fractional AI Officer vs Interim Head of AI | SmartCore Technologies <span class="n">68</span></div><div class="after">Fractional AI Officer vs Interim Head of AI | SmartCore <span class="n">55</span></div></td>
+<td><div class="before">Compare a fractional AI officer, interim Head of AI, full-time hire, and AI consultancy by mandate, cost shape, accountability, delivery capacity, and handover. <span class="n">160</span></div><div class="after">Compare a fractional AI officer, an interim head of AI, a full-time hire and an AI consultancy by mandate, accountability, delivery capacity and handover. <span class="n">154</span></div></td>
+<td><div class="before">fractional AI officer</div><div class="after">fractional AI officer</div></td>
+<td>H1 «Which Model Fits?»; удалены ставки £750/£907/£1,100 (правило «не публиковать цены»); раздел переписан, добавлены ссылки на AI Opportunity Sprint, roadmap, readiness, governance; автор и editorial note.</td></tr>
+<tr><td><code>/insights/customer-service-automation-with-ai</code></td>
+<td><div class="before">Customer Service Automation With AI | SmartCore Technologies <span class="n">60</span></div><div class="after">Customer Service Automation With AI | SmartCore <span class="n">47</span></div></td>
+<td><div class="before">Learn how to automate customer service beyond chatbots using ticket classification, agent assistance, QA, knowledge-gap detection, escalation, and Voice of Customer analytics. <span class="n">175</span></div><div class="after">Automate customer service beyond the chatbot: ticket triage, agent assist, risk-based QA, knowledge gaps and feedback analysis, all with human review built in. <span class="n">159</span></div></td>
+<td><div class="before">customer service automation</div><div class="after">customer service automation</div></td>
+<td>Новое вступление с определением, схема workflow на Zendesk + n8n + LLM + Slack, план пилота на 6 недель, FAQ про инструменты, точнее формулировки NBER и McKinsey; автор и editorial note; ключ customer support automation (260/мес US).</td></tr>
+<tr><td><code>/insights/ai-workflow-automation-examples</code></td>
+<td><div class="before">AI Workflow Automation Examples | SmartCore Technologies <span class="n">56</span></div><div class="after">12 AI Workflow Automation Examples for Ops Teams | SmartCore <span class="n">60</span></div></td>
+<td><div class="before">Explore 12 AI workflow automation examples for operations teams, with inputs, review points, outputs, and production metrics. <span class="n">125</span></div><div class="after">12 AI workflow automation examples for operations teams: support, documents, product data, reporting and market monitoring, with inputs, review and metrics. <span class="n">156</span></div></td>
+<td><div class="before">AI workflow automation examples</div><div class="after">AI workflow automation examples</div></td>
+<td>Title с числом «12», описание длиннее и конкретнее; ссылка на приоритизацию.</td></tr>
+<tr><td><code>/insights/what-is-ai-workflow-automation</code></td>
+<td><div class="before">AI Workflow Automation Definition | SmartCore Technologies <span class="n">58</span></div><div class="after">What Is AI Workflow Automation? How It Works | SmartCore <span class="n">56</span></div></td>
+<td><div class="before">Learn what AI workflow automation means, where it fits, how controlled AI workflows work, and which operational tasks are strong automation candidates. <span class="n">151</span></div><div class="after">What AI workflow automation is, how it differs from rule-based automation and AI agents, how a controlled workflow works, and which tasks to automate first. <span class="n">156</span></div></td>
+<td><div class="before">what is AI workflow automation</div><div class="after">what is AI workflow automation</div></td>
+<td>Переписана почти целиком (~330 → ~1 300 слов): определение, сравнение с RPA и AI-агентами, пошаговый пример triage, 4 области услуг со ссылками, что нужно на старте, 5 FAQ, новые источники.</td></tr>
+<tr><td><code>/insights/how-to-know-if-a-workflow-is-worth-automating</code></td>
+<td><div class="before">AI Automation Assessment Checklist | SmartCore Technologies <span class="n">59</span></div><div class="after">AI Automation Assessment Checklist for Workflows | SmartCore <span class="n">60</span></div></td>
+<td><div class="before">Use this AI automation assessment checklist to score workflow fit, input readiness, reviewability, risk, and production value before building. <span class="n">142</span></div><div class="after">Use this AI automation assessment checklist to score workflow fit, input readiness, reviewability, risk and production value before you build anything. <span class="n">151</span></div></td>
+<td><div class="before">AI automation assessment checklist</div><div class="after">AI automation assessment checklist</div></td>
+<td>Title с основным ключом; добавлены workflow audit / which processes to automate; убраны ключи readiness (они у статьи readiness).</td></tr>
+<tr><td><code>/insights/ai-automation-consulting-tool-or-custom-workflow</code></td>
+<td><div class="before">AI Automation Consulting Guide | SmartCore Technologies <span class="n">55</span></div><div class="after">Custom AI Solutions vs Tools vs Consultants | SmartCore <span class="n">55</span></div></td>
+<td><div class="before">Compare AI automation consulting, off-the-shelf tools, and custom AI workflows so operations teams can choose the right path before implementation. <span class="n">147</span></div><div class="after">Decide between an off-the-shelf AI tool, an AI automation consultant and a custom AI solution, with a decision matrix for UK and US operations teams. <span class="n">149</span></div></td>
+<td><div class="before">AI automation consulting</div><div class="after">custom AI solutions</div></td>
+<td>Смена основного ключа: «AI automation consulting» почти без спроса → «custom AI solutions» (590/мес US, KD 3). Обновлены H1, title, description; абзац про кастомные решения на n8n; убраны ключи consultant.</td></tr>
+<tr><td><code>/insights/ai-workflow-automation-tools</code></td>
+<td><div class="before">Workflow Automation Tools and AI Automation Tools | SmartCore Technologies <span class="n">74</span></div><div class="after">Workflow Automation Tools vs AI Automation Tools | SmartCore <span class="n">60</span></div></td>
+<td><div class="before">Compare workflow automation tools, AI automation tools, agents, integrations, review controls, and custom workflow options before choosing a stack. <span class="n">147</span></div><div class="after">Compare workflow automation tools, AI automation tools, agents, integrations, review controls, and custom workflow options before choosing a stack. <span class="n">147</span></div></td>
+<td><div class="before">workflow automation tools</div><div class="after">workflow automation tools</div></td>
+<td>Title «vs» (59 символов вместо 60+); related и ссылка на сравнение Zapier/Make/n8n.</td></tr>
+<tr><td><code>/insights/ai-automation-agency-vs-consultant</code></td>
+<td><div class="before">AI Automation Agency Guide | SmartCore Technologies <span class="n">51</span></div><div class="after">AI Automation Agency vs Consultant vs In-House | SmartCore <span class="n">58</span></div></td>
+<td><div class="before">Compare AI automation agencies, consultants, in-house teams, and custom workflow partners before choosing an implementation path. <span class="n">129</span></div><div class="after">Compare an AI automation agency, an AI automation consultant and an in-house team by scope, ownership, risk and handover, with questions to ask any partner. <span class="n">156</span></div></td>
+<td><div class="before">AI automation agency</div><div class="after">AI automation agency</div></td>
+<td>Title «vs Consultant vs In-House» под коммерческий запрос AI automation agency (4 400/мес US); убраны ключи consultant (они у статьи про консультанта).</td></tr>
+<tr><td><code>/insights/invoice-processing-automation</code></td>
+<td><div class="before">Invoice Processing Automation | SmartCore Technologies <span class="n">54</span></div><div class="after">Invoice Processing Automation With AI: A Guide | SmartCore <span class="n">58</span></div></td>
+<td><div class="before">Learn how invoice processing automation captures invoices, extracts fields, validates values, routes exceptions, and keeps finance teams in control. <span class="n">148</span></div><div class="after">Learn how invoice processing automation captures invoices, extracts fields, validates values, routes exceptions, and keeps finance teams in control. <span class="n">148</span></div></td>
+<td><div class="before">invoice processing automation</div><div class="after">invoice processing automation</div></td>
+<td>Title с «With AI»; ключи back office / accounts payable automation; ссылки.</td></tr>
+<tr><td><code>/insights/ai-automation-consultant-us-uk-operations-teams</code></td>
+<td><div class="before">AI Automation Consultant | SmartCore Technologies <span class="n">49</span></div><div class="after">AI Automation Consultant for UK and US Teams | SmartCore <span class="n">56</span></div></td>
+<td><div class="before">Learn when to use an AI automation consultant, what a workflow assessment should include, and how US and UK teams can choose a partner. <span class="n">135</span></div><div class="after">When to hire an AI automation consultant, what the first workflow assessment should include, and how UK and US operations teams can choose the right partner. <span class="n">157</span></div></td>
+<td><div class="before">AI automation consultant</div><div class="after">AI automation consultant</div></td>
+<td>Title и описание; ссылка на fractional-лидерство.</td></tr>
+<tr><td><code>/insights/document-processing-data-extraction-automation</code></td>
+<td><div class="before">Intelligent Document Processing Guide | SmartCore Technologies <span class="n">62</span></div><div class="after">Intelligent Document Processing (IDP) Guide | SmartCore <span class="n">55</span></div></td>
+<td><div class="before">Learn how intelligent document processing, document automation, and data extraction workflows turn PDFs, forms, and invoices into reviewable structured data. <span class="n">157</span></div><div class="after">Learn how intelligent document processing, document automation, and data extraction workflows turn PDFs, forms, and invoices into reviewable structured data. <span class="n">157</span></div></td>
+<td><div class="before">intelligent document processing</div><div class="after">intelligent document processing</div></td>
+<td>Title с аббревиатурой IDP; ключи document processing / back office automation.</td></tr>
+<tr><td><code>/insights/image-qa-compliance-automation</code></td>
+<td><div class="before">AI Image QA Automation | SmartCore Technologies <span class="n">47</span></div><div class="after">AI Image QA for Product Catalogues | SmartCore <span class="n">46</span></div></td>
+<td><div class="before">See how AI image QA automation helps catalogue teams flag watermarks, packaging mismatches, supplier overlays, duplicates, and visual compliance issues. <span class="n">152</span></div><div class="after">See how AI image QA automation helps catalogue teams flag watermarks, packaging mismatches, supplier overlays, duplicates, and visual compliance issues. <span class="n">152</span></div></td>
+<td><div class="before">AI image QA compliance automation product catalogues</div><div class="after">AI image QA automation</div></td>
+<td>Нормальный targetQuery вместо «AI image QA compliance automation product catalogues»; title.</td></tr>
+<tr><td><code>/insights/product-data-cleanup-automation</code></td>
+<td><div class="before">Product Data Enrichment | SmartCore Technologies <span class="n">48</span></div><div class="after">Product Data Enrichment With AI: A Guide | SmartCore <span class="n">52</span></div></td>
+<td><div class="before">Learn how AI product data enrichment adds attributes, cleans catalogue records, validates fields, and prepares reviewable PIM imports. <span class="n">134</span></div><div class="after">How AI product data enrichment adds attributes, cleans catalogue records, validates fields and prepares reviewable PIM imports for ecommerce teams. <span class="n">147</span></div></td>
+<td><div class="before">product data enrichment</div><div class="after">product data enrichment</div></td>
+<td>Title и описание.</td></tr>
+<tr><td><code>/insights/review-intelligence-automation</code></td>
+<td><div class="before">From Review Monitoring to Market Signals | SmartCore Technologies <span class="n">65</span></div><div class="after">AI Review Analysis: Feedback to Market Signals | SmartCore <span class="n">58</span></div></td>
+<td><div class="before">A production LLM case study on review monitoring, hand-labeled evaluation, model drift, and turning customer feedback into reliable market signals. <span class="n">147</span></div><div class="after">AI review analysis in production: review monitoring, hand-labelled evaluation, model drift and turning customer feedback into reliable market signals. <span class="n">150</span></div></td>
+<td><div class="before">AI review intelligence automation</div><div class="after">AI review analysis</div></td>
+<td>H1, title и description под «AI review analysis» и review / customer feedback analysis (у «review intelligence» нет спроса). Внимание: внутри кейс с метриками, см. раздел 8.</td></tr>
+<tr><td><code>/insights/content-fact-checking-automation</code></td>
+<td><div class="before">Content Fact-Checking Workflow | SmartCore Technologies <span class="n">55</span></div><div class="after">AI Fact-Checking Workflow for Content Teams | SmartCore <span class="n">55</span></div></td>
+<td><div class="before">Build an AI content fact-checking workflow that extracts claims, checks approved sources, preserves evidence, and keeps editorial review in control. <span class="n">148</span></div><div class="after">Build an AI content fact-checking workflow that extracts claims, checks approved sources, preserves evidence, and keeps editorial review in control. <span class="n">148</span></div></td>
+<td><div class="before">AI content fact checking automation workflow</div><div class="after">AI fact-checking workflow</div></td>
+<td>Title и targetQuery.</td></tr>
+<tr><td><code>/insights/reporting-coordination-automation</code></td>
+<td><div class="before">Reporting Automation | SmartCore Technologies <span class="n">45</span></div><div class="after">Reporting Automation With AI: How It Works | SmartCore <span class="n">54</span></div></td>
+<td><div class="before">Learn how AI reporting automation turns Jira tickets, documents, spreadsheets, and team updates into consistent summaries and release notes. <span class="n">140</span></div><div class="after">How reporting automation with AI turns tickets, spreadsheets, documents and team updates into consistent, evidence-linked reports that an owner approves. <span class="n">153</span></div></td>
+<td><div class="before">AI reporting automation internal teams</div><div class="after">reporting automation</div></td>
+<td>Переписана и расширена (~270 → ~1 100 слов) под «reporting automation» и «automated reporting» (по 320/мес US): определение, сравнение с BI-дашбордами, 6 первых отчётов, 4 шага внедрения, метрики, 2 новых FAQ.</td></tr>
+<tr><td><code>/insights/market-competitor-monitoring-automation</code></td>
+<td><div class="before">Competitor Monitoring Tools | SmartCore Technologies <span class="n">52</span></div><div class="after">Competitor Monitoring Tools vs AI Workflows | SmartCore <span class="n">55</span></div></td>
+<td><div class="before">Compare competitor monitoring tools, price monitoring workflows, public signal tracking, evidence capture, and decision-ready market briefs. <span class="n">140</span></div><div class="after">Compare competitor monitoring tools, price monitoring workflows, public signal tracking, evidence capture, and decision-ready market briefs. <span class="n">140</span></div></td>
+<td><div class="before">competitor monitoring tools</div><div class="after">competitor monitoring tools</div></td>
+<td>Title «vs Custom AI Workflows».</td></tr>
+<tr><td><code>/insights/ai-workflow-automation-services</code></td>
+<td><div class="before">AI Automation Services and Workflow Automation Services | SmartCore Technologies <span class="n">80</span></div><div class="after">AI Automation Services: What to Expect | SmartCore <span class="n">50</span></div></td>
+<td><div class="before">Compare AI automation services, workflow automation services, consulting, tools, and custom workflow delivery before choosing an implementation partner. <span class="n">152</span></div><div class="after">What AI automation services include, how they differ from workflow automation services and tools, what a first engagement delivers and what to ask a provider. <span class="n">158</span></div></td>
+<td><div class="before">AI automation services</div><div class="after">AI automation services</div></td>
+<td>Title был 79 символов с суффиксом; теперь 49. Описание переписано.</td></tr>
+<tr><td><code>/insights/zapier-make-n8n-vs-custom-ai-automation</code></td>
+<td><div class="before">Zapier vs Make vs n8n vs Custom AI Automation | SmartCore Technologies <span class="n">70</span></div><div class="after">Zapier vs Make vs n8n vs Custom AI Automation | SmartCore <span class="n">57</span></div></td>
+<td><div class="before">Compare Zapier, Make, n8n, Power Automate, and custom AI automation by workflow fit, review controls, integrations, and production risk. <span class="n">136</span></div><div class="after">Compare Zapier, Make, n8n, Power Automate, and custom AI automation by workflow fit, review controls, integrations, and production risk. <span class="n">136</span></div></td>
+<td><div class="before">Zapier vs Make vs n8n AI automation</div><div class="after">Zapier vs Make vs n8n AI automation</div></td>
+<td>Ключи n8n vs Zapier, Zapier vs Make и т.п.</td></tr>
+</table></div>
+<h3>Хабы</h3>
+<div class="tablewrap"><table>
+<tr><th>URL</th><th>Title</th><th>Основной ключ</th></tr>
+<tr><td><code>/insights/ai-enablement</code></td><td><div class='before'>AI Enablement: Adoption, Governance and Delivery</div><div class='after'>AI Enablement and AI Transformation Guides</div></td><td><div class='before'>AI enablement</div><div class='after'>AI enablement and transformation</div></td></tr>
+<tr><td><code>/insights/ai-workflow-automation</code></td><td><div class='before'>AI Workflow Automation Hub</div><div class='after'>AI Workflow Automation Guides for Ops Teams</div></td><td><div class='before'>AI workflow automation</div><div class='after'>AI workflow automation guides</div></td></tr>
+<tr><td><code>/insights/document-processing-automation</code></td><td><div class='before'>Document Processing Automation Hub</div><div class='after'>Document Processing Automation Hub</div></td><td><div class='before'>intelligent document processing</div><div class='after'>document processing automation</div></td></tr>
+<tr><td><code>/insights/product-data-enrichment</code></td><td><div class='before'>Product Data Enrichment Automation Hub</div><div class='after'>Product Data Enrichment Automation Hub</div></td><td><div class='before'>product data enrichment</div><div class='after'>product data automation</div></td></tr>
+<tr><td><code>/insights/market-intelligence-automation</code></td><td><div class='before'>Market Intelligence Automation Hub</div><div class='after'>Market Intelligence Automation Hub</div></td><td><div class='before'>market intelligence automation</div><div class='after'>market intelligence automation</div></td></tr>
+</table></div>
+<p class="muted">В хабе <code>/insights/ai-enablement</code> теперь 10 статей в порядке чтения. Хаб AI Workflow Automation начинается со статьи-определения и включает reporting automation. Во вступлениях хабов появились ссылки на главные статьи.</p>
+
+<h2 id="tech">6. Технические изменения</h2>
+<ul>
+<li><code>app/layout.tsx</code>: шаблон title « | SmartCore»; логотип в Organization; WebPage главной убран из общего графа.</li>
+<li><code>components/home-json-ld.tsx</code> и одна строка в <code>app/page.tsx</code>: WebPage главной выводится только на главной. <strong>Вёрстка и hero главной не менялись</strong>, добавлен только невидимый тег JSON-LD.</li>
+<li><code>app/insights/[slug]/page.tsx</code>: ссылки внутри текста; Article (url, image, isPartOf, articleSection, ISO-даты, about как Thing); отдельный WebPage с reviewedBy; breadcrumbs через основной хаб; RSS alternate; «Last reviewed» вместо «Search intent»; у хабов убраны жёстко прописанные ключи про автоматизацию.</li>
+<li><code>app/insights/[slug]/opengraph-image.tsx</code>: OG-картинка на каждую статью и хаб, пререндер при сборке.</li>
+<li><code>app/logo.png/route.tsx</code>: PNG-логотип 512×512 для schema.</li>
+<li><code>app/sitemap.ts</code>, <code>app/robots.ts</code> (явно разрешены OAI-SearchBot, Claude-SearchBot, Claude-User, Perplexity-User, Applebot), <code>app/feed.xml/route.ts</code>, <code>app/llms.txt/route.ts</code>.</li>
+<li><code>lib/insight-topics.ts</code>: явный основной хаб для статей из нескольких хабов (<code>getPrimaryTopicForInsight</code>).</li>
+<li><code>lib/seo.ts</code>: <strong>title и description сайта не менялись.</strong> В keywords добавлены AI transformation, roadmap, adoption framework, maturity model, operating model, use case prioritisation. Убраны дубль «interim head of AI» и размытые «strategic advisory», «systems delivery». Добавлены <code>homeUpdatedAt</code> и <code>profileUpdatedAt</code>. Google не учитывает meta keywords; изменение нужно для единообразия schema (knowsAbout).</li>
+<li><code>lib/ai-transformation-insights.ts</code>: новый файл с тремя статьями, чтобы <code>insights.ts</code> не разрастался дальше.</li>
+</ul>
+
+<h2 id="review">7. Два раунда ревью</h2>
+<p>Каждый раунд: независимый агент-ревьюер контента (качество, AI-штампы, точность цитат, NDA, цены, запрещённые слова) и агент on-page SEO (title, description, H1, каннибализация, schema, canonical, OG, sitemap, RSS, llms.txt, внутренние ссылки). Плюс моя проверка по чек-листу stop-slop (наречия, «not X but Y», штампы).</p>
+<h3>Контент: оценки по 100-балльной шкале</h3>
+<div class="tablewrap"><table class="score">
+<tr><th>Статья</th><th>Раунд 1</th><th>Раунд 2</th></tr>
+<tr><td>ai-transformation-roadmap (новая)</td><td>76</td><td>81</td></tr>
+<tr><td>what-is-ai-workflow-automation</td><td>76</td><td>81</td></tr>
+<tr><td>ai-use-case-prioritization (новая)</td><td>72</td><td>80</td></tr>
+<tr><td>customer-service-automation-with-ai</td><td>69</td><td>78</td></tr>
+<tr><td>reporting-coordination-automation</td><td>66</td><td>76</td></tr>
+<tr><td>ai-adoption-framework (новая)</td><td>74</td><td>75</td></tr>
+<tr><td>fractional-ai-officer-vs-interim-head-of-ai</td><td>61</td><td>74</td></tr>
+</table></div>
+<p class="muted">Потолок около 80: ревьюер снимает баллы за E-E-A-T (нет кейсов, фото и проверяемой биографии автора) и за отсутствие картинок внутри статей. Это решается не текстом, а решениями из раздела 8.</p>
+<h3>Что нашли и исправили в раунде 1</h3>
+<ul>
+<li>Метрика прошлого проекта «200–800 hours/year» в статье про reporting automation: удалена.</li>
+<li>Цитаты точнее источников: MIT CISR (в выборке финансовые показатели растут от стадии к стадии), NBER (14% по числу решённых обращений в час), McKinsey (service operations среди самых частых функций), TRIZ («адаптировано из»). Источники, на которые нет ссылок в тексте новых статей, либо процитированы, либо убраны.</li>
+<li>Пустые editorial note и reviewer у пяти статей про AI enablement: заполнены.</li>
+<li>Фразы с внутренним «продающим» голосом и непонятное «company-led» в статье про fractional: переписаны.</li>
+<li>Пересечение статей roadmap и prioritization: пример про AI-агента оставлен только в статье о приоритизации, roadmap ссылается на неё.</li>
+<li>Меньше конструкций «not X, but Y», заголовки в одном регистре.</li>
+<li>SEO: WebPage главной на всех страницах, reviewedBy в Article, нет логотипа, неверный хаб в breadcrumbs, общие ключи у хабов и статей, 4 title длиннее 60 символов, невалидный RSS, «сегодня» в sitemap, потеря RSS-ссылки на статьях, порядок в llms.txt. Всё исправлено.</li>
+</ul>
+<h3>Что нашли и исправили в раунде 2</h3>
+<ul>
+<li>Breadcrumbs у трёх статей из нескольких хабов всё ещё вели не в тот хаб: теперь основной хаб задан явно.</li>
+<li>Дубль слова и слишком сильная формулировка про MIT CISR, короткое description у customer service, title инструментов 60+ символов, мелкие правки текста.</li>
+<li>Итог раунда 2 по SEO: все пункты раунда 1 закрыты, новых критичных проблем нет. По контенту: обязательных правок не осталось. Из пожеланий не сделано объединение двух вводных разделов в статье про reporting (стилистика).</li>
+</ul>
+
+
+<h2 id="decisions">8. Что решить вам</h2>
+<ol class="decisions">
+<li><span class="prio p1">Важно</span><strong>Метрики прошлых проектов (возможно, под NDA).</strong> Я их не трогал: не знаю, распространяется ли на них NDA. Где они есть:
+<ul>
+<li><code>/insights</code>: блок «Representative outcomes» (95% shorter review cycle, 2.1M+ images, 100+ articles/day, up to 96% lower image-production overhead).</li>
+<li><code>review-intelligence-automation</code>: H1 «… in Production», раздел «The Review Collapse We Mistook for a Data Pipeline Bug», цифры 16 → 597 reviews/hour, 3.5 days → 4 hours, 5.5% → 74.4%.</li>
+<li><code>image-qa-compliance-automation</code>: 2.1M+ images.</li>
+<li><code>content-fact-checking-automation</code>: 100+ articles/day.</li>
+<li><code>market-competitor-monitoring-automation</code> и <code>ai-workflow-automation-examples</code>: тот же кейс review intelligence (74.4%, 28 часов → 4 часа).</li>
+</ul>
+Из статьи про reporting automation метрика «200–800 hours/year» уже убрана, потому что эту статью я переписывал целиком. Если остальное тоже под NDA, скажите: уберу, заменив описанием метода без цифр.</li>
+<li><span class="prio p1">Важно</span><strong>Ящик partnerships@smartcoretech.co.uk не существует</strong>, но он указан в schema Organization (на каждой странице) и трижды на <code>/privacy</code> как адрес для запросов по персональным данным. По UK GDPR это проблема: запрос субъекта данных уйдёт в никуда. Я его не трогал и дальше не распространял. Нужен реальный адрес для <code>siteConfig.email</code>.</li>
+<li><span class="prio p2">Решить</span><strong>Страница /ai-workflow-automation из плана.</strong> Пока её нет, статья <code>ai-workflow-automation-services</code> остаётся на запросе «AI automation services». Когда страница появится, статью стоит перевести на «how to choose an AI automation services provider» и поставить из неё ссылку на страницу, как описано в плане.</li>
+<li><span class="prio p2">Решить</span><strong>«AI-Native Organization Playbook» помечен как GreenPepper + AI.</strong> Фирменный фреймворк CLEAR и формулировки оттуда я не использовал. Взяты только общие практики (чемпионы, еженедельный слот, 30-дневный эксперимент, слои метрик), пересказанные своими словами. Если плейбук ваш, CLEAR можно добавить с атрибуцией.</li>
+<li><span class="prio p2">Решить</span><strong>Ссылка на TRIZ-статью на LinkedIn.</strong> Статья о приоритизации упоминает вашу серию «TRIZ for Better Thinking» в editorial note, но без ссылки: LinkedIn не отдаёт страницу автоматической проверке (403), и я не смог проверить URL. Пришлите публичную ссылку, и я добавлю её в источники.</li>
+<li><span class="prio p2">Решить</span><strong>Источник MIT NANDA.</strong> Статья о roadmap ссылается на материал Fortune о докладе MIT «The GenAI Divide» (2025). Прямую ссылку на сам доклад проверить не удалось, поэтому в источниках стоит Fortune, а в тексте сказано, что выборка небольшая.</li>
+<li><span class="prio p3">Можно</span><strong>Биография на странице автора.</strong> Сейчас там одна фраза и стандарты редакции. Для E-E-A-T сильно помогут проверяемые факты: тема и вуз PhD, годы опыта, роли, публикации, выступления. Я ничего не придумывал.</li>
+<li><span class="prio p3">Можно</span><strong>FAQ «How are AI leadership engagements usually structured?»</strong> в статье про fractional описывает формы оплаты (retainer, day rate, fixed scope) без сумм. Если это тоже нежелательно, уберу.</li>
+<li><span class="prio p3">Можно</span><strong>Старые источники без ссылок в тексте.</strong> В старых статьях про customer service и fractional в списке источников остались UK Gov AI Adoption Research, ICO и Microsoft, хотя в тексте на них нет ссылок. В новых статьях такие источники убраны. Можно почистить по той же схеме.</li>
+<li><span class="prio p3">После деплоя</span>Отправить sitemap в Google Search Console и Bing и запросить индексацию трёх новых и трёх переписанных статей (what-is-ai-workflow-automation, reporting-coordination-automation, customer-service-automation-with-ai). Через 4–6 недель проверить показы по запросам из раздела 3. Расширенный сниппет FAQPage Google сейчас показывает только государственным и медицинским сайтам, но разметка полезна для AI-поиска.</li>
+</ol>
+
+<h2 id="preview">9. Как посмотреть локально</h2>
+<pre>cd /Users/alexander/Documents/Products/landing-smart-core-new/.claude/worktrees/seo-visibility-b1ec9e
+npm run dev -- -p 3002</pre>
+<p>Открыть:</p>
+<ul>
+<li><a href="http://localhost:3002/insights/ai-transformation-roadmap">localhost:3002/insights/ai-transformation-roadmap</a></li>
+<li><a href="http://localhost:3002/insights/ai-adoption-framework">localhost:3002/insights/ai-adoption-framework</a></li>
+<li><a href="http://localhost:3002/insights/ai-use-case-prioritization">localhost:3002/insights/ai-use-case-prioritization</a></li>
+<li><a href="http://localhost:3002/insights/what-is-ai-workflow-automation">…/what-is-ai-workflow-automation</a>, <a href="http://localhost:3002/insights/reporting-coordination-automation">…/reporting-coordination-automation</a>, <a href="http://localhost:3002/insights/customer-service-automation-with-ai">…/customer-service-automation-with-ai</a></li>
+<li><a href="http://localhost:3002/insights/ai-enablement">хаб AI Enablement and Transformation</a>, <a href="http://localhost:3002/insights">/insights</a>, <a href="http://localhost:3002/about/alex-tryvailo">страница автора</a></li>
+<li>OG-картинка: <a href="http://localhost:3002/insights/ai-transformation-roadmap/opengraph-image">…/ai-transformation-roadmap/opengraph-image</a>; <a href="http://localhost:3002/llms.txt">llms.txt</a>, <a href="http://localhost:3002/sitemap.xml">sitemap.xml</a>, <a href="http://localhost:3002/feed.xml">feed.xml</a>, <a href="http://localhost:3002/robots.txt">robots.txt</a>, <a href="http://localhost:3002/logo.png">logo.png</a></li>
+</ul>
+<p>Разметку можно проверить в <a href="https://validator.schema.org/">Schema Markup Validator</a>, вставив исходный код страницы (на localhost OG-картинки указывают на localhost, в продакшене на домен). Сравнить с <code>main</code>: <code>git diff main...claude/seo-visibility-b1ec9e</code>.</p>
+<div class="callout">Деплой: ветка не запушена. Пуш в <code>main</code> сразу выкатывает сайт на Vercel, поэтому мёрдж и пуш только после вашего просмотра.</div>
+
+<h2 id="commits">10. Коммиты</h2>
+<ul>
+<li><code>f082beb</code> feat: add AI transformation, adoption and use-case articles and SEO plumbing</li>
+<li><code>a85db95</code> refactor: tighten new article copy and prerender article OG images</li>
+<li><code>1385b2d</code> fix: apply round-1 content review (sources, author notes, overlap, case metrics)</li>
+<li><code>a2d1fc4</code> fix: apply round-1 SEO review (schema, cannibalisation, feed, titles)</li>
+<li><code>53475e0</code> fix: apply round-2 review (explicit breadcrumb hubs, sources, copy)</li>
+<li><code>(последний)</code> docs: add Russian SEO visibility report</li></ul>
+
+<p class="muted">Проверки на последнем коммите: <code>npx tsc --noEmit</code>, <code>npm run lint</code>, <code>npm run build</code> (76 статических страниц) без ошибок. Страницы проверены на локальном сервере: title, description, canonical, OG, JSON-LD (Article, WebPage, FAQPage, BreadcrumbList), RSS, sitemap, robots, llms.txt.</p>
+</main>
+</body>
+</html>
