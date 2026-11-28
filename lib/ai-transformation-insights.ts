@@ -105,7 +105,7 @@ export const aiTransformationInsights: Insight[] = [
       {
         heading: "Why the roadmap needs two tracks",
         paragraphs: [
-          "Eliyahu Goldratt's Theory of Constraints makes a simple point that applies directly to AI: improving anything other than the real bottleneck does not speed up the whole system. The people who stand at a bottleneck every day are usually best placed to see it. If every AI request has to go through one central team, that team becomes the next bottleneck.",
+          "Eliyahu Goldratt's Theory of Constraints makes a point that applies to AI: improving anything other than the bottleneck does not speed up the whole system. The people who stand at a bottleneck every day are usually best placed to see it. If every AI request has to go through one central team, that team becomes the next bottleneck.",
           "So the roadmap runs two tracks at once. The central track takes on the handful of constraints big enough to justify a governed, engineered [workflow automation](/#automation). The enablement track teaches teams to remove the smaller friction in their own work, with approved tools and clear limits (see the [AI adoption framework](/insights/ai-adoption-framework)), and sends anything cross-system or high-risk back to the central track.",
         ],
         table: {
@@ -208,7 +208,7 @@ export const aiTransformationInsights: Insight[] = [
         heading: "How to decide what goes on the roadmap",
         paragraphs: [
           "Rank candidate use cases by frequency and pain first, then by value, feasibility, risk and ownership, using a simple [AI use case prioritization](/insights/ai-use-case-prioritization) score. A use case without a named owner who will run it after launch should not be funded, however interesting it is.",
-          "Pressure-test the top candidates before building. The most useful question is often whether the proposed solution has quietly become the requirement. 'We need an AI agent' is a solution. 'More customer requests should be resolved correctly without waiting for an agent' is the requirement, and it may be met with retrieval, rules and human escalation rather than an autonomous agent.",
+          "Pressure-test the top candidates before building. Ask first whether a proposed solution has slipped into the requirement. 'We need an AI agent' is a solution. 'More customer requests should be resolved correctly without waiting for an agent' is the requirement, and it may be met with retrieval, rules and human escalation rather than an autonomous agent.",
         ],
       },
       {
@@ -221,7 +221,7 @@ export const aiTransformationInsights: Insight[] = [
           "Cycle time, cost per case and error rate for each automated workflow.",
           "Review acceptance rate: how often people accept AI output without major edits.",
           "Reuse: how many team-built prompts and workflows are used by more than one person.",
-          "Time from idea to evidence: how long it takes to test a new use case properly.",
+          "Time from idea to evidence: how long it takes to test a new use case against a baseline.",
           "Incidents and near misses, with what changed as a result.",
         ],
       },
@@ -332,7 +332,7 @@ export const aiTransformationInsights: Insight[] = [
     takeaways: [
       "Adoption is a change in how work gets done, not the number of people trained.",
       "Different roles need different depth: not everyone needs to build workflows, but everyone needs safe-use basics.",
-      "Embedding with one team at a time and teaching at the real friction point beats generic courses.",
+      "Embed with one team at a time and teach on its own tasks. Generic courses change little.",
       "Measure reuse and redesigned workflows, then hours, cycle time, quality and risk.",
     ],
     sections: [
@@ -391,8 +391,8 @@ export const aiTransformationInsights: Insight[] = [
       {
         heading: "Champions and rituals that keep adoption going",
         paragraphs: [
-          "Champions work when they have a mandate and some protected time, not just enthusiasm. Their job is to find use cases, show working examples, keep the shared library tidy, surface blockers and report what failed as well as what worked.",
-          "A short weekly slot inside each team does more than a quarterly event. A useful 30-minute format: one new capability worth knowing, one person showing something they actually did with AI, one real problem the group tries to solve together, and one thing everyone tries before next week.",
+          "Give champions a mandate and protected time. Enthusiasm alone does not last. Their job is to find use cases, show working examples, keep the shared library tidy, surface blockers and report what failed as well as what worked.",
+          "A short weekly slot inside each team does more than a quarterly event. A useful 30-minute format: one new capability worth knowing, one person showing a task they did with AI that week, one real problem the group tries to solve together, and one thing everyone tries before next week.",
           "Keep a simple before-and-after log for redesigned tasks: how the task worked before, how it works now, and what human judgement still matters. Over a year this becomes a practical record of how work has changed, which is far more useful than a course catalogue.",
         ],
       },
@@ -426,7 +426,7 @@ export const aiTransformationInsights: Insight[] = [
           "Adoption usually stalls for organisational reasons rather than technical ones.",
         ],
         bullets: [
-          "People do not know what they are allowed to do, so they either avoid AI or use it quietly. A light [AI governance framework](/insights/ai-governance-framework-for-adoption) fixes this.",
+          "People do not know what they are allowed to do, so they either avoid AI or use it without telling anyone. A light [AI governance framework](/insights/ai-governance-framework-for-adoption) fixes this.",
           "Training teaches tool features instead of the team's real tasks.",
           "Nobody owns the shared library, so good prompts and workflows are lost.",
           "Managers do not ask about AI-assisted work, so it never becomes normal practice.",
@@ -500,7 +500,7 @@ export const aiTransformationInsights: Insight[] = [
       "AI proof of concept",
     ],
     summary:
-      "Prioritising AI use cases means finding candidates with sharp questions, scoring them on frequency, value, feasibility, risk and ownership, and then pressure-testing the top few before anyone builds. The pressure test matters most: many AI requests are really proposed solutions, and the best design often needs less AI autonomy than the first idea assumed.",
+      "Prioritising AI use cases means finding candidates with sharp questions, scoring them on frequency, value, feasibility, risk and ownership, and then pressure-testing the top few before anyone builds. Spend most care on the pressure test: many AI requests are proposed solutions in disguise, and the best design often needs less AI autonomy than the first idea assumed.",
     answerBox: {
       heading: "Prioritise AI use cases in three steps",
       paragraphs: [
@@ -525,7 +525,7 @@ export const aiTransformationInsights: Insight[] = [
       {
         heading: "Why AI use cases fail before anyone builds them",
         paragraphs: [
-          "Most weak AI projects are chosen badly, not built badly. Three patterns cause most of the damage. The idea list comes from an open workshop, so it reflects what people have seen in demos rather than where work actually piles up. The ranking favours what is interesting to build over what removes a real bottleneck. And the requirement is written as a solution, such as 'we need an AI agent for customer support', which quietly closes off simpler and safer designs.",
+          "Most weak AI projects fail at selection, before anyone writes a line of code. Three patterns cause most of the damage. The idea list comes from an open workshop, so it reflects what people have seen in demos rather than where work piles up. The ranking favours what is interesting to build over what removes a real bottleneck. And the requirement is written as a solution, such as 'we need an AI agent for customer support', which closes off simpler and safer designs.",
           "A good prioritisation method fixes all three: it finds candidates in the work itself, ranks them by evidence, and challenges the framing of the top few before money is spent.",
         ],
       },
@@ -539,7 +539,7 @@ export const aiTransformationInsights: Insight[] = [
           "Where do people read a lot of material to make a small decision?",
           "Which decisions are repeated many times a week with similar inputs?",
           "Where do people regularly search for context across several systems?",
-          "Which work depends heavily on templates and copy-paste?",
+          "Which work depends on templates and copy-paste?",
           "Where does important know-how live only in one person's head?",
           "Which workflows involve several handoffs before anything happens?",
         ],
@@ -569,7 +569,7 @@ export const aiTransformationInsights: Insight[] = [
         table: {
           columns: ["Question", "What to ask", "What it prevents"],
           rows: [
-            ["1. Function", "What must actually happen? Remove the technology from the problem statement. What would the ideal result look like with almost no extra system?", "Treating the first implementation idea as the requirement"],
+            ["1. Function", "What must happen? Remove the technology from the problem statement. What would the ideal result look like with almost no extra system?", "Treating the first implementation idea as the requirement"],
             ["2. Contradiction", "What gets worse when we improve the result? Which requirements are fighting each other?", "Settling for a vague 'balance' instead of a better design"],
             ["3. Resources", "What already exists in or around the system: data, rules, workflows, people, history?", "Adding new components when existing ones would do"],
             ["4. Separate, remove, transfer", "Do the conflicting requirements apply everywhere? Can they be split by risk, user, time or data? Can a component disappear or its job move elsewhere?", "Applying the same level of autonomy and control to every case"],
@@ -580,7 +580,7 @@ export const aiTransformationInsights: Insight[] = [
       {
         heading: "Worked example: 'we need an AI agent for customer support'",
         paragraphs: [
-          "Function: the real need is for more customer requests to be resolved correctly without waiting for an agent. An autonomous agent is one possible design, not the requirement.",
+          "Function: the need is for more customer requests to be resolved correctly without waiting for an agent. An autonomous agent is one possible design, not the requirement.",
           "Contradiction: more AI autonomy brings faster resolution and lower cost, but also less predictable behaviour, wrong actions and compliance risk. The useful statement is that the system must be autonomous enough to resolve requests and controlled enough not to make unsafe decisions.",
           "Resources: the support operation already has a knowledge base, helpdesk history in a tool such as Zendesk, customer records, business rules, permissions, escalation paths and experienced agents. All of these can be part of the solution.",
           "Separate: autonomy and control do not have to apply equally to every request. Low-risk requests can be answered automatically, as in most [customer service automation](/insights/customer-service-automation-with-ai) that works. Medium-risk requests can have AI propose an answer that deterministic rules check. High-risk requests can have AI gather context and prepare a recommendation while a person decides. At this point it is fair to ask whether one autonomous agent is needed at all, or whether retrieval, an LLM, rules, existing workflows and human escalation do the job better.",

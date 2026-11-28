@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og"
-import { getInsight } from "@/lib/insights"
-import { getInsightTopic } from "@/lib/insight-topics"
+import { getInsight, insights } from "@/lib/insights"
+import { getInsightTopic, insightTopics } from "@/lib/insight-topics"
 
 export const alt = "SmartCore Technologies Insights"
 export const size = {
@@ -8,6 +8,10 @@ export const size = {
   height: 630,
 }
 export const contentType = "image/png"
+
+export function generateStaticParams(): Array<{ slug: string }> {
+  return [...insights, ...insightTopics].map(({ slug }) => ({ slug }))
+}
 
 interface ImageProps {
   params: Promise<{ slug: string }>
