@@ -719,7 +719,7 @@ function buildWebPageJsonLd(insight: Insight, articleUrl: string) {
           reviewedBy: {
             "@id": `${siteConfig.experts.alexTryvailo.url}#person`,
           },
-          lastReviewed: toIsoDate(insight.updatedAt),
+          lastReviewed: insight.updatedAt,
         }
       : {}),
     inLanguage: "en-GB",

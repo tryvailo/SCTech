@@ -349,11 +349,23 @@ export function getTopicInsights(topic: InsightTopic): Insight[] {
     .filter((insight): insight is Insight => Boolean(insight))
 }
 
-/** The hub where the insight sits earliest in the reading path is treated as its primary topic. */
+/** Posts listed in several hubs need an explicit home hub for breadcrumbs. */
+const primaryTopicBySlug: Record<string, string> = {
+  "customer-service-automation-with-ai": "ai-workflow-automation",
+  "how-to-know-if-a-workflow-is-worth-automating": "ai-workflow-automation",
+  "ai-workflow-automation-examples": "ai-workflow-automation",
+  "reporting-coordination-automation": "ai-workflow-automation",
+  "ai-workflow-automation-tools": "ai-workflow-automation",
+  "ai-automation-consulting-tool-or-custom-workflow": "ai-workflow-automation",
+}
+
 export function getPrimaryTopicForInsight(insightSlug: string): InsightTopic | undefined {
-  return insightTopics
-    .filter((topic) => topic.articleSlugs.includes(insightSlug))
-    .sort((a, b) => a.articleSlugs.indexOf(insightSlug) - b.articleSlugs.indexOf(insightSlug))[0]
+  const explicit = primaryTopicBySlug[insightSlug]
+  if (explicit) {
+    return getInsightTopic(explicit)
+  }
+
+  return insightTopics.find((topic) => topic.articleSlugs.includes(insightSlug))
 }
 
 export function getTopicsForInsight(insightSlug: string) {

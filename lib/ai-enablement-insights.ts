@@ -545,7 +545,7 @@ export const aiEnablementInsights: Insight[] = [
   },
   {
     slug: "fractional-ai-officer-vs-interim-head-of-ai",
-    title: "Fractional AI Officer vs Interim Head of AI vs Full-Time Hire",
+    title: "Fractional AI Officer vs Interim Head of AI: Which Model Fits?",
     seoTitle: "Fractional AI Officer vs Interim Head of AI",
     description:
       "A practical comparison of fractional AI leadership, interim appointments, full-time hiring, and consultancy delivery for mid-market organisations.",
@@ -688,7 +688,7 @@ export const aiEnablementInsights: Insight[] = [
     description:
       "A practical guide to customer-service automation across ticket triage, agent assistance, QA, knowledge gaps, escalation, and Voice of Customer intelligence.",
     seoDescription:
-      "Automate customer service beyond the chatbot: ticket triage, agent assist, risk-based QA, knowledge gaps and feedback analysis, with human review.",
+      "Automate customer service beyond the chatbot: ticket triage, agent assist, risk-based QA, knowledge gaps and feedback analysis, all with human review built in.",
     category: "Guide",
     readingTime: "14 min read",
     publishedAt: "2026-08-19",

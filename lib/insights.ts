@@ -560,7 +560,7 @@ export const insights: Insight[] = [
       {
         heading: "AI workflow automation vs rule-based automation vs AI agents",
         paragraphs: [
-          "The three terms overlap in vendor marketing, but they solve different problems. McKinsey's 2025 State of AI survey found that most organisations have not yet scaled AI beyond pilots, so it pays to be clear about which approach each step needs. Most production systems combine the three: rules for the predictable parts, AI for the parts that need reading or judgement, and limited autonomy only where the risk is low.",
+          "The three terms overlap in vendor marketing, but they solve different problems. McKinsey's 2025 State of AI survey found that most organisations have not yet scaled AI beyond pilots. Matching each step to the right approach is part of getting there. Most production systems combine the three: rules for the predictable parts, AI for the parts that need reading or judgement, and limited autonomy only where the risk is low.",
         ],
         table: {
           columns: ["Approach", "What it does well", "Where it breaks", "Typical example"],
@@ -1172,7 +1172,7 @@ export const insights: Insight[] = [
   {
     slug: "ai-workflow-automation-tools",
     title: "Workflow Automation Tools and AI Automation Tools: How To Choose the Right Stack",
-    seoTitle: "Workflow Automation Tools and AI Automation Tools",
+    seoTitle: "Workflow Automation Tools vs AI Automation Tools",
     description:
       "A practical guide to choosing workflow automation tools, AI automation tools, orchestration layers, review paths, and custom workflows.",
     seoDescription:

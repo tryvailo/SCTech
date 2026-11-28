@@ -21,14 +21,6 @@ const sources = {
     title: "OWASP: Top 10 for Large Language Model Applications",
     url: "https://genai.owasp.org/llm-top-10/",
   },
-  ukAdoptionResearch: {
-    title: "UK Government: AI Adoption Research 2026",
-    url: "https://www.gov.uk/government/publications/ai-adoption-research/ai-adoption-research",
-  },
-  microsoftPlan: {
-    title: "Microsoft: Plan for AI adoption",
-    url: "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/ai/plan",
-  },
   nberSupport: {
     title: "NBER: Generative AI at Work",
     url: "https://www.nber.org/papers/w31161",
@@ -90,14 +82,14 @@ export const aiTransformationInsights: Insight[] = [
     takeaways: [
       "AI transformation changes workflows, ownership and decisions. Licences and training are inputs.",
       "Run two tracks together: governed automation for the biggest constraints, and team enablement for everyday friction.",
-      "The first 90 days should end with one workflow in production and a measured result, not a strategy deck.",
+      "The first 90 days should end with one workflow in production and a measured result.",
       "Measure workflows changed, cycle time, error rate and reuse, not seats licensed or hours trained.",
     ],
     sections: [
       {
         heading: "What AI transformation means for a mid-sized company",
         paragraphs: [
-          "AI transformation is the process of redesigning how a company's work is done so that AI handles the repetitive reading, sorting, drafting and checking, while people keep the judgement, exceptions and decisions. It is narrower than digital transformation and more practical than an AI strategy: the unit of change is a workflow, not a technology platform.",
+          "AI transformation is the process of redesigning how a company's work is done so that AI handles the repetitive reading, sorting, drafting and checking, while people keep the judgement, exceptions and decisions. It is narrower than digital transformation and more practical than an AI strategy: the unit of change is a workflow.",
           "Mid-sized companies face a specific version of the problem. There is rarely an AI department, the same leaders who would sponsor AI also run daily operations, and the core systems (a CRM, a helpdesk such as Zendesk, an ERP or PIM, shared drives and Slack) are already busy. The common failure is a string of pilots that look good in a demo and never reach production because nobody owns the workflow afterwards.",
           "MIT's Project NANDA, in its 2025 report The GenAI Divide, found that most of the organisations and deployments it reviewed had no measurable P&L impact from generative AI, and that back-office automation produced some of the clearest returns. The research sample was modest (interviews, a survey and a review of public deployments), so treat the headline figure as a warning rather than a benchmark. The practical lesson holds: a roadmap has to be built around workflows that change, owners who run them and results that are measured. The other guides in the [AI enablement and transformation hub](/insights/ai-enablement) cover each part in more depth.",
         ],
@@ -208,7 +200,7 @@ export const aiTransformationInsights: Insight[] = [
         heading: "How to decide what goes on the roadmap",
         paragraphs: [
           "Rank candidate use cases by frequency and pain first, then by value, feasibility, risk and ownership, using a simple [AI use case prioritization](/insights/ai-use-case-prioritization) score. A use case without a named owner who will run it after launch should not be funded, however interesting it is.",
-          "Before building, pressure-test the top two or three candidates with the [five questions](/insights/ai-use-case-prioritization) in the prioritization guide. Most of the time the test reduces the AI autonomy the first idea assumed, which makes the workflow cheaper to run and easier to control.",
+          "Before building, pressure-test the top two or three candidates with the [five questions](/insights/ai-use-case-prioritization) in the prioritisation guide. Most of the time the test reduces the AI autonomy the first idea assumed, which makes the workflow cheaper to run and easier to control.",
         ],
       },
       {
@@ -271,13 +263,7 @@ export const aiTransformationInsights: Insight[] = [
           "Yes, if someone has the time and authority to own it. Outside help is most useful at the start, to run the first audit and pilot quickly and leave behind the playbooks, guardrails and measurement the internal team will use.",
       },
     ],
-    sources: [
-      sources.fortuneMitNanda,
-      sources.mitCisrMaturity,
-      sources.tocInstitute,
-      sources.nistRmf,
-      sources.ukAdoptionResearch,
-    ],
+    sources: [sources.fortuneMitNanda, sources.mitCisrMaturity, sources.tocInstitute],
     related: [
       "ai-adoption-framework",
       "ai-use-case-prioritization",
@@ -340,7 +326,7 @@ export const aiTransformationInsights: Insight[] = [
         heading: "What an AI adoption framework is for",
         paragraphs: [
           "An AI adoption framework gives leaders a shared picture of where teams are today, what the next step looks like and what support each step needs. Without one, adoption tends to split in two: a few power users get far ahead using unapproved tools, while most people try AI once, get a poor answer and stop.",
-          "External maturity models point in the same direction. MIT CISR's Enterprise AI Maturity model, based on a 2022 survey of 721 companies, describes four stages from experimentation to enterprise-wide use and and the authors report that financial performance improved at each stage. Carnegie Mellon's Software Engineering Institute has published an overview of a preliminary AI adoption maturity model with five levels across several capability dimensions. The framework below is narrower and more operational, and it assumes the basics from an [AI readiness assessment](/insights/ai-readiness-assessment) are in place: it describes adoption at the level of teams and workflows, which is where mid-sized companies can act.",
+          "External maturity models point in the same direction. MIT CISR's Enterprise AI Maturity model, based on a 2022 survey of 721 companies, describes four stages from experimentation to enterprise-wide use; in that survey, financial performance improved at each stage. Carnegie Mellon's Software Engineering Institute has published an overview of a preliminary AI adoption maturity model with five levels across several capability dimensions. The framework below is narrower and more operational, and it assumes the basics from an [AI readiness assessment](/insights/ai-readiness-assessment) are in place: it describes adoption at the level of teams and workflows, which is where mid-sized companies can act.",
         ],
       },
       {
@@ -464,9 +450,7 @@ export const aiTransformationInsights: Insight[] = [
     sources: [
       sources.mitCisrMaturity,
       sources.seiMaturity,
-      sources.microsoftPlan,
       sources.nberSupport,
-      sources.ukAdoptionResearch,
     ],
     related: [
       "ai-transformation-roadmap",
@@ -499,7 +483,7 @@ export const aiTransformationInsights: Insight[] = [
       "AI proof of concept",
     ],
     summary:
-      "An AI use case prioritization framework does three jobs: it finds candidates with sharp questions, scores them on frequency, value, feasibility, risk and ownership, and pressure-tests the top few before anyone builds. Spend most care on the pressure test: many AI requests are proposed solutions in disguise, and the best design often needs less AI autonomy than the first idea assumed.",
+      "An AI use case prioritization framework does three jobs: it finds candidates with sharp questions, scores them on frequency, value, feasibility, risk and ownership, and pressure-tests the top few before anyone builds. Put the most effort into the pressure test: many AI requests are proposed solutions in disguise, and the best design often needs less AI autonomy than the first idea assumed.",
     answerBox: {
       heading: "Prioritise AI use cases in three steps",
       paragraphs: [
@@ -627,7 +611,7 @@ export const aiTransformationInsights: Insight[] = [
           "A proof of concept tests one critical assumption on sample data in a short time. A pilot runs the full workflow on real data with real users and human review, measured against a baseline.",
       },
     ],
-    sources: [sources.nistRmf, sources.owaspLlm, sources.microsoftPlan, sources.fortuneMitNanda],
+    sources: [sources.nistRmf, sources.owaspLlm],
     related: [
       "ai-transformation-roadmap",
       "how-to-know-if-a-workflow-is-worth-automating",
