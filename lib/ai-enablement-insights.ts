@@ -360,7 +360,7 @@ export const aiEnablementInsights: Insight[] = [
       {
         heading: "Common assessment failures",
         paragraphs: [
-          "Avoid questionnaires that reward the purchase of technology, produce one company-wide maturity number, or assume every business process needs generative AI. Readiness is contextual and evidence must be tied to decisions. SmartCore runs a short [workflow audit](/#how-it-works) when one process has already been chosen.",
+          "Avoid questionnaires that reward the purchase of technology, produce one company-wide maturity number, or assume every business process needs generative AI. Readiness is contextual and evidence must be tied to decisions. SmartCore runs a short [workflow audit](/ai-workflow-automation#process) when one process has already been chosen.",
         ],
         bullets: [
           "Scoring aspiration instead of current evidence.",
@@ -883,7 +883,7 @@ export const aiEnablementInsights: Insight[] = [
       {
         heading: "A six-week customer service automation pilot",
         paragraphs: [
-          "A focused pilot can show a measured result in about six weeks if the workflow, data access and owner are agreed up front. It starts with a [workflow audit](/#how-it-works) and runs on real tickets with human review throughout.",
+          "A focused pilot can show a measured result in about six weeks if the workflow, data access and owner are agreed up front. It starts with a [workflow audit](/ai-workflow-automation#process) and runs on real tickets with human review throughout.",
         ],
         bullets: [
           "Week 1: agree the workflow and success metric, export a representative sample of resolved tickets, record the baseline.",

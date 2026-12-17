@@ -103,7 +103,7 @@ export const aiTransformationInsights: Insight[] = [
         heading: "Why the roadmap needs two tracks",
         paragraphs: [
           "Eliyahu Goldratt's Theory of Constraints makes a point that applies to AI: improving anything other than the bottleneck does not speed up the whole system. The people who stand at a bottleneck every day are usually best placed to see it. If every AI request has to go through one central team, that team becomes the next bottleneck.",
-          "So the roadmap runs two tracks at once. The central track takes on the handful of constraints big enough to justify a governed, engineered [workflow automation](/#automation): usually support triage, document intake, product data or recurring reporting. The enablement track teaches teams to remove the smaller friction in their own work, with approved tools and clear limits (see the [AI adoption framework](/insights/ai-adoption-framework)), and sends anything cross-system or high-risk back to the central track.",
+          "So the roadmap runs two tracks at once. The central track takes on the handful of constraints big enough to justify a governed, engineered [workflow automation](/ai-workflow-automation): usually support triage, document intake, product data or recurring reporting. The enablement track teaches teams to remove the smaller friction in their own work, with approved tools and clear limits (see the [AI adoption framework](/insights/ai-adoption-framework)), and sends anything cross-system or high-risk back to the central track.",
         ],
         table: {
           columns: ["Track", "What it targets", "Who builds it", "How it is measured"],
@@ -579,7 +579,7 @@ export const aiTransformationInsights: Insight[] = [
         heading: "Test the riskiest assumption first",
         paragraphs: [
           "The worked example changes the first experiment. Instead of 'can we build an AI agent?', the better test is 'can we reliably identify the low-risk requests that are safe to automate?'. If that fails, the whole design fails, so it should be tested before anything else is built.",
-          "This is the difference between a proof of concept and a pilot. A proof of concept tests one critical assumption on sample data in days or a couple of weeks. A pilot runs the workflow on real data with real users and human review, and is measured against a baseline over several weeks. This is how [SmartCore's workflow audit and pilot](/#how-it-works) are structured.",
+          "This is the difference between a proof of concept and a pilot. A proof of concept tests one critical assumption on sample data in days or a couple of weeks. A pilot runs the workflow on real data with real users and human review, and is measured against a baseline over several weeks. This is how [SmartCore's workflow audit and pilot](/ai-workflow-automation#process) are structured.",
         ],
       },
       {

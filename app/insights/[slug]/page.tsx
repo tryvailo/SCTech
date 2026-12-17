@@ -8,7 +8,6 @@ import {
   getInsightUrl,
   getRelatedInsights,
   insights,
-  parseInlineLinks,
   stripInlineLinks,
   type Insight,
   type InsightSection,
@@ -17,11 +16,13 @@ import {
   getInsightTopic,
   getInsightTopicUrl,
   getPrimaryTopicForInsight,
+  getSupportingInsights,
   getTopicInsights,
   getTopicsForInsight,
   insightTopics,
   type InsightTopic,
 } from "@/lib/insight-topics"
+import { InlineText } from "@/components/inline-text"
 import { siteConfig } from "@/lib/seo"
 
 type PageProps = {
@@ -427,6 +428,7 @@ export default async function InsightArticlePage({ params }: PageProps) {
 
 function InsightTopicPage({ topic }: { topic: InsightTopic }) {
   const topicInsights = getTopicInsights(topic)
+  const supportingInsights = getSupportingInsights(topic)
   const topicUrl = getInsightTopicUrl(topic.slug)
   const topicJsonLd = buildTopicJsonLd(topic, topicUrl, topicInsights)
   const breadcrumbJsonLd = buildTopicBreadcrumbJsonLd(topic, topicUrl)
@@ -510,7 +512,7 @@ function InsightTopicPage({ topic }: { topic: InsightTopic }) {
       <section className="px-5 pb-12 md:px-8 md:pb-16">
         <div className="mx-auto max-w-6xl">
           <div className="mb-5 flex items-center justify-between gap-4 border-b border-foreground/10 pb-3">
-            <h2 className="font-mono text-xs uppercase tracking-normal text-foreground/55">Recommended reading path</h2>
+            <h2 className="font-mono text-xs uppercase tracking-normal text-foreground/55">Guides in this topic</h2>
             <span className="text-xs text-foreground/45">{topicInsights.length} resources</span>
           </div>
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -522,7 +524,7 @@ function InsightTopicPage({ topic }: { topic: InsightTopic }) {
               >
                 <div>
                   <div className="mb-4 flex items-center gap-2 text-xs text-foreground/50">
-                    <span className="font-mono text-[11px]">Step {index + 1}</span>
+                    <span className="font-mono text-[11px]">{String(index + 1).padStart(2, "0")}</span>
                     <span className="h-1 w-1 rounded-full bg-foreground/25" />
                     <span>{topicInsight.category}</span>
                   </div>
@@ -538,6 +540,32 @@ function InsightTopicPage({ topic }: { topic: InsightTopic }) {
           </div>
         </div>
       </section>
+
+      {supportingInsights.length > 0 && (
+        <section className="px-5 pb-12 md:px-8 md:pb-16">
+          <div className="mx-auto max-w-6xl">
+            <h2 className="border-b border-foreground/10 pb-3 font-mono text-xs uppercase tracking-normal text-foreground/55">
+              Useful before you start
+            </h2>
+            <ul>
+              {supportingInsights.map((insight) => (
+                <li key={insight.slug} className="border-b border-foreground/10">
+                  <Link
+                    href={`/insights/${insight.slug}`}
+                    className="group flex items-start justify-between gap-4 py-4 text-sm leading-6 text-foreground/78 transition-colors hover:text-foreground"
+                  >
+                    <span>{insight.title}</span>
+                    <ArrowRight
+                      className="mt-1 h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <section className="border-t border-foreground/10 px-5 py-12 md:px-8 md:py-16">
         <div className="mx-auto max-w-6xl">
@@ -564,26 +592,6 @@ function InsightTopicPage({ topic }: { topic: InsightTopic }) {
         </div>
       </section>
     </main>
-  )
-}
-
-function InlineText({ text }: { text: string }) {
-  return (
-    <>
-      {parseInlineLinks(text).map((segment, index) =>
-        segment.href ? (
-          <Link
-            key={`${segment.href}-${index}`}
-            href={segment.href}
-            className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
-          >
-            {segment.text}
-          </Link>
-        ) : (
-          <span key={index}>{segment.text}</span>
-        ),
-      )}
-    </>
   )
 }
 

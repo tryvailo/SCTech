@@ -9,7 +9,8 @@ export const siteConfig = {
     "SmartCore automates support, document, product data and reporting workflows for UK and US teams, with human review built in. Fractional AI leadership when you need an owner for AI.",
   email: "partnerships@smartcoretech.co.uk",
   privacyUpdatedAt: "2026-07-30",
-  homeUpdatedAt: "2026-11-04",
+  homeUpdatedAt: "2026-12-17",
+  automationServiceUpdatedAt: "2026-12-17",
   experts: {
     alexTryvailo: {
       name: "Alex Tryvailo, PhD",

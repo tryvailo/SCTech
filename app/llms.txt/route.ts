@@ -58,6 +58,7 @@ Sectors: e-commerce and marketplaces, B2B SaaS, retail tech, and document-heavy 
 ## Core Pages
 
 - [Home](${siteConfig.url}/): AI workflow automation (audit, pilot, run), plus fractional or interim AI leadership.
+- [AI Workflow Automation Services](${siteConfig.url}/ai-workflow-automation): What we automate, how the audit, pilot and run stages work, what we need from clients, safeguards and common questions.
 - [Insights](${siteConfig.url}/insights): Practical guides for AI transformation roadmaps, AI adoption frameworks, use-case prioritization, AI enablement, readiness, governance, workflow automation (support, documents, product data, reporting) and market monitoring.
 - [Contact](${siteConfig.url}/#contact): Discuss a workflow to automate or fractional or interim AI leadership.
 - [Privacy Notice](${siteConfig.url}/privacy): How enquiry data is handled.

@@ -463,7 +463,7 @@ export const insights: Insight[] = [
         heading: "What To Measure Before Production",
         paragraphs: [
           "AI workflow automation should be judged by whether it improves the operating loop, not by how many outputs it generates. Production metrics should connect speed, quality, coverage, review effort, and adoption.",
-          "A practical pilot should run on real examples and include edge cases, rejected outputs, reviewer corrections, and unresolved exceptions. These examples match the [four areas SmartCore automates](/#automation).",
+          "A practical pilot should run on real examples and include edge cases, rejected outputs, reviewer corrections, and unresolved exceptions. These examples match the [four areas SmartCore automates](/ai-workflow-automation).",
         ],
         table: {
           columns: ["Metric", "Why it matters"],
@@ -659,7 +659,7 @@ export const insights: Insight[] = [
         heading: "When AI workflow automation is not a good fit",
         paragraphs: [
           "A workflow is not ready for AI automation when the task is rare, subjective, poorly documented, or dependent on context that is not available to the system. In those cases, the right first step is usually process mapping, a clearer form or data cleanup.",
-          "Aim to reduce repetitive work while keeping human judgement where it protects quality, trust or revenue. To test a specific candidate, use the [AI automation assessment checklist](/insights/how-to-know-if-a-workflow-is-worth-automating), or see how SmartCore runs a [workflow audit and pilot](/#how-it-works).",
+          "Aim to reduce repetitive work while keeping human judgement where it protects quality, trust or revenue. To test a specific candidate, use the [AI automation assessment checklist](/insights/how-to-know-if-a-workflow-is-worth-automating), or see how SmartCore runs a [workflow audit and pilot](/ai-workflow-automation#process).",
         ],
       },
     ],
@@ -899,7 +899,7 @@ export const insights: Insight[] = [
         heading: "What To Test Before Production",
         paragraphs: [
           "A production workflow should not be judged by a polished demo. It should be tested on representative examples, including messy cases that normally create rework. The test should show how the system behaves when inputs are incomplete, conflicting, low quality, or outside the expected pattern.",
-          "Before production, measure whether the workflow creates a better operating rhythm: fewer unresolved exceptions, faster review, clearer ownership, better coverage, or more reliable output. The point is not more AI activity. The point is a workflow the team can trust. If the scores are close, a [one to two week workflow audit](/#how-it-works) can settle it with real data.",
+          "Before production, measure whether the workflow creates a better operating rhythm: fewer unresolved exceptions, faster review, clearer ownership, better coverage, or more reliable output. The point is not more AI activity. The point is a workflow the team can trust. If the scores are close, a [one to two week workflow audit](/ai-workflow-automation#process) can settle it with real data.",
         ],
         bullets: [
           "Run the workflow on real examples from the current process, not only clean sample data.",
@@ -1143,7 +1143,7 @@ export const insights: Insight[] = [
         heading: "Recommended Path for Operations Teams",
         paragraphs: [
           "For operations teams, the strongest path is usually diagnostic first, implementation second. Choose one recurring workflow, gather real examples, score readiness, and decide whether the workflow belongs in a tool, a custom system, or a process redesign.",
-          "This keeps the decision commercially grounded. The team is not buying AI activity. It is improving a specific operating loop with enough control for people to trust the result. You can see how SmartCore moves from [audit to pilot](/#how-it-works) before deciding.",
+          "This keeps the decision commercially grounded. The team is not buying AI activity. It is improving a specific operating loop with enough control for people to trust the result. You can see how SmartCore moves from [audit to pilot](/ai-workflow-automation#process) before deciding.",
         ],
         table: {
           columns: ["Stage", "Decision"],
@@ -1398,7 +1398,7 @@ export const insights: Insight[] = [
         heading: "Recommended Starting Stack",
         paragraphs: [
           "For many operations teams, the first stack should be deliberately modest: an integration layer, a narrow AI task, a rules layer, a review queue, and one output destination. This keeps the system inspectable and gives the team evidence before expanding.",
-          "The first production workflow should answer one operational question well. Once the team trusts the source handling, review path, and monitoring loop, the same pattern can expand into related workflows. SmartCore usually builds this first version during a [three to six week pilot](/#how-it-works).",
+          "The first production workflow should answer one operational question well. Once the team trusts the source handling, review path, and monitoring loop, the same pattern can expand into related workflows. SmartCore usually builds this first version during a [three to six week pilot](/ai-workflow-automation#process).",
         ],
         table: {
           columns: ["Stack layer", "Role"],
@@ -1624,7 +1624,7 @@ export const insights: Insight[] = [
         heading: "Recommended Path for SmartCore-Style Workflows",
         paragraphs: [
           "For operations teams, the best first step is usually a workflow assessment followed by a narrow production-quality pilot. This avoids both extremes: a broad strategy that never ships and a fast automation that nobody trusts.",
-          "A practical partner should be able to move from diagnosis into a controlled build: inputs, AI task, rules, review surface, output, and monitoring. That keeps the work grounded in one operating loop. SmartCore covers both sides: a short [audit, then a hands-on pilot](/#how-it-works).",
+          "A practical partner should be able to move from diagnosis into a controlled build: inputs, AI task, rules, review surface, output, and monitoring. That keeps the work grounded in one operating loop. SmartCore covers both sides: a short [audit, then a hands-on pilot](/ai-workflow-automation#process).",
         ],
       },
     ],
@@ -1736,7 +1736,7 @@ export const insights: Insight[] = [
         heading: "What Is Invoice Processing Automation?",
         paragraphs: [
           "Invoice processing automation is a workflow that receives invoices, extracts key data, validates the result, routes exceptions, and prepares approved outputs for finance or operations systems.",
-          "AI can help with classification and extraction, but the workflow still needs finance rules. Supplier names, invoice numbers, tax values, line items, purchase order references, totals, and payment terms all need validation before the output becomes operational truth. Invoice intake is one of the most common back-office workflows SmartCore [automates](/#automation), usually as part of wider [intelligent document processing](/insights/document-processing-data-extraction-automation).",
+          "AI can help with classification and extraction, but the workflow still needs finance rules. Supplier names, invoice numbers, tax values, line items, purchase order references, totals, and payment terms all need validation before the output becomes operational truth. Invoice intake is one of the most common back-office workflows SmartCore [automates](/ai-workflow-automation), usually as part of wider [intelligent document processing](/insights/document-processing-data-extraction-automation).",
         ],
         table: {
           columns: ["Step", "What happens"],
@@ -2118,7 +2118,7 @@ export const insights: Insight[] = [
         heading: "Recommended Next Step",
         paragraphs: [
           "For a US or UK operations team, the best starting point is a short workflow assessment around one recurring process. Bring examples of the inputs, current manual steps, expected output, known failure cases, and the people who approve the result.",
-          "That gives the consultant enough context to recommend a tool test, a custom workflow pilot, a data cleanup step, or a simpler process change. The outcome should be a decision the team can act on, not just a list of AI possibilities. At SmartCore this step is a [one to two week workflow audit](/#how-it-works).",
+          "That gives the consultant enough context to recommend a tool test, a custom workflow pilot, a data cleanup step, or a simpler process change. The outcome should be a decision the team can act on, not just a list of AI possibilities. At SmartCore this step is a [one to two week workflow audit](/ai-workflow-automation#process).",
         ],
         bullets: [
           "Choose one recurring workflow that creates visible manual effort.",
@@ -2357,7 +2357,7 @@ export const insights: Insight[] = [
         heading: "What To Measure Before Production",
         paragraphs: [
           "A document extraction workflow should be measured on operational quality, not only extraction speed. Fast output is not useful if reviewers cannot see evidence, if corrections are hard to feed back, or if downstream systems reject the data.",
-          "Use real document batches for testing, including messy scans, missing fields, unusual layouts, duplicate attachments, and known failure cases. The pilot should show both what can be automated and what still needs human judgement. Document work is one of the [four areas SmartCore automates](/#automation).",
+          "Use real document batches for testing, including messy scans, missing fields, unusual layouts, duplicate attachments, and known failure cases. The pilot should show both what can be automated and what still needs human judgement. Document work is one of the [four areas SmartCore automates](/ai-workflow-automation).",
         ],
         table: {
           columns: ["Metric", "What it tells the team"],
@@ -2542,7 +2542,7 @@ export const insights: Insight[] = [
         heading: "When Image QA Automation Is a Good Fit",
         paragraphs: [
           "This workflow is a good fit for teams with large or frequently changing product catalogues, multi-supplier image feeds, marketplace constraints, or recurring brand compliance checks.",
-          "It is less useful when the catalogue is small, image rules are subjective, or no one owns the cleanup process after issues are found. It is part of the [product data work](/#automation) SmartCore does for catalogue teams.",
+          "It is less useful when the catalogue is small, image rules are subjective, or no one owns the cleanup process after issues are found. It is part of the [product data work](/ai-workflow-automation) SmartCore does for catalogue teams.",
         ],
       },
     ],
@@ -2811,7 +2811,7 @@ export const insights: Insight[] = [
         heading: "What To Measure Before Production",
         paragraphs: [
           "A product data cleanup pilot should prove that the workflow improves catalogue quality without creating new review burden. Measure both field quality and operational adoption, because clean-looking data has little value if teams do not trust or use it.",
-          "The right metrics depend on the workflow, but they should always show coverage, correction patterns, exception reasons, and downstream acceptance after import. SmartCore builds this kind of [product data workflow](/#automation) with human review included.",
+          "The right metrics depend on the workflow, but they should always show coverage, correction patterns, exception reasons, and downstream acceptance after import. SmartCore builds this kind of [product data workflow](/ai-workflow-automation) with human review included.",
         ],
         table: {
           columns: ["Metric", "What it shows"],
@@ -3027,7 +3027,7 @@ export const insights: Insight[] = [
         heading: "Review Intelligence Controls",
         paragraphs: [
           "The workflow should avoid turning reviews into vague executive summaries. Every finding should link back to source examples, and every category should be understandable to the teams expected to act.",
-          "Human review remains important for sensitive interpretations, small sample sizes, multilingual nuance, and decisions that affect customers directly. Confidence labels make that review more focused because the team can inspect low-sample or high-impact signals first. SmartCore builds these workflows as part of its [customer feedback automation](/#automation).",
+          "Human review remains important for sensitive interpretations, small sample sizes, multilingual nuance, and decisions that affect customers directly. Confidence labels make that review more focused because the team can inspect low-sample or high-impact signals first. SmartCore builds these workflows as part of its [customer feedback automation](/ai-workflow-automation).",
         ],
       },
     ],
@@ -3181,7 +3181,7 @@ export const insights: Insight[] = [
       {
         heading: "Best First Use Cases for Content Fact-Checking",
         paragraphs: [
-          "The best first workflows are narrow and source-bound. Product pages, buying guides, comparison articles, supplier claims, and recurring SEO content are all good candidates when the approved sources are known. To test one content type, start with a [workflow audit](/#how-it-works).",
+          "The best first workflows are narrow and source-bound. Product pages, buying guides, comparison articles, supplier claims, and recurring SEO content are all good candidates when the approved sources are known. To test one content type, start with a [workflow audit](/ai-workflow-automation#process).",
         ],
         bullets: [
           "Verify product benefits against product records and approved documentation.",
@@ -3366,7 +3366,7 @@ export const insights: Insight[] = [
         heading: "Reporting automation controls",
         paragraphs: [
           "Reporting workflows should keep source links, show what changed since the last report, and require approval before publishing externally or to large internal audiences.",
-          "The system should make it easy to correct tone, grouping, and missing context so the next run improves rather than repeating the same editorial work. Reporting is one of the [four areas SmartCore automates](/#automation).",
+          "The system should make it easy to correct tone, grouping, and missing context so the next run improves rather than repeating the same editorial work. Reporting is one of the [four areas SmartCore automates](/ai-workflow-automation).",
         ],
       },
     ],
@@ -3646,7 +3646,7 @@ export const insights: Insight[] = [
         heading: "When Market Monitoring Automation Is a Good Fit",
         paragraphs: [
           "Market monitoring automation is a good fit when teams already check the same sources repeatedly and the output influences real decisions. If the current process is occasional curiosity, automation usually creates more noise than value.",
-          "The workflow should be scoped around decisions that can be reviewed and improved over time. SmartCore builds monitoring briefs as part of its [reporting and decision support work](/#automation).",
+          "The workflow should be scoped around decisions that can be reviewed and improved over time. SmartCore builds monitoring briefs as part of its [reporting and decision support work](/ai-workflow-automation).",
         ],
         table: {
           columns: ["Fit level", "What it looks like"],
@@ -3807,28 +3807,25 @@ export const insights: Insight[] = [
   },
   {
     slug: "ai-workflow-automation-services",
-    title: "AI Automation Services and Workflow Automation Services: What To Expect",
-    seoTitle: "AI Automation Services: What to Expect",
+    title: "How To Choose an AI Automation Services Provider",
+    seoTitle: "How To Choose an AI Automation Provider",
     description:
-      "A buyer-focused guide to AI automation services, workflow automation services, deliverables, controls, pilot scope, and provider selection.",
+      "A buyer guide to AI automation services: what a good provider delivers, how the service types differ, what the first project should include, and what to ask.",
     seoDescription:
-      "What AI automation services include, how they differ from workflow automation services and tools, what a first engagement delivers and what to ask a provider.",
+      "How to choose an AI automation services provider: what a good one delivers, how service types differ, what the first project includes, and questions to ask.",
     category: "Guide",
     readingTime: "10 min read",
     publishedAt: "2026-08-11",
-    updatedAt: "2026-08-11",
-    targetQuery: "AI automation services",
+    updatedAt: "2026-12-17",
+    targetQuery: "AI automation services provider",
     searchIntent: "Commercial Investigation",
     keywords: [
-      "AI automation services",
-      "workflow automation services",
-      "AI workflow automation services",
-      "business process automation services",
-      "AI business process automation services",
-      "custom AI automation services",
-      "AI automation implementation services",
-      "workflow automation consulting services",
-      "AI automation services for operations teams",
+      "AI automation services provider",
+      "how to choose an AI automation provider",
+      "AI automation vendor selection",
+      "questions to ask an AI automation provider",
+      "workflow automation provider",
+      "AI automation services comparison",
     ],
     summary:
       "AI automation services should help a team choose one recurring workflow, design the control layer, test real inputs, and ship a reviewable production workflow instead of a disconnected AI demo.",
@@ -3856,7 +3853,7 @@ export const insights: Insight[] = [
         heading: "What Are AI Automation Services?",
         paragraphs: [
           "AI automation services help teams turn recurring manual work into controlled systems that use AI for a narrow task inside a larger process. That may include classification, extraction, summarisation, matching, drafting, monitoring, or exception detection.",
-          "Workflow automation services are the broader category: they connect triggers, systems, rules, owners, approvals, and outputs. AI automation services add model-based judgement steps where the workflow needs to interpret documents, messages, product data, reviews, images, or public sources.",
+          "Workflow automation services are the broader category: they connect triggers, systems, rules, owners, approvals, and outputs. AI automation services add model-based judgement steps where the workflow needs to interpret documents, messages, product data, reviews, images, or public sources. SmartCore's own offer is on the [AI workflow automation services](/ai-workflow-automation) page. Use this guide to compare any provider, including us.",
         ],
         table: {
           columns: ["Service layer", "Useful deliverable"],
@@ -3920,7 +3917,7 @@ export const insights: Insight[] = [
         heading: "What the First Engagement Should Include",
         paragraphs: [
           "The first engagement should be narrow enough to ship or reject with evidence. A good starting point is one workflow, one source policy, one review path, and one measurable output.",
-          "The discovery phase should use real examples from the current process. Clean demo data can make an automation look better than it will perform when invoices arrive with unusual layouts, product attributes conflict, reviews mention multiple themes, or reports contain missing context. SmartCore's version is a 1 to 2 week [workflow audit followed by a 3 to 6 week pilot](/#how-it-works) on real data with human review.",
+          "The discovery phase should use real examples from the current process. Clean demo data can make an automation look better than it will perform when invoices arrive with unusual layouts, product attributes conflict, reviews mention multiple themes, or reports contain missing context. SmartCore's version is a 1 to 2 week [workflow audit followed by a 3 to 6 week pilot](/ai-workflow-automation#process) on real data with human review.",
         ],
         table: {
           columns: ["Phase", "What to confirm"],
@@ -4177,7 +4174,7 @@ export const insights: Insight[] = [
         heading: "Recommended Pilot Approach",
         paragraphs: [
           "Do not choose the stack from a feature list alone. Pick one candidate workflow and run a pilot across 10 to 30 representative examples, including messy cases. Compare each option against the same source material, output format, review requirements, and success metrics.",
-          "The pilot should answer a simple question: can this stack produce a trustworthy output with less manual effort and enough control for production? If the answer is yes, expand. If the answer is no, the evidence will usually show whether the blocker is tooling, data quality, workflow design, or scope. SmartCore runs this comparison as part of a [workflow audit](/#how-it-works), usually with n8n as one of the options.",
+          "The pilot should answer a simple question: can this stack produce a trustworthy output with less manual effort and enough control for production? If the answer is yes, expand. If the answer is no, the evidence will usually show whether the blocker is tooling, data quality, workflow design, or scope. SmartCore runs this comparison as part of a [workflow audit](/ai-workflow-automation#process), usually with n8n as one of the options.",
         ],
       },
     ],

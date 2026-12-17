@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight, Search } from "lucide-react"
 import { insights } from "@/lib/insights"
-import { insightTopics } from "@/lib/insight-topics"
+import { getTopicInsights, insightTopics } from "@/lib/insight-topics"
 import { siteConfig } from "@/lib/seo"
 
 const pageDescription =
@@ -75,10 +75,15 @@ const representativeOutcomes = [
 
 const readerPaths = [
   {
-    eyebrow: "Set direction",
-    title: "Build an AI programme worth funding",
-    description: "Clarify readiness, priorities, controls, and ownership before expanding disconnected experiments.",
-    slugs: ["ai-transformation-roadmap", "ai-adoption-framework", "ai-use-case-prioritization", "shadow-ai"],
+    eyebrow: "Improve a workflow",
+    title: "Start with a measurable operating problem",
+    description: "Find repeatable work where speed, quality, capacity, or decision-making can improve within weeks.",
+    slugs: [
+      "what-is-ai-workflow-automation",
+      "ai-agents-for-business",
+      "customer-service-automation-with-ai",
+      "how-to-know-if-a-workflow-is-worth-automating",
+    ],
   },
   {
     eyebrow: "Choose a delivery path",
@@ -92,25 +97,11 @@ const readerPaths = [
     ],
   },
   {
-    eyebrow: "Improve a workflow",
-    title: "Start with a measurable operating problem",
-    description: "Find repeatable work where speed, quality, capacity, or decision-making can improve within weeks.",
-    slugs: [
-      "what-is-ai-workflow-automation",
-      "ai-agents-for-business",
-      "customer-service-automation-with-ai",
-      "how-to-know-if-a-workflow-is-worth-automating",
-    ],
+    eyebrow: "Set direction",
+    title: "Build an AI programme worth funding",
+    description: "Clarify readiness, priorities, controls, and ownership before expanding disconnected experiments.",
+    slugs: ["ai-transformation-roadmap", "ai-adoption-framework", "ai-use-case-prioritization", "shadow-ai"],
   },
-]
-
-const implementationExampleSlugs = [
-  "review-intelligence-automation",
-  "invoice-processing-automation",
-  "document-processing-data-extraction-automation",
-  "product-data-cleanup-automation",
-  "market-competitor-monitoring-automation",
-  "reporting-coordination-automation",
 ]
 
 export default function InsightsPage() {
@@ -120,9 +111,6 @@ export default function InsightsPage() {
       .map((slug) => insights.find((insight) => insight.slug === slug))
       .filter((insight): insight is (typeof insights)[number] => Boolean(insight)),
   }))
-  const implementationExamples = implementationExampleSlugs
-    .map((slug) => insights.find((insight) => insight.slug === slug))
-    .filter((insight): insight is (typeof insights)[number] => Boolean(insight))
 
   const collectionJsonLd = {
     "@context": "https://schema.org",
@@ -203,7 +191,7 @@ export default function InsightsPage() {
           <div>
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-foreground/5 px-3 py-1 text-xs text-foreground/70">
               <Search className="h-3.5 w-3.5" aria-hidden="true" />
-              AI enablement and workflow automation
+              Workflow automation and AI leadership
             </div>
             <h1 className="max-w-4xl font-sans text-4xl font-light leading-tight tracking-normal md:text-6xl">
               Find the right path from AI interest to business value.
@@ -211,8 +199,8 @@ export default function InsightsPage() {
           </div>
           <div className="max-w-2xl text-base leading-7 text-foreground/72 md:text-lg md:leading-8">
             <p>
-              Start with the decision you need to make. Build an AI programme, choose a delivery model, or improve one
-              measurable workflow. Each path leads to a focused set of practical guides.
+              Start with the decision you need to make. Improve one measurable workflow, choose who should build it, or set
+              the direction for AI. Each path leads to a focused set of practical guides.
             </p>
           </div>
         </div>
@@ -256,73 +244,41 @@ export default function InsightsPage() {
         </div>
       </section>
 
-      <section className="border-y border-foreground/10 px-5 py-10 md:px-8 md:py-14">
+      <section className="border-t border-foreground/10 px-5 py-10 md:px-8 md:py-14">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-6 flex items-end justify-between gap-4 border-b border-foreground/10 pb-4">
+          <div className="mb-8 flex items-end justify-between gap-4 border-b border-foreground/10 pb-4">
             <div>
-              <p className="font-mono text-xs uppercase tracking-normal text-foreground/45">Go deeper</p>
-              <h2 className="mt-2 text-3xl font-light tracking-normal md:text-4xl">Explore by topic</h2>
+              <p className="font-mono text-xs uppercase tracking-normal text-foreground/45">All guides</p>
+              <h2 className="mt-2 text-3xl font-light tracking-normal md:text-4xl">Browse by area of work</h2>
             </div>
-            <span className="text-xs text-foreground/45">{insightTopics.length} topic hubs</span>
+            <span className="text-xs text-foreground/45">{insights.length} guides</span>
           </div>
-          <div className="grid border-t border-foreground/10 md:grid-cols-2 xl:grid-cols-5">
-            {insightTopics.map((topic, index) => (
-              <Link
-                key={topic.slug}
-                href={`/insights/${topic.slug}`}
-                className={`group flex min-h-52 flex-col justify-between border-b border-foreground/10 p-5 transition-colors hover:bg-foreground/[0.035] md:border-r ${
-                  index % 2 === 1 ? "md:border-r-0 xl:border-r" : ""
-                } ${index === insightTopics.length - 1 ? "xl:border-r-0" : ""}`}
-              >
-                <div>
-                  <p className="font-mono text-[11px] text-foreground/40">0{index + 1}</p>
-                  <h3 className="mt-4 text-xl font-light leading-tight tracking-normal">{topic.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-foreground/62">{topic.description}</p>
-                </div>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm text-foreground/72">
-                  View guides
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="px-5 py-10 md:px-8 md:py-14">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-6 flex items-end justify-between gap-4 border-b border-foreground/10 pb-4">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-normal text-foreground/45">See how it works</p>
-              <h2 className="mt-2 text-3xl font-light tracking-normal md:text-4xl">Implementation examples</h2>
-            </div>
-            <span className="text-xs text-foreground/45">{implementationExamples.length} examples</span>
-          </div>
-          <div className="grid border-t border-foreground/10 md:grid-cols-2">
-            {implementationExamples.map((insight, index) => (
-              <Link
-                key={insight.slug}
-                href={`/insights/${insight.slug}`}
-                className={`group flex items-start justify-between gap-5 border-b border-foreground/10 p-5 transition-colors hover:bg-foreground/[0.035] md:min-h-40 md:p-6 ${
-                  index % 2 === 0 ? "md:border-r" : ""
-                }`}
-              >
-                <div>
-                  <p className="font-mono text-[11px] text-foreground/40">0{index + 1} / {insight.readingTime}</p>
-                  <h3 className="mt-3 text-xl font-light leading-tight tracking-normal">{insight.title}</h3>
-                  {insight.outcome ? (
-                    <p className="mt-3 text-sm leading-6 text-foreground/62">
-                      <span className="text-foreground">{insight.outcome.value}</span> {insight.outcome.label}
-                    </p>
-                  ) : (
-                    <p className="mt-3 text-sm leading-6 text-foreground/62">{insight.description}</p>
-                  )}
-                </div>
-                <ArrowRight
-                  className="mt-1 h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </Link>
+          <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
+            {insightTopics.map((topic) => (
+              <div key={topic.slug}>
+                <h3 className="text-2xl font-light leading-tight tracking-normal">
+                  <Link
+                    href={`/insights/${topic.slug}`}
+                    className="group inline-flex items-center gap-2 underline-offset-4 hover:underline"
+                  >
+                    {topic.groupTitle}
+                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                  </Link>
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-foreground/62">{topic.groupDescription}</p>
+                <ul className="mt-4 border-t border-foreground/10">
+                  {getTopicInsights(topic).map((insight) => (
+                    <li key={insight.slug} className="border-b border-foreground/10">
+                      <Link
+                        href={`/insights/${insight.slug}`}
+                        className="block py-3 text-sm leading-6 text-foreground/78 transition-colors hover:text-foreground"
+                      >
+                        {insight.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>

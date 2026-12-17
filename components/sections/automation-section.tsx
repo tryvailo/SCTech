@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { MagneticButton } from "@/components/magnetic-button"
 import { useReveal } from "@/hooks/use-reveal"
 import { automationAreas } from "@/lib/automation-areas"
@@ -39,10 +40,16 @@ export function AutomationSection({ scrollToSection }: AutomationSectionProps) {
                 E-commerce and marketplaces · B2B SaaS · Retail tech · Logistics, insurance and professional services
               </span>
             </p>
-            <div className="mt-6">
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               <MagneticButton size="lg" variant="primary" onClick={() => scrollToSection(4)}>
                 Discuss a Workflow
               </MagneticButton>
+              <Link
+                href="/ai-workflow-automation"
+                className="font-mono text-xs text-foreground/75 underline underline-offset-4 transition-colors hover:text-foreground"
+              >
+                About the service →
+              </Link>
             </div>
           </div>
 

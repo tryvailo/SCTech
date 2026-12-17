@@ -206,7 +206,7 @@ export const aiAgentsInsights: Insight[] = [
         heading: "Where to start",
         paragraphs: [
           "Choose one process, not a platform. Score it with the [automation checklist](/insights/how-to-know-if-a-workflow-is-worth-automating), then build the simplest version that works. Add agent steps only where the simple version gets stuck.",
-          "SmartCore helps operations teams make this choice in a [one to two week workflow audit](/#how-it-works), and then builds the pilot on real data.",
+          "SmartCore helps operations teams make this choice in a [one to two week workflow audit](/ai-workflow-automation#process), and then builds the pilot on real data.",
         ],
       },
     ],
@@ -399,7 +399,7 @@ export const aiAgentsInsights: Insight[] = [
         heading: "Turn shadow AI into an automation plan",
         paragraphs: [
           "Once the risky cases are closed, read the survey again as a list of demand. If eight people use a chatbot to rewrite the same type of support reply, that is a candidate for a shared workflow with approved content, logging and review. The [use case prioritisation guide](/insights/ai-use-case-prioritization) helps you pick the first one.",
-          "SmartCore can take one of these cases through a [workflow audit and pilot](/#how-it-works). If the bigger problem is that nobody owns AI in the company, a [fractional AI lead](/#ai-leadership) can set up the policy, the approval route and the first projects. For a wider structure, see the [AI governance framework](/insights/ai-governance-framework-for-adoption) and the [AI adoption framework](/insights/ai-adoption-framework).",
+          "SmartCore can take one of these cases through a [workflow audit and pilot](/ai-workflow-automation#process). If the bigger problem is that nobody owns AI in the company, a [fractional AI lead](/#ai-leadership) can set up the policy, the approval route and the first projects. For a wider structure, see the [AI governance framework](/insights/ai-governance-framework-for-adoption) and the [AI adoption framework](/insights/ai-adoption-framework).",
         ],
       },
     ],

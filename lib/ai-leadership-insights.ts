@@ -169,7 +169,7 @@ export const aiLeadershipInsights: Insight[] = [
             ["CEO and board", "Ambition, budget and the boundaries the company will not cross"],
             ["CIO or CTO", "Architecture, security and data platforms"],
             ["Function heads", "Business outcomes, process changes and adoption in their teams"],
-            ["Delivery partners", "Building and running solutions within the mandate, for example [workflow automation](/#automation)"],
+            ["Delivery partners", "Building and running solutions within the mandate, for example [workflow automation](/ai-workflow-automation)"],
           ],
         },
       },

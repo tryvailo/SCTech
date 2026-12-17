@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next"
 import { insights, getInsightUrl } from "@/lib/insights"
 import { insightTopics, getInsightTopicUrl } from "@/lib/insight-topics"
+import { automationServicePath } from "@/lib/automation-service"
 import { siteConfig } from "@/lib/seo"
 
 function getLatestInsightDate(): Date {
@@ -21,6 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(`${siteConfig.homeUpdatedAt}T00:00:00Z`),
       changeFrequency: "monthly",
       priority: 1,
+    },
+    {
+      url: `${siteConfig.url}${automationServicePath}`,
+      lastModified: new Date(`${siteConfig.automationServiceUpdatedAt}T00:00:00Z`),
+      changeFrequency: "monthly",
+      priority: 0.9,
     },
     {
       url: `${siteConfig.url}/insights`,
