@@ -44,9 +44,10 @@ export const insightTopics: InsightTopic[] = [
       "AI use case prioritization",
       "AI readiness assessment",
       "AI governance framework",
+      "shadow AI",
       "AI operating model",
     ],
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-17",
     category: "Topic Hub",
     primaryCta: "Discuss an Enablement Programme",
     intro: [
@@ -70,6 +71,7 @@ export const insightTopics: InsightTopic[] = [
       "ai-use-case-prioritization",
       "ai-readiness-assessment",
       "ai-governance-framework-for-adoption",
+      "shadow-ai",
       "fractional-chief-ai-officer",
       "fractional-ai-officer-vs-interim-head-of-ai",
       "customer-service-automation-with-ai",
@@ -103,6 +105,11 @@ export const insightTopics: InsightTopic[] = [
         href: "/insights/ai-governance-framework-for-adoption",
       },
       {
+        label: "Find unapproved AI use",
+        detail: "Run a 30-day review that closes the risky cases and gives staff a safe, approved option.",
+        href: "/insights/shadow-ai",
+      },
+      {
         label: "Choose the first workflow",
         detail: "Turn the programme into a bounded delivery plan with evidence, review, and measurable outcomes.",
         href: "/insights/how-to-know-if-a-workflow-is-worth-automating",
@@ -119,7 +126,7 @@ export const insightTopics: InsightTopic[] = [
       "AI workflow automation guides for operations teams: definitions, examples, support and reporting automation, tools, services, checklists and review controls.",
     eyebrow: "Topic hub",
     targetQuery: "AI workflow automation guides",
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-17",
     category: "Topic Hub",
     primaryCta: "Assess One Workflow",
     intro: [
@@ -138,6 +145,7 @@ export const insightTopics: InsightTopic[] = [
     ],
     articleSlugs: [
       "what-is-ai-workflow-automation",
+      "ai-agents-for-business",
       "ai-workflow-automation-examples",
       "customer-service-automation-with-ai",
       "reporting-coordination-automation",
@@ -154,6 +162,11 @@ export const insightTopics: InsightTopic[] = [
         label: "Understand the basics",
         detail: "How AI workflow automation differs from rule-based automation and AI agents, and how a controlled workflow runs.",
         href: "/insights/what-is-ai-workflow-automation",
+      },
+      {
+        label: "Decide between an agent and a workflow",
+        detail: "Use five questions to see whether a process needs an AI agent or a simpler workflow.",
+        href: "/insights/ai-agents-for-business",
       },
       {
         label: "Start with examples",
@@ -187,7 +200,7 @@ export const insightTopics: InsightTopic[] = [
       "Compare document processing automation, invoice extraction, validation workflows, review queues, and production controls for operations teams.",
     eyebrow: "Topic hub",
     targetQuery: "document processing automation",
-    updatedAt: "2026-08-11",
+    updatedAt: "2026-12-17",
     category: "Topic Hub",
     primaryCta: "Assess One Document Workflow",
     intro: [
@@ -239,7 +252,7 @@ export const insightTopics: InsightTopic[] = [
       "Explore product data enrichment, PIM cleanup, catalogue image QA, attribute validation, and review workflows for ecommerce teams.",
     eyebrow: "Topic hub",
     targetQuery: "product data automation",
-    updatedAt: "2026-08-11",
+    updatedAt: "2026-12-17",
     category: "Topic Hub",
     primaryCta: "Assess One Product Data Workflow",
     intro: [
@@ -286,12 +299,12 @@ export const insightTopics: InsightTopic[] = [
     title: "Market Intelligence Automation",
     seoTitle: "Market Intelligence Automation Hub",
     description:
-      "A hub for review monitoring, competitor monitoring tools, public market signals, anomaly checks, and decision-ready intelligence briefs.",
+      "A hub for voice of customer analysis, competitive intelligence tools, public market signals, anomaly checks, and decision-ready intelligence briefs.",
     seoDescription:
       "Learn how review monitoring, competitor monitoring, price tracking, and public signal workflows become reliable market intelligence automation.",
     eyebrow: "Topic hub",
     targetQuery: "market intelligence automation",
-    updatedAt: "2026-08-11",
+    updatedAt: "2026-12-17",
     category: "Topic Hub",
     primaryCta: "Assess One Monitoring Workflow",
     intro: [
@@ -324,7 +337,7 @@ export const insightTopics: InsightTopic[] = [
       },
       {
         label: "Compare monitoring tools",
-        detail: "Separate competitor monitoring tools from custom decision workflows.",
+        detail: "Compare the types of competitive intelligence tools with a custom decision workflow.",
         href: "/insights/market-competitor-monitoring-automation",
       },
       {

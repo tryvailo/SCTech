@@ -78,7 +78,7 @@ const readerPaths = [
     eyebrow: "Set direction",
     title: "Build an AI programme worth funding",
     description: "Clarify readiness, priorities, controls, and ownership before expanding disconnected experiments.",
-    slugs: ["ai-transformation-roadmap", "ai-adoption-framework", "ai-use-case-prioritization"],
+    slugs: ["ai-transformation-roadmap", "ai-adoption-framework", "ai-use-case-prioritization", "shadow-ai"],
   },
   {
     eyebrow: "Choose a delivery path",
@@ -97,6 +97,7 @@ const readerPaths = [
     description: "Find repeatable work where speed, quality, capacity, or decision-making can improve within weeks.",
     slugs: [
       "what-is-ai-workflow-automation",
+      "ai-agents-for-business",
       "customer-service-automation-with-ai",
       "how-to-know-if-a-workflow-is-worth-automating",
     ],

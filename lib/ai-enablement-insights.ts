@@ -19,11 +19,11 @@ const sources = {
   },
   microsoftStrategy: {
     title: "Microsoft: AI strategy guidance",
-    url: "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/ai/strategy",
+    url: "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy",
   },
   microsoftPlan: {
     title: "Microsoft: Plan for AI adoption",
-    url: "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/scenarios/ai/plan",
+    url: "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/plan",
   },
   microsoftCoe: {
     title: "Microsoft: Establish an AI Center of Excellence",
@@ -33,9 +33,29 @@ const sources = {
     title: "ICO: Artificial intelligence and data protection guidance",
     url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/",
   },
-  iim2026: {
-    title: "Institute of Interim Management: Interim Management Survey 2026",
-    url: "https://iim.org.uk/wp-content/uploads/_pda/2026/06/IIM-Interim-Management-Survey-Report-2026_v17.0.pdf",
+  icoAdm: {
+    title: "ICO: Automated decision-making and profiling guidance (final, December 2026)",
+    url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/automated-decision-making/",
+  },
+  euAiActCommission: {
+    title: "European Commission: AI Act overview and application dates",
+    url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+  },
+  euAiActScope: {
+    title: "EU AI Act, Article 2: Scope",
+    url: "https://artificialintelligenceact.eu/article/2/",
+  },
+  euAiActTransparency: {
+    title: "EU AI Act, Article 50: Transparency obligations",
+    url: "https://artificialintelligenceact.eu/article/50/",
+  },
+  owaspAgentic: {
+    title: "OWASP: Top 10 for Agentic Applications for 2026",
+    url: "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
+  },
+  iimSurvey: {
+    title: "Institute of Interim Management: Interim Management Survey",
+    url: "https://iim.org.uk/survey/",
   },
   itJobsWatchHeadAi: {
     title: "IT Jobs Watch: UK Head of AI contract rates",
@@ -46,8 +66,8 @@ const sources = {
     url: "https://www.nber.org/papers/w31161",
   },
   mckinseyStateAi: {
-    title: "McKinsey: The State of AI, Global Survey 2025",
-    url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai/",
+    title: "McKinsey: The State of AI in 2026, Global Survey",
+    url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
   },
   ukAdoptionResearch: {
     title: "UK Government: AI Adoption Research 2026",
@@ -340,7 +360,7 @@ export const aiEnablementInsights: Insight[] = [
       {
         heading: "Common assessment failures",
         paragraphs: [
-          "Avoid questionnaires that reward the purchase of technology, produce one company-wide maturity number, or assume every business process needs generative AI. Readiness is contextual and evidence must be tied to decisions.",
+          "Avoid questionnaires that reward the purchase of technology, produce one company-wide maturity number, or assume every business process needs generative AI. Readiness is contextual and evidence must be tied to decisions. SmartCore runs a short [workflow audit](/#how-it-works) when one process has already been chosen.",
         ],
         bullets: [
           "Scoring aspiration instead of current evidence.",
@@ -388,11 +408,11 @@ export const aiEnablementInsights: Insight[] = [
     description:
       "A proportionate AI governance framework for classifying use cases, assigning controls, enabling delivery, and monitoring real operational risk.",
     seoDescription:
-      "Build a practical AI governance framework with risk tiers, approved pathways, human oversight, evidence, ownership, and monitoring that supports adoption.",
+      "Build a practical AI governance framework: risk tiers, human oversight, AI agent controls, ICO automated decision rules and the current EU AI Act dates.",
     category: "Guide",
     readingTime: "12 min read",
     publishedAt: "2026-08-19",
-    updatedAt: "2026-08-19",
+    updatedAt: "2026-12-17",
     targetQuery: "AI governance framework",
     searchIntent: "Implementation",
     reviewer,
@@ -405,6 +425,9 @@ export const aiEnablementInsights: Insight[] = [
       "AI adoption governance",
       "generative AI governance",
       "enterprise AI governance",
+      "AI agent governance",
+      "EU AI Act compliance dates",
+      "ICO automated decision-making",
     ],
     summary:
       "A practical AI governance framework makes the safe path faster than informal experimentation. It classifies use cases by consequence, assigns proportionate controls, names decision owners, preserves evidence, and monitors systems after launch.",
@@ -425,6 +448,7 @@ export const aiEnablementInsights: Insight[] = [
       "Governance should reduce uncertainty for delivery teams, not only describe prohibitions.",
       "Risk tiers prevent low-risk productivity use cases from receiving the same process as consequential decisions.",
       "Human review is a designed control with authority and evidence, not a person casually checking outputs.",
+      "The EU AI Act high-risk rules now apply from 2 December 2027, while most transparency duties have applied since 2 August 2026.",
       "Policies become operational only when connected to intake, procurement, delivery, monitoring, and incident response.",
     ],
     sections: [
@@ -468,6 +492,7 @@ export const aiEnablementInsights: Insight[] = [
         heading: "Design human oversight as a real control",
         paragraphs: [
           "Saying 'a human is in the loop' is not enough. The reviewer must have sufficient context, time, authority, and evidence to challenge the output. Otherwise human review becomes ceremonial and error simply moves faster.",
+          "In the UK this is now a legal question as well as a quality one. The ICO guidance finalised on 9 December 2026 says human involvement has to be active and come before the decision is applied, and that the reviewer needs the authority to change the outcome. Occasional spot checks do not turn an automated decision into a human one.",
         ],
         bullets: [
           "Define which outputs require review and which can proceed automatically.",
@@ -475,6 +500,41 @@ export const aiEnablementInsights: Insight[] = [
           "Give reviewers explicit actions: accept, edit, reject, escalate, or request more information.",
           "Record the decision and correction so the workflow can be evaluated and improved.",
           "Measure acceptance, override, error, and escalation rates by use case and segment.",
+        ],
+      },
+      {
+        heading: "Add specific controls for AI agents",
+        paragraphs: [
+          "An assistant that drafts text can be wrong. An agent that can send emails, change records or issue refunds can be wrong and act on it. OWASP now publishes a separate Top 10 for agentic applications, which is a useful checklist for this group of systems.",
+          "Treat each agent like a new team member with a narrow job: its own account, only the permissions it needs, and a named manager. If you are still deciding whether you need one, start with [agent or workflow](/insights/ai-agents-for-business).",
+        ],
+        bullets: [
+          "List every tool and system the agent can reach, and whether it can read or write.",
+          "Require approval for actions that move money, contact customers or delete data.",
+          "Set limits on spend, number of steps and number of actions per run.",
+          "Log each action with the input that triggered it.",
+          "Test how quickly someone can switch the agent off.",
+        ],
+      },
+      {
+        heading: "UK and EU rules to map to the framework",
+        paragraphs: [
+          "Dates have moved during 2026, so older checklists are often wrong. The table shows the position as of December 2026. It is a planning aid, not legal advice.",
+        ],
+        table: {
+          columns: ["Rule", "What it covers", "Date"],
+          rows: [
+            ["UK GDPR, Articles 22A to 22D", "Significant decisions about people made with no meaningful human involvement. People must be told, and be able to comment, get human intervention and contest the decision", "In force. Final ICO guidance published 9 December 2026"],
+            ["EU AI Act, Article 50", "Transparency: people must know when they are dealing with an AI system, and some generated content must be marked", "2 August 2026. Systems already on the market had until 2 December 2026 for content marking"],
+            ["EU AI Act, high-risk uses (Annex III)", "Areas such as recruitment, credit scoring and education", "2 December 2027, moved from August 2026"],
+            ["EU AI Act, high-risk products (Annex I)", "AI inside products that already have EU safety rules", "2 August 2028"],
+          ],
+        },
+      },
+      {
+        heading: "Bring shadow AI into the inventory",
+        paragraphs: [
+          "An inventory built only from approved projects will miss most real use. Staff already use personal accounts and free tools, so the first inventory should ask what people use today and why. The guide to [finding and managing shadow AI](/insights/shadow-ai) has a 30-day plan for this step.",
         ],
       },
       {
@@ -487,7 +547,7 @@ export const aiEnablementInsights: Insight[] = [
       {
         heading: "A 30-day implementation sequence",
         paragraphs: [
-          "Do not wait for a perfect enterprise framework. Build minimum viable governance around real use cases, then improve it with evidence.",
+          "Do not wait for a perfect enterprise framework. Build minimum viable governance around real use cases, then improve it with evidence. Companies without a named owner often start this with a [fractional AI lead](/#ai-leadership).",
         ],
         table: {
           columns: ["Week", "Action", "Output"],
@@ -515,6 +575,11 @@ export const aiEnablementInsights: Insight[] = [
     ],
     faq: [
       {
+        question: "Does the EU AI Act apply to UK companies?",
+        answer:
+          "It can. The Act covers providers that place AI systems on the EU market, and also providers and deployers outside the EU when the output of the system is used in the EU. A UK company selling to EU customers should check its AI uses against the Act.",
+      },
+      {
         question: "What are the main elements of an AI governance framework?",
         answer:
           "The core elements are an AI inventory, risk classification, acceptable-use guidance, intake and assessment, decision rights, evidence requirements, human oversight, monitoring, and incident response.",
@@ -535,7 +600,7 @@ export const aiEnablementInsights: Insight[] = [
           "Governance is cross-functional. A senior sponsor sets risk appetite, business owners remain accountable for outcomes, and technology, security, privacy, legal, data, and operational leaders provide controls and evidence within their remit.",
       },
     ],
-    sources: [sources.nistRmf, sources.nistCore, sources.icoAi, sources.ukAdoptionPlan, sources.ukPeopleFactor],
+    sources: [sources.icoAdm, sources.euAiActCommission, sources.euAiActScope, sources.euAiActTransparency, sources.owaspAgentic, sources.nistRmf, sources.nistCore, sources.icoAi, sources.ukAdoptionPlan, sources.ukPeopleFactor],
     related: [
       "ai-adoption-framework",
       "what-is-ai-enablement",
@@ -672,7 +737,7 @@ export const aiEnablementInsights: Insight[] = [
           "Advisory and fractional leadership often use monthly retainers. Interim appointments may use day rates. Assessments and workflow pilots are usually clearer as fixed-scope projects. Delivery pods need an agreed capacity and change-control mechanism.",
       },
     ],
-    sources: [sources.iim2026, sources.itJobsWatchHeadAi, sources.ukAdoptionResearch, sources.microsoftPlan],
+    sources: [sources.iimSurvey, sources.itJobsWatchHeadAi, sources.ukAdoptionResearch, sources.microsoftPlan],
     related: [
       "fractional-chief-ai-officer",
       "ai-transformation-roadmap",
@@ -691,7 +756,7 @@ export const aiEnablementInsights: Insight[] = [
     category: "Guide",
     readingTime: "14 min read",
     publishedAt: "2026-08-19",
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-17",
     targetQuery: "customer service automation",
     searchIntent: "Commercial Investigation",
     reviewer,
@@ -737,7 +802,7 @@ export const aiEnablementInsights: Insight[] = [
         paragraphs: [
           "Customer support produces repeated, text-rich work with visible queues, service levels, rework, and escalation. That makes it easier to build a baseline and test whether AI improves an operational outcome.",
           "In an NBER field study involving 5,179 customer-support agents, access to a generative AI assistant increased productivity, measured as issues resolved per hour, by about 14 per cent on average, with larger gains among less experienced workers. This is evidence for agent assistance in a specific environment, not a universal promise for every contact centre.",
-          "McKinsey's 2025 global survey lists service operations among the functions where organisations most often report using AI, and notes that most organisations still struggle to scale from pilots to material value.",
+          "McKinsey's 2026 global survey puts service operations among the three functions where respondents most often report cost reductions from AI. The same survey found that only 37 per cent of respondents see any effect on company profit, so a gain in one queue still has to be measured and carried through.",
         ],
       },
       {
@@ -785,6 +850,19 @@ export const aiEnablementInsights: Insight[] = [
             ["Insight", "A weekly Slack summary lists new issue types, rising topics and knowledge gaps", "Support lead"],
           ],
         },
+      },
+      {
+        heading: "Tell customers when they are talking to AI",
+        paragraphs: [
+          "If a chatbot or voice assistant talks directly to customers in the EU, Article 50 of the EU AI Act has applied since 2 August 2026. The system must be designed so that people are told they are dealing with AI, at the latest at the first interaction, unless it is obvious. The duty sits with the provider of the system, so ask your vendor how it is met, and check it yourself if you build your own.",
+          "UK law adds a second check. If the system decides something significant about a person on its own, such as refusing a service, ICO guidance expects safeguards: telling the person, letting them respond, offering human intervention and letting them contest the decision. Drafts that an agent reads, edits and sends are a much simpler starting point.",
+        ],
+        bullets: [
+          "Say it in the first message, in plain words: 'You are chatting with our AI assistant.'",
+          "Offer a clear route to a person at every step.",
+          "Keep refusals, complaints and vulnerable customers with trained staff.",
+          "Log which replies were automated and which were reviewed.",
+        ],
       },
       {
         heading: "How to choose the first pilot",
@@ -839,6 +917,11 @@ export const aiEnablementInsights: Insight[] = [
     ],
     faq: [
       {
+        question: "Do we have to tell customers they are talking to AI?",
+        answer:
+          "For customers in the EU, yes in most cases. Article 50 of the EU AI Act has applied since 2 August 2026 and requires AI systems that interact with people to make this clear unless it is obvious. It is good practice in the UK and US too.",
+      },
+      {
         question: "What customer service tasks should be automated first?",
         answer:
           "Start with classification, summarisation, knowledge retrieval, QA assistance, and routing. These tasks are frequent, measurable, and easier to review than autonomous customer decisions or account actions.",
@@ -864,7 +947,7 @@ export const aiEnablementInsights: Insight[] = [
           "Yes. Reviews, tickets, chats, calls, and surveys can be normalised into a shared taxonomy while retaining source links and confidence. Access rights, retention, personal data, and platform terms must be handled appropriately.",
       },
     ],
-    sources: [sources.nberSupport, sources.mckinseyStateAi, sources.ukAdoptionResearch, sources.icoAi],
+    sources: [sources.euAiActTransparency, sources.icoAdm, sources.nberSupport, sources.mckinseyStateAi, sources.ukAdoptionResearch, sources.icoAi],
     related: [
       "ai-use-case-prioritization",
       "review-intelligence-automation",

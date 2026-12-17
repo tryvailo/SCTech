@@ -25,6 +25,10 @@ const sources = {
     title: "NBER: Generative AI at Work",
     url: "https://www.nber.org/papers/w31161",
   },
+  mckinseyStateAi: {
+    title: "McKinsey: The State of AI in 2026, Global Survey",
+    url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
+  },
   tocInstitute: {
     title: "TOC Institute: Theory of Constraints overview",
     url: "https://www.tocinstitute.org/theory-of-constraints.html",
@@ -48,7 +52,7 @@ export const aiTransformationInsights: Insight[] = [
     category: "Operating Model",
     readingTime: "14 min read",
     publishedAt: "2026-11-28",
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-17",
     targetQuery: "AI transformation roadmap",
     searchIntent: "Informational",
     keywords: [
@@ -92,6 +96,7 @@ export const aiTransformationInsights: Insight[] = [
           "AI transformation is the process of redesigning how a company's work is done so that AI handles the repetitive reading, sorting, drafting and checking, while people keep the judgement, exceptions and decisions. It is narrower than digital transformation and more practical than an AI strategy: the unit of change is a workflow.",
           "Mid-sized companies face a specific version of the problem. There is rarely an AI department, the same leaders who would sponsor AI also run daily operations, and the core systems (a CRM, a helpdesk such as Zendesk, an ERP or PIM, shared drives and Slack) are already busy. The common failure is a string of pilots that look good in a demo and never reach production because nobody owns the workflow afterwards.",
           "MIT's Project NANDA, in its 2025 report The GenAI Divide, found that most of the organisations and deployments it reviewed had no measurable P&L impact from generative AI, and that back-office automation produced some of the clearest returns. The research sample was modest (interviews, a survey and a review of public deployments), so treat the headline figure as a warning rather than a benchmark. The practical lesson holds: a roadmap has to be built around workflows that change, owners who run them and results that are measured. The other guides in the [AI enablement and transformation hub](/insights/ai-enablement) cover each part in more depth.",
+          "McKinsey's 2026 global survey points the same way. Nearly three-quarters of the companies getting the most from AI say they fundamentally redesigned workflows because of it, compared with a quarter of everyone else. Only 37 per cent of respondents report any effect on company-wide profit.",
         ],
       },
       {
@@ -263,7 +268,7 @@ export const aiTransformationInsights: Insight[] = [
           "Yes, if someone has the time and authority to own it. Outside help is most useful at the start, to run the first audit and pilot quickly and leave behind the playbooks, guardrails and measurement the internal team will use.",
       },
     ],
-    sources: [sources.fortuneMitNanda, sources.mitCisrMaturity, sources.tocInstitute],
+    sources: [sources.mckinseyStateAi, sources.fortuneMitNanda, sources.mitCisrMaturity, sources.tocInstitute],
     related: [
       "ai-adoption-framework",
       "ai-use-case-prioritization",
@@ -409,7 +414,7 @@ export const aiTransformationInsights: Insight[] = [
       {
         heading: "Why AI adoption stalls",
         paragraphs: [
-          "Adoption usually stalls for organisational reasons rather than technical ones.",
+          "Adoption usually stalls for organisational reasons rather than technical ones. If nobody in the company has time to own this, [fractional AI leadership](/#ai-leadership) is one way to cover the first months.",
         ],
         bullets: [
           "People do not know what they are allowed to do, so they either avoid AI or use it without telling anyone. A light [AI governance framework](/insights/ai-governance-framework-for-adoption) fixes this.",

@@ -2,6 +2,7 @@ import { siteConfig } from "@/lib/seo"
 import { aiEnablementInsights } from "@/lib/ai-enablement-insights"
 import { aiTransformationInsights } from "@/lib/ai-transformation-insights"
 import { aiLeadershipInsights } from "@/lib/ai-leadership-insights"
+import { aiAgentsInsights } from "@/lib/ai-agents-insights"
 
 export type InsightCategory =
   | "Guide"
@@ -81,7 +82,7 @@ const sharedSources = {
   },
   googleDataQuality: {
     title: "Google Cloud: AI Commerce Search data quality",
-    url: "https://docs.cloud.google.com/retail/docs/data-quality",
+    url: "https://docs.cloud.google.com/gemini-enterprise-cx/ai-commerce-search/data-quality",
   },
   googleSentiment: {
     title: "Google Cloud: Natural Language sentiment analysis",
@@ -155,8 +156,8 @@ const sharedSources = {
     title: "IBM: artificial intelligence services and consulting",
     url: "https://www.ibm.com/consulting/artificial-intelligence",
   },
-  mckinseyStateAi2025: {
-    title: "McKinsey: The State of AI, Global Survey 2025",
+  mckinseyStateAi: {
+    title: "McKinsey: The State of AI in 2026, Global Survey",
     url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
   },
   atlassianWorkflowSoftware: {
@@ -172,8 +173,8 @@ const sharedSources = {
     url: "https://learn.microsoft.com/en-us/power-automate/getting-started",
   },
   n8nAiAutomation: {
-    title: "n8n: AI workflow automation software and tools",
-    url: "https://n8n.io/ai/",
+    title: "n8n: AI agents and workflow automation",
+    url: "https://n8n.io/ai-agents/",
   },
   n8nWorkflowLibrary: {
     title: "n8n: workflow template library",
@@ -186,6 +187,26 @@ const sharedSources = {
   makeAiAgents: {
     title: "Make: AI Agents integration for workflow automation",
     url: "https://www.make.com/en/integrations/ai-agent",
+  },
+  n8nChangelog: {
+    title: "n8n Docs: changelog",
+    url: "https://docs.n8n.io/release-notes/",
+  },
+  zapierMcp: {
+    title: "Zapier: Zapier MCP",
+    url: "https://zapier.com/mcp",
+  },
+  makeAgentsHelp: {
+    title: "Make Help Center: Make AI Agents",
+    url: "https://help.make.com/make-ai-agents",
+  },
+  hmrcEInvoicingRoadmap: {
+    title: "HMRC: Roadmap for e-invoicing implementation (October 2026)",
+    url: "https://www.gov.uk/government/publications/e-invoicing-implementation-roadmap/roadmap-for-e-invoicing-implementation",
+  },
+  euAiActCommission: {
+    title: "European Commission: AI Act overview and application dates",
+    url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
   },
   bluePrismInvoiceAutomation: {
     title: "Blue Prism: invoice automation explained",
@@ -210,6 +231,7 @@ export const insights: Insight[] = [
   ...aiTransformationInsights,
   ...aiLeadershipInsights,
   ...aiEnablementInsights,
+  ...aiAgentsInsights,
   {
     slug: "ai-workflow-automation-examples",
     title: "AI Workflow Automation Examples for Operations Teams",
@@ -441,7 +463,7 @@ export const insights: Insight[] = [
         heading: "What To Measure Before Production",
         paragraphs: [
           "AI workflow automation should be judged by whether it improves the operating loop, not by how many outputs it generates. Production metrics should connect speed, quality, coverage, review effort, and adoption.",
-          "A practical pilot should run on real examples and include edge cases, rejected outputs, reviewer corrections, and unresolved exceptions.",
+          "A practical pilot should run on real examples and include edge cases, rejected outputs, reviewer corrections, and unresolved exceptions. These examples match the [four areas SmartCore automates](/#automation).",
         ],
         table: {
           columns: ["Metric", "Why it matters"],
@@ -514,7 +536,7 @@ export const insights: Insight[] = [
     category: "Guide",
     readingTime: "10 min read",
     publishedAt: "2026-07-23",
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-17",
     reviewer: alexTryvailoReviewer,
     editorialNote:
       "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as an AI workflow automation definition guide for operations teams.",
@@ -562,7 +584,7 @@ export const insights: Insight[] = [
       {
         heading: "AI workflow automation vs rule-based automation vs AI agents",
         paragraphs: [
-          "The three terms overlap in vendor marketing, but they solve different problems. McKinsey's 2025 State of AI survey found that most organisations have not yet scaled AI beyond pilots. Matching each step to the right approach is part of getting there. Most production systems combine the three: rules for the predictable parts, AI for the parts that need reading or judgement, and limited autonomy only where the risk is low.",
+          "The three terms overlap in vendor marketing, but they solve different problems. In McKinsey's 2026 State of AI survey, 44 per cent of respondents said their organisation is scaling AI across the enterprise, but only a third of those in companies under $1 billion in revenue did. Matching each step to the right approach is part of getting there. Most production systems combine the three: rules for the predictable parts, AI for the parts that need reading or judgement, and limited autonomy only where the risk is low.",
         ],
         table: {
           columns: ["Approach", "What it does well", "Where it breaks", "Typical example"],
@@ -650,7 +672,7 @@ export const insights: Insight[] = [
       {
         question: "What is the difference between AI workflow automation and an AI agent?",
         answer:
-          "An AI workflow follows a designed sequence of steps with defined review points. An AI agent chooses its own steps towards a goal. Most business processes are safer and easier to measure as workflows, with agent-like autonomy only for low-risk steps.",
+          "An AI workflow follows a designed sequence of steps with defined review points. An AI agent chooses its own steps towards a goal. Most business processes are safer and easier to measure as workflows, with agent-like autonomy only for low-risk steps. The guide to [AI agents for business](/insights/ai-agents-for-business) has a short test for choosing.",
       },
       {
         question: "What is the best first AI workflow to automate?",
@@ -672,7 +694,7 @@ export const insights: Insight[] = [
       sharedSources.ibmWorkflowAutomation,
       sharedSources.atlassianAiWorkflow,
       sharedSources.n8nAiAutomation,
-      sharedSources.mckinseyStateAi2025,
+      sharedSources.mckinseyStateAi,
     ],
     related: [
       "ai-workflow-automation-examples",
@@ -877,7 +899,7 @@ export const insights: Insight[] = [
         heading: "What To Test Before Production",
         paragraphs: [
           "A production workflow should not be judged by a polished demo. It should be tested on representative examples, including messy cases that normally create rework. The test should show how the system behaves when inputs are incomplete, conflicting, low quality, or outside the expected pattern.",
-          "Before production, measure whether the workflow creates a better operating rhythm: fewer unresolved exceptions, faster review, clearer ownership, better coverage, or more reliable output. The point is not more AI activity. The point is a workflow the team can trust.",
+          "Before production, measure whether the workflow creates a better operating rhythm: fewer unresolved exceptions, faster review, clearer ownership, better coverage, or more reliable output. The point is not more AI activity. The point is a workflow the team can trust. If the scores are close, a [one to two week workflow audit](/#how-it-works) can settle it with real data.",
         ],
         bullets: [
           "Run the workflow on real examples from the current process, not only clean sample data.",
@@ -1121,7 +1143,7 @@ export const insights: Insight[] = [
         heading: "Recommended Path for Operations Teams",
         paragraphs: [
           "For operations teams, the strongest path is usually diagnostic first, implementation second. Choose one recurring workflow, gather real examples, score readiness, and decide whether the workflow belongs in a tool, a custom system, or a process redesign.",
-          "This keeps the decision commercially grounded. The team is not buying AI activity. It is improving a specific operating loop with enough control for people to trust the result.",
+          "This keeps the decision commercially grounded. The team is not buying AI activity. It is improving a specific operating loop with enough control for people to trust the result. You can see how SmartCore moves from [audit to pilot](/#how-it-works) before deciding.",
         ],
         table: {
           columns: ["Stage", "Decision"],
@@ -1158,7 +1180,7 @@ export const insights: Insight[] = [
     ],
     sources: [
       sharedSources.ibmAiConsulting,
-      sharedSources.mckinseyStateAi2025,
+      sharedSources.mckinseyStateAi,
       sharedSources.atlassianAiWorkflow,
       sharedSources.atlassianWorkflowSoftware,
       sharedSources.ibmBusinessProcessAutomation,
@@ -1173,19 +1195,22 @@ export const insights: Insight[] = [
   },
   {
     slug: "ai-workflow-automation-tools",
-    title: "Workflow Automation Tools and AI Automation Tools: How To Choose the Right Stack",
-    seoTitle: "Workflow Automation Tools vs AI Automation Tools",
+    title: "AI Automation Tools: How To Choose the Right Stack for Your Workflow",
+    seoTitle: "AI Automation Tools: How To Choose a Stack",
     description:
-      "A practical guide to choosing workflow automation tools, AI automation tools, orchestration layers, review paths, and custom workflows.",
+      "A practical guide to AI automation tools: the main types, examples of each, selection criteria, review controls, and when to add a custom layer.",
     seoDescription:
-      "Compare workflow automation tools, AI automation tools, agents, integrations, review controls, and custom workflow options before choosing a stack.",
+      "Compare AI automation tools by type: workflow platforms, AI agents, document AI, RPA and built-in app AI. Examples, selection criteria and a test checklist.",
     category: "Guide",
     readingTime: "12 min read",
     publishedAt: "2026-07-26",
-    updatedAt: "2026-08-11",
-    targetQuery: "workflow automation tools",
+    updatedAt: "2026-12-17",
+    targetQuery: "AI automation tools",
     searchIntent: "Commercial Investigation",
     keywords: [
+      "AI automation tools",
+      "best AI automation tools",
+      "AI automation software",
       "AI workflow automation tools",
       "workflow automation tools",
       "best AI workflow automation tools",
@@ -1193,18 +1218,17 @@ export const insights: Insight[] = [
       "AI workflow automation platform",
       "AI workflow automation software",
       "workflow automation software",
-      "AI automation tools",
       "workflow automation stack",
       "workflow automation tools for operations",
       "operations workflow automation",
       "human in the loop automation",
     ],
     summary:
-      "Workflow automation tools are useful when they connect real inputs, rules, AI tasks, review steps, and operational outputs. The best stack is the one that fits the workflow's source data, risk level, ownership, and review requirements.",
+      "AI automation tools connect your existing systems and add steps that read, sort, extract or draft. There are five main types, and most teams need two of them working together. The right choice depends on one workflow: where its data lives, how risky a mistake is, and who checks the result.",
     answerBox: {
-      heading: "Choose workflow automation tools by workflow fit, not feature count.",
+      heading: "Choose AI automation tools by workflow fit, not feature count.",
       paragraphs: [
-        "A strong workflow automation stack should capture inputs, run rule-based or AI steps, preserve evidence, route exceptions, and produce an output the team can use. If a tool cannot support the review path or source rules, a custom workflow layer may be safer than forcing the process into the product.",
+        "A good AI automation stack should capture inputs, run rule-based or AI steps, preserve evidence, route exceptions, and produce an output the team can use. If a tool cannot support the review path or source rules, a custom workflow layer may be safer than forcing the process into the product.",
       ],
       bullets: [
         "Best first fit: repeatable work with clear sources, predictable output, and reviewable exceptions.",
@@ -1222,9 +1246,9 @@ export const insights: Insight[] = [
     ],
     sections: [
       {
-        heading: "What Are Workflow Automation Tools?",
+        heading: "What Are AI Automation Tools?",
         paragraphs: [
-          "Workflow automation tools help teams connect inputs, rules, actions, approvals, and outputs inside a repeatable process. AI automation tools add model-based steps that can summarise data, classify records, extract fields, draft content, route exceptions, update systems, or prepare decision briefs.",
+          "AI automation tools are software that runs a repeatable process and uses AI for the steps that need reading or judgement. They can classify records, extract fields, summarise data, draft content, route exceptions or prepare decision briefs. Ordinary workflow automation tools do the connecting part: triggers, rules, approvals and updates between systems.",
           "The important distinction is control. A useful automation tool is not just a chatbot or agent. It should help the team define triggers, sources, business rules, review paths, and monitoring so the workflow can run repeatedly without becoming opaque.",
         ],
         table: {
@@ -1238,6 +1262,28 @@ export const insights: Insight[] = [
             ["Monitoring", "Track exceptions, corrections, failure modes, drift, and adoption by the target team."],
           ],
         },
+      },
+      {
+        heading: "AI Automation Tools by Type, With Examples",
+        paragraphs: [
+          "The products below are well-known examples of each type, not a ranking. Check what you already pay for first. Many helpdesks, finance systems and office suites now include AI features that cover a simple case.",
+        ],
+        table: {
+          columns: ["Type", "Examples", "Good first use"],
+          rows: [
+            ["Workflow platforms with AI steps", "n8n, Make, Zapier, Microsoft Power Automate", "Read an incoming request, label it, update a system and notify the owner"],
+            ["Document AI", "Azure Document Intelligence, Amazon Textract, Google Document AI", "Extract fields from invoices, orders and forms"],
+            ["AI built into business apps", "AI features in Zendesk, Microsoft 365 or Shopify", "Summaries, suggested replies and product descriptions inside one app"],
+            ["RPA with AI", "UiPath, SS&C Blue Prism, Power Automate desktop flows", "Older systems that have no API"],
+            ["AI agent builders", "Agent features in n8n, Make and Zapier, or agents built in code", "Research and preparation tasks where a person approves the result"],
+          ],
+        },
+        bullets: [
+          "One app, simple task: try the AI already built into it.",
+          "Several apps, clear steps: a workflow platform with one or two AI steps.",
+          "Many documents: document AI connected to a workflow platform.",
+          "Steps that cannot be planned in advance: read [AI agents for business](/insights/ai-agents-for-business) before buying an agent builder.",
+        ],
       },
       {
         heading: "Workflow Automation Tools vs AI Workflow Automation Tools",
@@ -1352,7 +1398,7 @@ export const insights: Insight[] = [
         heading: "Recommended Starting Stack",
         paragraphs: [
           "For many operations teams, the first stack should be deliberately modest: an integration layer, a narrow AI task, a rules layer, a review queue, and one output destination. This keeps the system inspectable and gives the team evidence before expanding.",
-          "The first production workflow should answer one operational question well. Once the team trusts the source handling, review path, and monitoring loop, the same pattern can expand into related workflows.",
+          "The first production workflow should answer one operational question well. Once the team trusts the source handling, review path, and monitoring loop, the same pattern can expand into related workflows. SmartCore usually builds this first version during a [three to six week pilot](/#how-it-works).",
         ],
         table: {
           columns: ["Stack layer", "Role"],
@@ -1367,6 +1413,16 @@ export const insights: Insight[] = [
       },
     ],
     faq: [
+      {
+        question: "Which AI automation tool is best for a small operations team?",
+        answer:
+          "Start with the AI features in software you already use. If the process crosses several apps, a workflow platform such as Zapier, Make or n8n is the usual next step. Test it on 10 to 30 real examples before paying for a larger plan.",
+      },
+      {
+        question: "What are AI automation tools?",
+        answer:
+          "AI automation tools run a repeatable process and use AI for steps that need reading or judgement, such as classifying tickets, extracting invoice fields or drafting replies. The main types are workflow platforms, document AI, AI built into business apps, RPA and agent builders.",
+      },
       {
         question: "What are workflow automation tools?",
         answer:
@@ -1393,7 +1449,7 @@ export const insights: Insight[] = [
           "Yes, for uncertain, sensitive, or externally visible outputs. Human review should be designed into the workflow with evidence, correction capture, and escalation rules.",
       },
     ],
-    sources: [
+    sources: [sharedSources.googleDocumentAi, 
       sharedSources.microsoftWorkflowAutomationTools,
       sharedSources.microsoftPowerAutomate,
       sharedSources.n8nAiAutomation,
@@ -1568,7 +1624,7 @@ export const insights: Insight[] = [
         heading: "Recommended Path for SmartCore-Style Workflows",
         paragraphs: [
           "For operations teams, the best first step is usually a workflow assessment followed by a narrow production-quality pilot. This avoids both extremes: a broad strategy that never ships and a fast automation that nobody trusts.",
-          "A practical partner should be able to move from diagnosis into a controlled build: inputs, AI task, rules, review surface, output, and monitoring. That keeps the work grounded in one operating loop.",
+          "A practical partner should be able to move from diagnosis into a controlled build: inputs, AI task, rules, review surface, output, and monitoring. That keeps the work grounded in one operating loop. SmartCore covers both sides: a short [audit, then a hands-on pilot](/#how-it-works).",
         ],
       },
     ],
@@ -1601,7 +1657,7 @@ export const insights: Insight[] = [
     ],
     sources: [
       sharedSources.ibmAiConsulting,
-      sharedSources.mckinseyStateAi2025,
+      sharedSources.mckinseyStateAi,
       sharedSources.atlassianAiWorkflow,
       sharedSources.ibmBusinessProcessAutomation,
       sharedSources.microsoftWorkflowAutomationTools,
@@ -1615,16 +1671,16 @@ export const insights: Insight[] = [
   },
   {
     slug: "invoice-processing-automation",
-    title: "Invoice Processing Automation: What To Automate, Validate, and Review",
-    seoTitle: "Invoice Processing Automation With AI: A Guide",
+    title: "Invoice Processing and Accounts Payable Automation: What To Automate, Validate and Review",
+    seoTitle: "Invoice and Accounts Payable Automation With AI",
     description:
-      "How invoice processing automation captures invoices, extracts fields, validates values, routes exceptions, and prepares finance-ready outputs.",
+      "How invoice and accounts payable automation captures invoices, validates values, routes exceptions, and what UK e-invoicing in 2029 changes.",
     seoDescription:
-      "Learn how invoice processing automation captures invoices, extracts fields, validates values, routes exceptions, and keeps finance teams in control.",
+      "Guide to invoice processing and accounts payable automation: capture, validation, exceptions, approval and preparing for UK e-invoicing in 2029.",
     category: "Automation Example",
     readingTime: "10 min read",
     publishedAt: "2026-07-26",
-    updatedAt: "2026-08-11",
+    updatedAt: "2026-12-17",
     targetQuery: "invoice processing automation",
     searchIntent: "Commercial Investigation",
     keywords: [
@@ -1640,6 +1696,9 @@ export const insights: Insight[] = [
       "AI invoice processing",
       "invoice data extraction",
       "invoice validation automation",
+      "accounts payable process automation",
+      "e-invoicing UK",
+      "UK e-invoicing 2029",
       "benefits of automated invoice processing",
       "automated invoice processing benefits",
       "back office automation",
@@ -1670,6 +1729,7 @@ export const insights: Insight[] = [
       "Start with a narrow invoice segment, not every supplier and format at once.",
       "Human review should focus on mismatches, low-confidence values, unusual terms, missing references, and policy exceptions.",
       "The best output is a finance-ready record with source evidence, status, and clear ownership.",
+      "UK VAT invoices between VAT-registered businesses must be structured e-invoices from 1 April 2029, and a PDF will not count.",
     ],
     sections: [
       {
@@ -1687,6 +1747,22 @@ export const insights: Insight[] = [
             ["Validate", "Rules check required fields, duplicates, totals, accepted formats, and source references."],
             ["Review", "People handle mismatches, low-confidence fields, missing records, and policy exceptions."],
             ["Export", "Approved data moves into a finance system, queue, spreadsheet, ticket, or audit trail."],
+          ],
+        },
+      },
+      {
+        heading: "Where Invoice Processing Fits in Accounts Payable Automation",
+        paragraphs: [
+          "Accounts payable automation covers the whole path from receiving a supplier invoice to paying and recording it. Invoice processing is the first half of that path, and it is usually where most of the manual reading and retyping happens.",
+          "Start with the stage that causes the most delay. Many finance systems already handle approval limits and payment runs, so the gap is often at the front: getting clean, checked data into the system.",
+        ],
+        table: {
+          columns: ["Accounts payable stage", "What can be automated", "What stays with people"],
+          rows: [
+            ["Receive and capture", "Collect invoices from inboxes and portals, read the fields", "Unreadable or unusual documents"],
+            ["Validate and match", "Check totals and duplicates, match to purchase orders and goods received", "Mismatches above an agreed tolerance"],
+            ["Code and route", "Suggest cost codes and send to the right approver", "New suppliers, new cost types, approval itself"],
+            ["Pay and record", "Prepare the payment run and post to the ledger", "Payment release and bank detail changes"],
           ],
         },
       },
@@ -1766,6 +1842,20 @@ export const insights: Insight[] = [
         },
       },
       {
+        heading: "What UK E-Invoicing in 2029 Means for Invoice Automation",
+        paragraphs: [
+          "HMRC published its e-invoicing roadmap on 28 October 2026. From 1 April 2029, VAT-registered businesses and public bodies will need to issue and receive VAT invoices as e-invoices when both sides are VAT-registered, unless a specific exemption applies. The UK will use the Peppol network for exchange.",
+          "An e-invoice is structured data sent from one finance system to another. PDFs, scanned images and invoices typed into an email do not count. Invoices to consumers are outside the requirement. The government plans to publish the detailed requirements between October 2027 and April 2028.",
+          "This does not make invoice automation a wasted investment. Until 2029 most suppliers will keep sending PDFs, and overseas or exempt suppliers may continue after that. Reading fields from documents will matter less over time. Duplicate checks, purchase order matching, exception handling and approval will still be needed, because a structured invoice can still be wrong.",
+        ],
+        bullets: [
+          "Keep extraction separate from validation, so structured invoices can skip the reading step and go straight to the checks.",
+          "Clean supplier records now, especially VAT numbers and purchase order references.",
+          "Ask your finance software vendor about its Peppol plans before signing a long contract.",
+          "Put the effort into matching rules and exception queues, which will outlast the PDF.",
+        ],
+      },
+      {
         heading: "Human Review and Exception Routing",
         paragraphs: [
           "Human review should not recreate the manual process. It should concentrate reviewer attention on the small set of records that need judgment, correction, or approval.",
@@ -1801,6 +1891,16 @@ export const insights: Insight[] = [
       },
     ],
     faq: [
+      {
+        question: "Does a PDF count as an e-invoice?",
+        answer:
+          "No. HMRC says formats such as PDF, word-processed documents and image files do not count, because an e-invoice has to carry structured data that the receiving finance system can process.",
+      },
+      {
+        question: "When does e-invoicing become mandatory in the UK?",
+        answer:
+          "From 1 April 2029 for VAT invoices between VAT-registered persons, unless a specific exemption applies, according to the HMRC roadmap published in October 2026. Using e-invoices before then is voluntary.",
+      },
       {
         question: "What is invoice processing automation?",
         answer:
@@ -1842,7 +1942,7 @@ export const insights: Insight[] = [
           "Only after the workflow has proven quality on real examples. Early deployments should route mismatches, missing fields, unusual records, and low-confidence extractions to human review.",
       },
     ],
-    sources: [
+    sources: [sharedSources.hmrcEInvoicingRoadmap, 
       sharedSources.bluePrismInvoiceAutomation,
       sharedSources.bluePrismAccountsPayableAutomation,
       sharedSources.salesforceAutomatedInvoiceProcessing,
@@ -1859,19 +1959,23 @@ export const insights: Insight[] = [
   },
   {
     slug: "ai-automation-consultant-us-uk-operations-teams",
-    title: "AI Automation Consultant for US and UK Operations Teams",
-    seoTitle: "AI Automation Consultant for UK and US Teams",
+    title: "AI Consultant for Operations Teams in the UK and US: What To Expect and How To Choose",
+    seoTitle: "AI Consultant for UK and US Operations Teams",
     description:
-      "How US and UK operations teams should choose an AI automation consultant for workflow assessment, controls, pilots, and implementation.",
+      "What an AI consultant does for an operations team, how the types of consultant differ, what to ask, and what the first assessment should deliver.",
     seoDescription:
-      "When to hire an AI automation consultant, what the first workflow assessment should include, and how UK and US operations teams can choose the right partner.",
+      "What an AI consultant does for operations teams, how strategy, automation and fractional roles differ, questions to ask, and what a first assessment delivers.",
     category: "Guide",
     readingTime: "10 min read",
     publishedAt: "2026-07-26",
-    updatedAt: "2026-07-26",
-    targetQuery: "AI automation consultant",
+    updatedAt: "2026-12-17",
+    targetQuery: "AI consultant",
     searchIntent: "Commercial Investigation",
     keywords: [
+      "AI consultant",
+      "AI consultant UK",
+      "AI consultancy",
+      "AI consultant for business",
       "AI automation consultant",
       "AI workflow automation consultant",
       "AI automation partner",
@@ -1885,7 +1989,7 @@ export const insights: Insight[] = [
       "AI automation partner for operations teams",
     ],
     summary:
-      "An AI automation consultant helps operations teams choose the right workflow, define controls, test real examples, and decide whether the next step should be a tool, a custom workflow, or process cleanup.",
+      "An AI consultant helps a company decide where AI is worth using and how to get it working. For an operations team, the useful kind is an AI automation consultant, who helps you choose the right workflow, define controls, test real examples, and decide whether the next step should be a tool, a custom workflow, or process cleanup.",
     answerBox: {
       heading: "Hire an AI automation consultant when the workflow matters, but the right build path is not yet clear.",
       paragraphs: [
@@ -1906,6 +2010,28 @@ export const insights: Insight[] = [
       "The best first project is one recurring workflow with real examples, clear acceptance criteria, and a human review path.",
     ],
     sections: [
+      {
+        heading: "Which Type of AI Consultant Do You Need?",
+        paragraphs: [
+          "The title covers very different work. Before comparing people or firms, decide which problem you have. Hiring a strategist to fix one slow process, or a builder to set company direction, is a common and expensive mismatch.",
+        ],
+        table: {
+          columns: ["Type", "Hire them when", "What you should get"],
+          rows: [
+            ["AI strategy consultant", "Leadership needs a direction and priorities", "A ranked list of use cases, with costs, risks and owners"],
+            ["AI automation consultant", "A known process is slow, manual or error-prone", "An assessment and a working pilot on real data"],
+            ["Fractional or interim AI lead", "Nobody owns AI across the company", "Ongoing decisions, governance and delivery for several months"],
+            ["Machine learning specialist", "You need a custom model or have an unusual data problem", "A tested model and the data pipeline behind it"],
+            ["AI trainer", "People have tools but do not use them well", "Skills, examples and habits for specific roles"],
+          ],
+        },
+        bullets: [
+          "Ask to see how they would test the idea on your own examples.",
+          "Ask who will do the work, and whether they stay after the report.",
+          "Ask what would make them advise against the project.",
+          "Ask who owns the workflows, prompts and documentation at the end.",
+        ],
+      },
       {
         heading: "What Does an AI Automation Consultant Do?",
         paragraphs: [
@@ -1992,7 +2118,7 @@ export const insights: Insight[] = [
         heading: "Recommended Next Step",
         paragraphs: [
           "For a US or UK operations team, the best starting point is a short workflow assessment around one recurring process. Bring examples of the inputs, current manual steps, expected output, known failure cases, and the people who approve the result.",
-          "That gives the consultant enough context to recommend a tool test, a custom workflow pilot, a data cleanup step, or a simpler process change. The outcome should be a decision the team can act on, not just a list of AI possibilities.",
+          "That gives the consultant enough context to recommend a tool test, a custom workflow pilot, a data cleanup step, or a simpler process change. The outcome should be a decision the team can act on, not just a list of AI possibilities. At SmartCore this step is a [one to two week workflow audit](/#how-it-works).",
         ],
         bullets: [
           "Choose one recurring workflow that creates visible manual effort.",
@@ -2004,6 +2130,16 @@ export const insights: Insight[] = [
       },
     ],
     faq: [
+      {
+        question: "Do UK companies need a local AI consultant?",
+        answer:
+          "Usually not. Assessment, example review and building can all be done remotely. Check instead that the consultant understands UK GDPR and ICO guidance, can work in your hours, and will sign your data processing terms.",
+      },
+      {
+        question: "What does an AI consultant do?",
+        answer:
+          "An AI consultant helps a company choose where AI is worth using, check that the data and process are ready, design the controls, and plan or build the first solution. Some focus on strategy, others on automation, training or custom models.",
+      },
       {
         question: "What does an AI automation consultant do?",
         answer:
@@ -2027,7 +2163,7 @@ export const insights: Insight[] = [
     ],
     sources: [
       sharedSources.ibmAiConsulting,
-      sharedSources.mckinseyStateAi2025,
+      sharedSources.mckinseyStateAi,
       sharedSources.atlassianAiWorkflow,
       sharedSources.microsoftWorkflowAutomationTools,
       sharedSources.ibmBusinessProcessAutomation,
@@ -2221,7 +2357,7 @@ export const insights: Insight[] = [
         heading: "What To Measure Before Production",
         paragraphs: [
           "A document extraction workflow should be measured on operational quality, not only extraction speed. Fast output is not useful if reviewers cannot see evidence, if corrections are hard to feed back, or if downstream systems reject the data.",
-          "Use real document batches for testing, including messy scans, missing fields, unusual layouts, duplicate attachments, and known failure cases. The pilot should show both what can be automated and what still needs human judgement.",
+          "Use real document batches for testing, including messy scans, missing fields, unusual layouts, duplicate attachments, and known failure cases. The pilot should show both what can be automated and what still needs human judgement. Document work is one of the [four areas SmartCore automates](/#automation).",
         ],
         table: {
           columns: ["Metric", "What it tells the team"],
@@ -2287,7 +2423,7 @@ export const insights: Insight[] = [
     category: "Automation Example",
     readingTime: "9 min read",
     publishedAt: "2026-07-23",
-    updatedAt: "2026-08-11",
+    updatedAt: "2026-12-17",
     reviewer: alexTryvailoReviewer,
     editorialNote:
       "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as an automation example for catalogue image QA and compliance workflows.",
@@ -2348,6 +2484,35 @@ export const insights: Insight[] = [
         },
       },
       {
+        heading: "Example: One Supplier Feed, Step by Step",
+        paragraphs: [
+          "This is an illustrative example of how a first project could run. A retailer receives 2,000 new product images from a supplier and needs to know which ones are safe to publish.",
+        ],
+        bullets: [
+          "Rules first: the workflow rejects files that are too small, have the wrong aspect ratio or are exact duplicates. No AI is needed for this.",
+          "AI second: a vision model checks the remaining images for watermarks, supplier logos, text overlays and packaging that does not match the product title.",
+          "Confidence third: clear passes move on, clear failures go to a replacement request, and unsure cases go to a reviewer.",
+          "Review: a merchandiser opens a queue with the image, the suspected issue and the product record side by side, then accepts or rejects the flag.",
+          "Feedback: rejected flags are added to the test set, so the next supplier feed is checked more accurately.",
+        ],
+      },
+      {
+        heading: "How To Write an Image Issue List",
+        paragraphs: [
+          "The issue list decides how well the workflow performs. Vague categories such as 'bad image' produce vague flags. Describe what the reviewer should see, and what should happen next.",
+        ],
+        table: {
+          columns: ["Issue", "What counts", "What does not count", "Action"],
+          rows: [
+            ["Watermark", "Visible agency or photographer mark", "The brand logo printed on the product", "Block and request a replacement"],
+            ["Old packaging", "Design differs from the current reference image", "A different angle or lighting", "Send to the brand owner"],
+            ["Text overlay", "Promotional text or prices added to the photo", "Text on the product label", "Block for marketplaces that forbid it"],
+            ["Wrong product", "Colour, size or model differs from the title", "Accessories shown for scale", "Block and check the product record"],
+            ["Low quality", "Blurred, cropped or badly cut out", "A plain background", "Queue by sales priority"],
+          ],
+        },
+      },
+      {
         heading: "Image QA Automation Controls",
         paragraphs: [
           "Image QA is a strong AI candidate because outputs are visible and reviewable. The control layer should still be explicit, especially when brand, legal, supplier, or marketplace requirements are involved.",
@@ -2361,14 +2526,32 @@ export const insights: Insight[] = [
         ],
       },
       {
+        heading: "Checklist Before You Go Live",
+        paragraphs: [
+          "Run the workflow on at least 200 images that a person has already checked, including known failures. Then go through this list with the catalogue owner.",
+        ],
+        bullets: [
+          "Missed problems are counted for each issue type, and the team has agreed how many are acceptable.",
+          "False alarms are low enough that reviewers still trust the queue.",
+          "Every flag links to the image and the product record.",
+          "Nothing is deleted or unpublished without approval.",
+          "Someone owns the replacement requests that go to suppliers.",
+        ],
+      },
+      {
         heading: "When Image QA Automation Is a Good Fit",
         paragraphs: [
           "This workflow is a good fit for teams with large or frequently changing product catalogues, multi-supplier image feeds, marketplace constraints, or recurring brand compliance checks.",
-          "It is less useful when the catalogue is small, image rules are subjective, or no one owns the cleanup process after issues are found.",
+          "It is less useful when the catalogue is small, image rules are subjective, or no one owns the cleanup process after issues are found. It is part of the [product data work](/#automation) SmartCore does for catalogue teams.",
         ],
       },
     ],
     faq: [
+      {
+        question: "How many images do we need to test an image QA workflow?",
+        answer:
+          "A few hundred that a person has already checked is enough for a first test, as long as it includes examples of every issue you care about. Add more examples for rare problems.",
+      },
       {
         question: "Can AI approve product images automatically?",
         answer:
@@ -2628,7 +2811,7 @@ export const insights: Insight[] = [
         heading: "What To Measure Before Production",
         paragraphs: [
           "A product data cleanup pilot should prove that the workflow improves catalogue quality without creating new review burden. Measure both field quality and operational adoption, because clean-looking data has little value if teams do not trust or use it.",
-          "The right metrics depend on the workflow, but they should always show coverage, correction patterns, exception reasons, and downstream acceptance after import.",
+          "The right metrics depend on the workflow, but they should always show coverage, correction patterns, exception reasons, and downstream acceptance after import. SmartCore builds this kind of [product data workflow](/#automation) with human review included.",
         ],
         table: {
           columns: ["Metric", "What it shows"],
@@ -2699,22 +2882,25 @@ export const insights: Insight[] = [
   },
   {
     slug: "review-intelligence-automation",
-    title: "AI Review Analysis in Production: From Review Monitoring to Market Signals",
-    seoTitle: "AI Review Analysis: Feedback to Market Signals",
+    title: "Voice of Customer Analysis With AI: From Reviews to Market Signals",
+    seoTitle: "Voice of Customer Analysis With AI: A Guide",
     description:
-      "What 300 hand-labeled reviews taught us about production LLM monitoring, drift, and turning customer feedback into usable market intelligence.",
+      "How to run voice of customer analysis with AI: which sources to combine, how to test accuracy on hand-labelled reviews, and how to turn feedback into decisions.",
     seoDescription:
-      "AI review analysis in production: review monitoring, hand-labelled evaluation, model drift and turning customer feedback into reliable market signals.",
+      "Voice of customer analysis with AI: combine reviews, tickets and surveys, test accuracy on hand-labelled data, and turn feedback into signals teams can act on.",
     category: "Automation Example",
     readingTime: "10 min read",
     publishedAt: "2026-07-23",
-    updatedAt: "2026-08-11",
+    updatedAt: "2026-12-17",
     reviewer: alexTryvailoReviewer,
     editorialNote:
       "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as a production LLM case study for review monitoring, market signals, and workflow evaluation.",
-    targetQuery: "AI review analysis",
+    targetQuery: "voice of customer analysis",
     searchIntent: "Commercial Investigation",
     keywords: [
+      "voice of customer analysis",
+      "voice of the customer analysis",
+      "AI review analysis",
       "review intelligence automation",
       "AI customer feedback analysis",
       "customer review analytics automation",
@@ -2726,7 +2912,6 @@ export const insights: Insight[] = [
       "review anomaly detection",
       "review analysis",
       "customer feedback analysis",
-      "voice of customer analysis",
     ],
     summary:
       "A production review-monitoring workflow showed how customer feedback can become structured market signals when classification, confidence, evidence, and human review work together.",
@@ -2754,6 +2939,36 @@ export const insights: Insight[] = [
       "The workflow should separate summaries from evidence so teams can trust the findings.",
     ],
     sections: [
+      {
+        heading: "What Is Voice of Customer Analysis?",
+        paragraphs: [
+          "Voice of customer analysis is the regular collection and sorting of what customers say, so a company can decide what to fix, build or explain better. AI makes it possible to read all of the feedback, where a manual process reads a sample.",
+          "Each source has a bias. Reviews over-represent very happy and very unhappy buyers. Tickets show problems but rarely praise. Surveys only answer the questions you asked. Combining them gives a fairer picture.",
+        ],
+        table: {
+          columns: ["Source", "What it is good for", "What to watch for"],
+          rows: [
+            ["Public reviews", "Product quality, comparison with competitors", "Duplicates, fake reviews, small samples"],
+            ["Support tickets and chats", "Recurring faults, unclear instructions, delivery problems", "Personal data that must be removed first"],
+            ["Surveys", "Satisfaction over time, reasons behind a score", "Low response rates, leading questions"],
+            ["Sales and cancellation notes", "Objections and reasons for leaving", "Short notes written from memory"],
+          ],
+        },
+      },
+      {
+        heading: "How To Run Voice of Customer Analysis With AI",
+        paragraphs: [
+          "Start with one question, such as why customers return a product group. A narrow question gives you a short category list, and a short list is easier to test.",
+        ],
+        bullets: [
+          "Collect three to six months of feedback from two sources.",
+          "Remove duplicates and personal data.",
+          "Write 10 to 20 categories with a definition and an example for each.",
+          "Label about 300 items by hand, and compare the AI labels with yours before trusting any chart.",
+          "Report each finding with the number of comments behind it and a link to examples.",
+          "Give every finding an owner, then check a month later what changed.",
+        ],
+      },
       {
         heading: "The Review Collapse We Mistook for a Data Pipeline Bug",
         paragraphs: [
@@ -2812,11 +3027,16 @@ export const insights: Insight[] = [
         heading: "Review Intelligence Controls",
         paragraphs: [
           "The workflow should avoid turning reviews into vague executive summaries. Every finding should link back to source examples, and every category should be understandable to the teams expected to act.",
-          "Human review remains important for sensitive interpretations, small sample sizes, multilingual nuance, and decisions that affect customers directly. Confidence labels make that review more focused because the team can inspect low-sample or high-impact signals first.",
+          "Human review remains important for sensitive interpretations, small sample sizes, multilingual nuance, and decisions that affect customers directly. Confidence labels make that review more focused because the team can inspect low-sample or high-impact signals first. SmartCore builds these workflows as part of its [customer feedback automation](/#automation).",
         ],
       },
     ],
     faq: [
+      {
+        question: "What is voice of customer analysis?",
+        answer:
+          "Voice of customer analysis is the regular collection and sorting of customer feedback from reviews, tickets, surveys and sales notes, so a company can decide what to fix, build or explain better.",
+      },
       {
         question: "Is review intelligence just sentiment analysis?",
         answer:
@@ -2852,7 +3072,7 @@ export const insights: Insight[] = [
     category: "Automation Example",
     readingTime: "9 min read",
     publishedAt: "2026-07-23",
-    updatedAt: "2026-08-11",
+    updatedAt: "2026-12-17",
     reviewer: alexTryvailoReviewer,
     editorialNote:
       "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as an implementation guide for source-grounded content verification workflows.",
@@ -2910,6 +3130,36 @@ export const insights: Insight[] = [
         },
       },
       {
+        heading: "Example: Checking a Product Page Draft",
+        paragraphs: [
+          "This is an illustrative example. The draft says: 'This kettle boils a litre in 90 seconds, is made from recycled steel and is our quietest model.' The workflow splits it into three claims and checks each one on its own.",
+        ],
+        table: {
+          columns: ["Claim", "Source checked", "Verdict", "Editor action"],
+          rows: [
+            ["Boils a litre in 90 seconds", "Product specification sheet", "Conflict: the sheet says 120 seconds", "Correct the number"],
+            ["Made from recycled steel", "Supplier certificate", "Partly supported: the body only", "Reword to 'body made from recycled steel'"],
+            ["Our quietest model", "No approved source found", "Unable to verify", "Remove it, or ask the product team for test data"],
+          ],
+        },
+      },
+      {
+        heading: "Set the Source Rules First",
+        paragraphs: [
+          "Most failures come from weak sources, so decide what counts as evidence before you test a model. Never let the model use its own memory as a source. If no approved document supports a claim, the correct answer is 'unable to verify'.",
+        ],
+        table: {
+          columns: ["Type of claim", "Acceptable source", "Who approves"],
+          rows: [
+            ["Product facts", "Product database, specification sheet, test report", "Product or catalogue owner"],
+            ["Environmental or health claims", "Certificate or lab report that is still valid", "Legal or compliance"],
+            ["Statistics", "The original study or official data, with a date", "Editor"],
+            ["Comparisons with competitors", "Dated public page or published test", "Legal and marketing"],
+            ["Prices and availability", "Live system record", "Automatic check, no manual approval"],
+          ],
+        },
+      },
+      {
         heading: "Why Explainable Fact-Checking Matters",
         paragraphs: [
           "Research on explainable automated fact-checking shows that fact-checkers need to understand the pathway to a verdict. A label alone is not enough for credible review.",
@@ -2917,9 +3167,21 @@ export const insights: Insight[] = [
         ],
       },
       {
+        heading: "How To Measure the Workflow",
+        paragraphs: [
+          "Take 50 published pages, have an editor check them by hand, then run the workflow on the same pages. The comparison shows what it misses, which matters more than how fast it runs.",
+        ],
+        bullets: [
+          "Missed errors: wrong claims that the workflow marked as supported.",
+          "False alarms: correct claims that it flagged.",
+          "Editor minutes per page, before and after.",
+          "Share of claims with no approved source, which shows where your documentation is weak.",
+        ],
+      },
+      {
         heading: "Best First Use Cases for Content Fact-Checking",
         paragraphs: [
-          "The best first workflows are narrow and source-bound. Product pages, buying guides, comparison articles, supplier claims, and recurring SEO content are all good candidates when the approved sources are known.",
+          "The best first workflows are narrow and source-bound. Product pages, buying guides, comparison articles, supplier claims, and recurring SEO content are all good candidates when the approved sources are known. To test one content type, start with a [workflow audit](/#how-it-works).",
         ],
         bullets: [
           "Verify product benefits against product records and approved documentation.",
@@ -2931,6 +3193,11 @@ export const insights: Insight[] = [
       },
     ],
     faq: [
+      {
+        question: "Do we have to label AI-generated content?",
+        answer:
+          "It depends on the content and the market. In the EU, Article 50 of the AI Act requires labels for deepfakes and for some AI-generated text published to inform the public on matters of public interest. Check the current guidance for your type of content.",
+      },
       {
         question: "Can AI fully replace an editor or fact-checker?",
         answer:
@@ -2947,7 +3214,7 @@ export const insights: Insight[] = [
           "The report should include the exact claim, source evidence, verdict, confidence, reviewer action, and any caveats.",
       },
     ],
-    sources: [sharedSources.shopifyMagic, sharedSources.factChecking],
+    sources: [sharedSources.euAiActCommission, sharedSources.shopifyMagic, sharedSources.factChecking],
     related: ["ai-workflow-automation-examples", "review-intelligence-automation", "reporting-coordination-automation"],
   },
   {
@@ -3099,7 +3366,7 @@ export const insights: Insight[] = [
         heading: "Reporting automation controls",
         paragraphs: [
           "Reporting workflows should keep source links, show what changed since the last report, and require approval before publishing externally or to large internal audiences.",
-          "The system should make it easy to correct tone, grouping, and missing context so the next run improves rather than repeating the same editorial work.",
+          "The system should make it easy to correct tone, grouping, and missing context so the next run improves rather than repeating the same editorial work. Reporting is one of the [four areas SmartCore automates](/#automation).",
         ],
       },
     ],
@@ -3140,19 +3407,21 @@ export const insights: Insight[] = [
   },
   {
     slug: "market-competitor-monitoring-automation",
-    title: "Competitor Monitoring Tools and Market Monitoring Automation",
-    seoTitle: "Competitor Monitoring Tools vs AI Workflows",
+    title: "Competitive Intelligence Tools: When a Tool Is Enough and When You Need a Workflow",
+    seoTitle: "Competitive Intelligence Tools vs AI Workflows",
     description:
-      "How AI workflows can track approved public sources, classify competitor changes, preserve evidence, and turn market signals into reviewable decision briefs.",
+      "The main types of competitive intelligence tools, what each one tracks, and how an AI workflow turns competitor changes into briefs people act on.",
     seoDescription:
-      "Compare competitor monitoring tools, price monitoring workflows, public signal tracking, evidence capture, and decision-ready market briefs.",
+      "Compare competitive intelligence tools by type: CI platforms, search, page-change and price tracking. See when a custom AI monitoring workflow fits better.",
     category: "Automation Example",
     readingTime: "14 min read",
     publishedAt: "2026-07-23",
-    updatedAt: "2026-08-11",
-    targetQuery: "competitor monitoring tools",
+    updatedAt: "2026-12-17",
+    targetQuery: "competitive intelligence tools",
     searchIntent: "Commercial Investigation",
     keywords: [
+      "competitive intelligence tools",
+      "competitive intelligence software",
       "AI competitor monitoring",
       "competitor monitoring tools",
       "competitor price monitoring tool",
@@ -3173,7 +3442,7 @@ export const insights: Insight[] = [
       "market signal anomaly detection",
     ],
     summary:
-      "Market and competitor monitoring automation collects approved public signals, compares them with prior snapshots, classifies what changed, and produces evidence-backed briefs for teams that need to decide what deserves attention.",
+      "Competitive intelligence tools track what competitors publish, sell, charge and rank for. They save time on collection, but someone still has to decide what matters. Market and competitor monitoring automation collects approved public signals, compares them with prior snapshots, classifies what changed, and produces evidence-backed briefs for teams that need to decide what deserves attention.",
     answerBox: {
       heading: "Competitor monitoring automation works best when tools, source policy, and human review fit the decision.",
       paragraphs: [
@@ -3202,6 +3471,27 @@ export const insights: Insight[] = [
       "Production readiness depends on source governance, confidence labels, review steps, and a way to measure signal quality.",
     ],
     sections: [
+      {
+        heading: "Types of Competitive Intelligence Tools",
+        paragraphs: [
+          "Competitive intelligence tools fall into five groups. Few teams need all of them. Start from the decision you want to improve, then pick the type that feeds it. The products are examples, not recommendations.",
+        ],
+        table: {
+          columns: ["Type", "What it tracks", "Examples", "Who uses it"],
+          rows: [
+            ["Competitive intelligence platforms", "News, websites, sales battlecards", "Crayon, Klue", "Product marketing, sales"],
+            ["Search and traffic tools", "Keywords, rankings, estimated visits, ads", "Semrush, Similarweb, Google Trends", "Marketing"],
+            ["Page-change monitors", "Edits to chosen web pages", "Visualping", "Product, legal, operations"],
+            ["Price trackers", "Prices and stock for matched products", "Prisync", "E-commerce, merchandising"],
+            ["Custom AI workflow", "Only the approved sources you choose, sorted by your own categories", "n8n with an LLM and a review step", "Teams that need briefs with evidence"],
+          ],
+        },
+        bullets: [
+          "If you only need alerts, a page-change monitor is often enough.",
+          "If sales reps need talking points, look at a competitive intelligence platform.",
+          "If several teams need different briefs from the same sources, a custom workflow usually fits better.",
+        ],
+      },
       {
         heading: "What Is Market and Competitor Monitoring Automation?",
         paragraphs: [
@@ -3356,7 +3646,7 @@ export const insights: Insight[] = [
         heading: "When Market Monitoring Automation Is a Good Fit",
         paragraphs: [
           "Market monitoring automation is a good fit when teams already check the same sources repeatedly and the output influences real decisions. If the current process is occasional curiosity, automation usually creates more noise than value.",
-          "The workflow should be scoped around decisions that can be reviewed and improved over time.",
+          "The workflow should be scoped around decisions that can be reviewed and improved over time. SmartCore builds monitoring briefs as part of its [reporting and decision support work](/#automation).",
         ],
         table: {
           columns: ["Fit level", "What it looks like"],
@@ -3368,9 +3658,9 @@ export const insights: Insight[] = [
         },
       },
       {
-        heading: "Competitor Monitoring Tools: What To Compare",
+        heading: "Competitive Intelligence Tools: What To Compare",
         paragraphs: [
-          "Competitor monitoring tools are useful when teams need a repeatable way to track public pages, search movement, reviews, announcements, content, product pages, or category changes. The right tool should reduce scanning work while preserving enough evidence for a reviewer to trust the signal.",
+          "Competitive intelligence tools are useful when teams need a repeatable way to track public pages, search movement, reviews, announcements, content, product pages, or category changes. The right tool should reduce scanning work while preserving enough evidence for a reviewer to trust the signal.",
           "For SmartCore-style workflows, the question is not only which tool sends alerts. The stronger question is whether the tool can support the source policy, signal taxonomy, review path, and decision brief the business actually needs.",
         ],
         table: {
@@ -3451,6 +3741,11 @@ export const insights: Insight[] = [
     ],
     faq: [
       {
+        question: "What are competitive intelligence tools?",
+        answer:
+          "Competitive intelligence tools collect and organise public information about competitors, such as website changes, prices, search rankings, reviews and announcements. Some only send alerts. Others add summaries, battlecards or dashboards for sales and product teams.",
+      },
+      {
         question: "What should an AI market monitoring workflow track?",
         answer:
           "Track only public signals tied to decisions: competitor positioning, product or catalogue changes, review themes, public announcements, campaign shifts, search-interest movement, and category changes.",
@@ -3501,7 +3796,7 @@ export const insights: Insight[] = [
       sharedSources.googleSentiment,
       sharedSources.googleTrendsFaq,
       sharedSources.googleTrendsStart,
-      sharedSources.mckinseyStateAi2025,
+      sharedSources.mckinseyStateAi,
     ],
     related: [
       "ai-workflow-automation-examples",
@@ -3704,7 +3999,7 @@ export const insights: Insight[] = [
     ],
     sources: [
       sharedSources.ibmAiConsulting,
-      sharedSources.mckinseyStateAi2025,
+      sharedSources.mckinseyStateAi,
       sharedSources.microsoftWorkflowAutomationTools,
       sharedSources.atlassianAiWorkflow,
       sharedSources.n8nAiAutomation,
@@ -3724,11 +4019,11 @@ export const insights: Insight[] = [
     description:
       "A practical comparison of Zapier, Make, n8n, Power Automate, and custom AI automation for teams choosing an operations workflow stack.",
     seoDescription:
-      "Compare Zapier, Make, n8n, Power Automate, and custom AI automation by workflow fit, review controls, integrations, and production risk.",
+      "Compare Zapier, Make, n8n 3.0, Power Automate and custom AI automation: best fit, AI agents, MCP support, review controls and what to test first.",
     category: "Guide",
     readingTime: "11 min read",
     publishedAt: "2026-08-11",
-    updatedAt: "2026-08-11",
+    updatedAt: "2026-12-17",
     targetQuery: "Zapier vs Make vs n8n AI automation",
     searchIntent: "Commercial Investigation",
     keywords: [
@@ -3786,6 +4081,24 @@ export const insights: Insight[] = [
             ["Custom AI workflow", "Company-specific inputs, rules, evidence, approvals, dashboards, and system handoffs.", "Overbuilding if the process is simple and already fits a tool."],
           ],
         },
+      },
+      {
+        heading: "AI Agents and MCP: Where Each Tool Stands",
+        paragraphs: [
+          "All three tools now offer AI agents, and all three support the Model Context Protocol (MCP), a common way for AI assistants to use other software. That changes the question from which tool has agents to how much you would trust an agent in each one. This is the position in December 2026; these features change monthly, so check the vendor pages before you decide.",
+        ],
+        table: {
+          columns: ["Tool", "Agents and MCP", "What to check"],
+          rows: [
+            ["Zapier", "Zapier MCP lets an external AI assistant act across the apps Zapier connects to, with permissions you set", "Which accounts are connected, and which actions need approval"],
+            ["Make", "Make AI Agents use modules, scenarios and MCP tools; Make also has its own MCP server", "Which scenarios the agent can call, and what happens when one fails"],
+            ["n8n", "n8n 3.0 became the stable version on 26 November 2026. Its Agents feature is still marked Preview, and the documentation advises against relying on it in production", "Use normal workflows with AI steps for production, and test Agents separately"],
+          ],
+        },
+        bullets: [
+          "Self-hosting n8n? Version 3.0 requires a Docker-based deployment. Installing it with npm is no longer supported, so plan the upgrade before you build on it.",
+          "Most business processes need a fixed workflow with one or two AI steps. See [AI agents for business](/insights/ai-agents-for-business) for a way to decide.",
+        ],
       },
       {
         heading: "When Zapier Is a Good Fit",
@@ -3864,11 +4177,16 @@ export const insights: Insight[] = [
         heading: "Recommended Pilot Approach",
         paragraphs: [
           "Do not choose the stack from a feature list alone. Pick one candidate workflow and run a pilot across 10 to 30 representative examples, including messy cases. Compare each option against the same source material, output format, review requirements, and success metrics.",
-          "The pilot should answer a simple question: can this stack produce a trustworthy output with less manual effort and enough control for production? If the answer is yes, expand. If the answer is no, the evidence will usually show whether the blocker is tooling, data quality, workflow design, or scope.",
+          "The pilot should answer a simple question: can this stack produce a trustworthy output with less manual effort and enough control for production? If the answer is yes, expand. If the answer is no, the evidence will usually show whether the blocker is tooling, data quality, workflow design, or scope. SmartCore runs this comparison as part of a [workflow audit](/#how-it-works), usually with n8n as one of the options.",
         ],
       },
     ],
     faq: [
+      {
+        question: "Are n8n AI Agents ready for production?",
+        answer:
+          "Not yet, according to n8n. In December 2026 its documentation marks Agents as Preview and advises against relying on them in production. Standard n8n workflows with AI steps are the safer choice for live processes.",
+      },
       {
         question: "Is Zapier better than Make or n8n for AI automation?",
         answer:
@@ -3890,7 +4208,7 @@ export const insights: Insight[] = [
           "Yes, especially for Microsoft-heavy organisations. Power Automate can be a natural fit when workflows live around Microsoft 365, Power Platform, SharePoint, Teams, Outlook, Dynamics, or enterprise Microsoft controls.",
       },
     ],
-    sources: [
+    sources: [sharedSources.n8nChangelog, sharedSources.zapierMcp, sharedSources.makeAgentsHelp, 
       sharedSources.zapierAiOrchestration,
       sharedSources.makeAiAgents,
       sharedSources.n8nAiAutomation,
