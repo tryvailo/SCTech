@@ -3,6 +3,7 @@ import { aiEnablementInsights } from "@/lib/ai-enablement-insights"
 import { aiTransformationInsights } from "@/lib/ai-transformation-insights"
 import { aiLeadershipInsights } from "@/lib/ai-leadership-insights"
 import { aiAgentsInsights } from "@/lib/ai-agents-insights"
+import { aiOperationsInsights } from "@/lib/ai-operations-insights"
 
 export type InsightCategory =
   | "Guide"
@@ -232,6 +233,7 @@ export const insights: Insight[] = [
   ...aiLeadershipInsights,
   ...aiEnablementInsights,
   ...aiAgentsInsights,
+  ...aiOperationsInsights,
   {
     slug: "ai-workflow-automation-examples",
     title: "AI Workflow Automation Examples for Operations Teams",
@@ -2649,7 +2651,7 @@ export const insights: Insight[] = [
         heading: "Product Data Enrichment vs Product Data Cleanup",
         paragraphs: [
           "Product data enrichment adds useful information that is missing or incomplete, such as attributes, taxonomy, compatibility, packaging details, certifications, feature tags, and merchandising fields. Product data cleanup fixes information that already exists but is inconsistent, duplicated, invalid, unsupported, or hard to import.",
-          "For SEO and ecommerce operations, enrichment is often the stronger first keyword and the stronger business case because missing product attributes affect filters, internal search, marketplace feeds, recommendations, and customer comparison. Cleanup still matters, but enrichment explains the positive outcome more clearly.",
+          "For SEO and ecommerce operations, enrichment is often the stronger first keyword and the stronger business case because missing product attributes affect filters, internal search, marketplace feeds, recommendations, and customer comparison. Cleanup still matters, but enrichment explains the positive outcome more clearly. For the wider picture, see [where AI pays off in e-commerce operations](/insights/ai-in-ecommerce).",
         ],
         table: {
           columns: ["Work type", "What changes", "Workflow output"],

@@ -491,7 +491,7 @@ export const aiEnablementInsights: Insight[] = [
       {
         heading: "Design human oversight as a real control",
         paragraphs: [
-          "Saying 'a human is in the loop' is not enough. The reviewer must have sufficient context, time, authority, and evidence to challenge the output. Otherwise human review becomes ceremonial and error simply moves faster.",
+          "Saying 'a human is in the loop' is not enough. The reviewer must have sufficient context, time, authority, and evidence to challenge the output. Otherwise human review becomes ceremonial and error simply moves faster. Our guide to [human in the loop AI](/insights/human-in-the-loop-ai) shows how to design and test these checks.",
           "In the UK this is now a legal question as well as a quality one. The ICO guidance finalised on 9 December 2026 says human involvement has to be active and come before the decision is applied, and that the reviewer needs the authority to change the outcome. Occasional spot checks do not turn an automated decision into a human one.",
         ],
         bullets: [

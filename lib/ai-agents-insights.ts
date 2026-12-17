@@ -186,7 +186,7 @@ export const aiAgentsInsights: Insight[] = [
           ],
         },
         bullets: [
-          "If an agent makes significant decisions about people, UK data protection rules on automated decisions apply. A person who approves everything without looking does not count as human involvement.",
+          "If an agent makes significant decisions about people, UK data protection rules on automated decisions apply. A person who approves everything without looking does not count as human involvement. See [where people should check AI](/insights/human-in-the-loop-ai).",
           "The [AI governance framework](/insights/ai-governance-framework-for-adoption) shows how to fit agents into risk tiers.",
         ],
       },

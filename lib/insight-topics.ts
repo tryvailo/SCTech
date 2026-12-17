@@ -72,8 +72,9 @@ export const insightTopics: InsightTopic[] = [
       "review-intelligence-automation",
     ],
     supportingSlugs: [
+      "human-in-the-loop-ai",
+      "ai-in-ecommerce",
       "ai-agents-for-business",
-      "what-is-ai-workflow-automation",
       "how-to-know-if-a-workflow-is-worth-automating",
     ],
     nextSteps: [
@@ -153,8 +154,8 @@ export const insightTopics: InsightTopic[] = [
   {
     slug: "product-data-enrichment",
     title: "Product Data Enrichment",
-    groupTitle: "Product data and catalogue",
-    groupDescription: "Cleaner attributes and images, ready for your PIM or store.",
+    groupTitle: "E-commerce and product data",
+    groupDescription: "Where AI helps an online shop, from attributes and images to returns.",
     seoTitle: "Product Data Enrichment Automation Hub",
     description:
       "Guides for product data cleanup, enrichment, PIM workflows, catalogue image QA, attributes, validation, and reviewable imports.",
@@ -180,6 +181,7 @@ export const insightTopics: InsightTopic[] = [
       "How will corrections become validation rules rather than one-off fixes?",
     ],
     articleSlugs: [
+      "ai-in-ecommerce",
       "product-data-cleanup-automation",
       "image-qa-compliance-automation",
     ],
@@ -295,6 +297,7 @@ export const insightTopics: InsightTopic[] = [
     articleSlugs: [
       "what-is-ai-workflow-automation",
       "ai-agents-for-business",
+      "human-in-the-loop-ai",
       "how-to-know-if-a-workflow-is-worth-automating",
       "ai-workflow-automation-examples",
       "ai-workflow-automation-tools",
@@ -394,6 +397,7 @@ export const insightTopics: InsightTopic[] = [
       "fractional-ai-officer-vs-interim-head-of-ai",
     ],
     supportingSlugs: [
+      "human-in-the-loop-ai",
       "how-to-know-if-a-workflow-is-worth-automating",
       "ai-agents-for-business",
     ],

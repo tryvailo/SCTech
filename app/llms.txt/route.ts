@@ -23,6 +23,8 @@ export function GET() {
     "customer-service-automation-with-ai",
     "what-is-ai-workflow-automation",
     "ai-agents-for-business",
+    "human-in-the-loop-ai",
+    "ai-in-ecommerce",
     "reporting-coordination-automation",
     "ai-workflow-automation-examples",
     "ai-workflow-automation-tools",
