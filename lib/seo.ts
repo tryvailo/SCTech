@@ -11,6 +11,28 @@ export const siteConfig = {
   privacyUpdatedAt: "2026-07-30",
   homeUpdatedAt: "2026-12-17",
   automationServiceUpdatedAt: "2026-12-17",
+  experts: {
+    alexTryvailo: {
+      name: "Aleksandr Tryvailo, PhD",
+      role: "AI Enablement and Automation Lead",
+      bio: "AI enablement and automation specialist working across adoption strategy, workflow design, LLM evaluation, data quality, and controlled implementation.",
+      url: `${siteUrl}/about/alex-tryvailo`,
+      profileUpdatedAt: "2026-12-22",
+      linkedin: "https://www.linkedin.com/in/trivaylo/",
+      sameAs: ["https://www.linkedin.com/in/trivaylo/"],
+      expertise: [
+        "AI enablement",
+        "AI transformation",
+        "AI adoption strategy",
+        "AI governance",
+        "AI workflow automation",
+        "LLM evaluation",
+        "data quality",
+        "market intelligence automation",
+        "workflow diagnostics",
+      ],
+    },
+  },
   address: {
     streetAddress: "Office 15055, 182-184 High Street North",
     addressLocality: "East Ham",

@@ -41,6 +41,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    {
+      url: siteConfig.experts.alexTryvailo.url,
+      lastModified: new Date(`${siteConfig.experts.alexTryvailo.profileUpdatedAt}T00:00:00Z`),
+      changeFrequency: "monthly",
+      priority: 0.55,
+    },
     ...insightTopics.map((topic) => ({
       url: getInsightTopicUrl(topic.slug),
       lastModified: new Date(`${topic.updatedAt}T00:00:00Z`),

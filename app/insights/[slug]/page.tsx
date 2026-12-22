@@ -63,12 +63,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return {}
   }
 
+  const author = siteConfig.experts.alexTryvailo
+
   return {
     title: insight.seoTitle,
     description: insight.seoDescription,
     keywords: insight.keywords,
-    authors: [{ name: siteConfig.shortName, url: siteConfig.url }],
-    creator: siteConfig.shortName,
+    authors: [{ name: author.name, url: author.url }],
+    creator: author.name,
     alternates: {
       canonical: `/insights/${insight.slug}`,
       types: {
@@ -84,7 +86,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       locale: "en_GB",
       publishedTime: insight.publishedAt,
       modifiedTime: insight.updatedAt,
-      authors: [siteConfig.url],
+      authors: [author.url],
       section: insight.category,
       tags: insight.keywords.slice(0, 6),
     },

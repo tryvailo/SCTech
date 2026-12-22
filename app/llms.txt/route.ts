@@ -64,6 +64,7 @@ Sectors: e-commerce and marketplaces, B2B SaaS, retail tech, and document-heavy 
 - [Insights](${siteConfig.url}/insights): Practical guides for AI transformation roadmaps, AI adoption frameworks, use-case prioritization, AI enablement, readiness, governance, workflow automation (support, documents, product data, reporting) and market monitoring.
 - [Contact](${siteConfig.url}/#contact): Discuss a workflow to automate or fractional or interim AI leadership.
 - [Privacy Notice](${siteConfig.url}/privacy): How enquiry data is handled.
+- [Aleksandr Tryvailo, PhD](${siteConfig.experts.alexTryvailo.url}): SmartCore author and AI enablement lead for AI transformation, adoption, governance, workflow automation, LLM evaluation and data quality. LinkedIn: ${siteConfig.experts.alexTryvailo.linkedin}
 - [RSS Feed](${siteConfig.url}/feed.xml): Latest SmartCore insights.
 
 ## Topic Hubs

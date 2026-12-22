@@ -14,6 +14,8 @@ import { getInsightUrl, getRelatedInsights, type Insight, type InsightSection } 
 import { siteConfig } from "@/lib/seo"
 import { getSheetColour } from "@/lib/topic-colours"
 
+const author = siteConfig.experts.alexTryvailo
+
 /** Titles above this length are set smaller so they do not push the summary off the first screen. */
 const LONG_TITLE = 70
 
@@ -50,7 +52,11 @@ export function ArticlePage({ insight }: ArticlePageProps) {
               <HeadingText text={insight.title} />
             </h1>
             <p className="byline">
-              By {siteConfig.shortName}, {insight.readingTime}
+              By{" "}
+              <Link href="/about/alex-tryvailo" rel="author">
+                {author.name}
+              </Link>
+              , {insight.readingTime}
             </p>
             <p className="stamp stamp-head">
               {insight.reviewer ? "Reviewed" : "Updated"} {formatDate(insight.updatedAt)}
@@ -105,12 +111,19 @@ export function ArticlePage({ insight }: ArticlePageProps) {
                 </ul>
               </section>
 
-              {insight.editorialNote && (
-                <section>
-                  <h2>About this guide</h2>
-                  <p>{insight.editorialNote}</p>
-                </section>
-              )}
+              <section>
+                <h2>About the author</h2>
+                <p>
+                  <Link href="/about/alex-tryvailo" rel="author">
+                    {author.name}
+                  </Link>
+                  , {author.role} at {siteConfig.shortName}.{" "}
+                  <a href={author.linkedin} target="_blank" rel="author me noreferrer">
+                    LinkedIn
+                  </a>
+                </p>
+                {insight.editorialNote && <p className="small">{insight.editorialNote}</p>}
+              </section>
             </div>
 
             <aside className="sheet-side contents">
