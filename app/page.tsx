@@ -1,377 +1,161 @@
-"use client"
-
 import Link from "next/link"
-import { Shader, ChromaFlow, Swirl } from "shaders/react"
-import { CustomCursor } from "@/components/custom-cursor"
-import { GrainOverlay } from "@/components/grain-overlay"
+import { Conveyor } from "@/components/desk/conveyor"
+import { DeskCanvas } from "@/components/desk/desk-canvas"
+import { JobCard, type JobStage } from "@/components/desk/job-card"
+import { ReviewDesk } from "@/components/desk/review-desk"
+import { ServiceTrays, type Tray } from "@/components/desk/service-trays"
 import { HomeJsonLd } from "@/components/home-json-ld"
-import { AutomationSection } from "@/components/sections/automation-section"
-import { LeadershipSection } from "@/components/sections/leadership-section"
-import { HowWeWorkSection } from "@/components/sections/how-we-work-section"
-import { ContactSection } from "@/components/sections/contact-section"
-import { MagneticButton } from "@/components/magnetic-button"
-import { useRef, useEffect, useState } from "react"
+import { ContactForm } from "@/components/site/contact-form"
 import { automationAreas } from "@/lib/automation-areas"
+import { topicColours } from "@/lib/topic-colours"
 
-export default function Home() {
-  const scrollContainerRef = useRef<HTMLDivElement>(null)
-  const [currentSection, setCurrentSection] = useState(0)
-  const [isLoaded, setIsLoaded] = useState(false)
-  const touchStartY = useRef(0)
-  const touchStartX = useRef(0)
-  const shaderContainerRef = useRef<HTMLDivElement>(null)
-  const scrollThrottleRef = useRef<number | null>(null)
+const trays: readonly Tray[] = automationAreas.map((area) => ({
+  title: area.title,
+  text: area.description,
+  note: area.metric,
+  colour: topicColours[area.topic],
+  href: `/insights/${area.topic}`,
+  linkLabel: "Read the guides",
+}))
 
-  useEffect(() => {
-    const checkShaderReady = () => {
-      if (shaderContainerRef.current) {
-        const canvas = shaderContainerRef.current.querySelector("canvas")
-        if (canvas && canvas.width > 0 && canvas.height > 0) {
-          setIsLoaded(true)
-          return true
-        }
-      }
-      return false
-    }
+const stages: readonly JobStage[] = [
+  { title: "Workflow audit", timing: "1 to 2 weeks", text: "We pick the process, map the systems, and agree the metric and expected return." },
+  { title: "Pilot", timing: "3 to 6 weeks", text: "We build it ourselves on real data, with human review." },
+  { title: "Run and improve", timing: "Ongoing", text: "Monthly support and improvements, or a full handover to your team." },
+]
 
-    if (checkShaderReady()) return
+const measures = ["Hours saved", "Response time", "Error rate", "Cost per case"]
 
-    const intervalId = setInterval(() => {
-      if (checkShaderReady()) {
-        clearInterval(intervalId)
-      }
-    }, 100)
+const reads = [
+  { slug: "how-to-know-if-a-workflow-is-worth-automating", label: "How to know if a workflow is worth automating" },
+  { slug: "ai-readiness-assessment", label: "AI readiness checklist" },
+  { slug: "human-in-the-loop-ai", label: "Human in the loop AI: where people should check" },
+  { slug: "ai-in-ecommerce", label: "AI in e-commerce: where it pays off in operations" },
+]
 
-    const fallbackTimer = setTimeout(() => {
-      setIsLoaded(true)
-    }, 1500)
-
-    return () => {
-      clearInterval(intervalId)
-      clearTimeout(fallbackTimer)
-    }
-  }, [])
-
-  const scrollToSection = (index: number) => {
-    if (scrollContainerRef.current) {
-      const sectionWidth = scrollContainerRef.current.offsetWidth
-      scrollContainerRef.current.scrollTo({
-        left: sectionWidth * index,
-        behavior: "smooth",
-      })
-      setCurrentSection(index)
-    }
-  }
-
-  useEffect(() => {
-    const canScrollSection = (target: EventTarget | null, deltaY: number) => {
-      if (!(target instanceof Element)) return false
-
-      const section = target.closest("section")
-      if (!section || section.scrollHeight <= section.clientHeight) return false
-
-      const maxScrollTop = section.scrollHeight - section.clientHeight
-      if (deltaY > 0) return section.scrollTop < maxScrollTop - 1
-      if (deltaY < 0) return section.scrollTop > 1
-
-      return false
-    }
-
-    const handleTouchStart = (e: TouchEvent) => {
-      touchStartY.current = e.touches[0].clientY
-      touchStartX.current = e.touches[0].clientX
-    }
-
-    const handleTouchMove = (e: TouchEvent) => {
-      const deltaY = touchStartY.current - e.touches[0].clientY
-      if (Math.abs(deltaY) > 10 && !canScrollSection(e.target, deltaY)) {
-        e.preventDefault()
-      }
-    }
-
-    const handleTouchEnd = (e: TouchEvent) => {
-      const touchEndY = e.changedTouches[0].clientY
-      const touchEndX = e.changedTouches[0].clientX
-      const deltaY = touchStartY.current - touchEndY
-      const deltaX = touchStartX.current - touchEndX
-
-      if (Math.abs(deltaY) > Math.abs(deltaX) && Math.abs(deltaY) > 50 && !canScrollSection(e.target, deltaY)) {
-        if (deltaY > 0 && currentSection < 4) {
-          scrollToSection(currentSection + 1)
-        } else if (deltaY < 0 && currentSection > 0) {
-          scrollToSection(currentSection - 1)
-        }
-      }
-    }
-
-    const container = scrollContainerRef.current
-    if (container) {
-      container.addEventListener("touchstart", handleTouchStart, { passive: true })
-      container.addEventListener("touchmove", handleTouchMove, { passive: false })
-      container.addEventListener("touchend", handleTouchEnd, { passive: true })
-    }
-
-    return () => {
-      if (container) {
-        container.removeEventListener("touchstart", handleTouchStart)
-        container.removeEventListener("touchmove", handleTouchMove)
-        container.removeEventListener("touchend", handleTouchEnd)
-      }
-    }
-  }, [currentSection])
-
-  useEffect(() => {
-    const handleWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-        e.preventDefault()
-
-        if (!scrollContainerRef.current) return
-
-        scrollContainerRef.current.scrollBy({
-          left: e.deltaY,
-          behavior: "instant",
-        })
-
-        const sectionWidth = scrollContainerRef.current.offsetWidth
-        const newSection = Math.round(scrollContainerRef.current.scrollLeft / sectionWidth)
-        if (newSection !== currentSection) {
-          setCurrentSection(newSection)
-        }
-      }
-    }
-
-    const container = scrollContainerRef.current
-    if (container) {
-      container.addEventListener("wheel", handleWheel, { passive: false })
-    }
-
-    return () => {
-      if (container) {
-        container.removeEventListener("wheel", handleWheel)
-      }
-    }
-  }, [currentSection])
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (scrollThrottleRef.current) return
-
-      scrollThrottleRef.current = requestAnimationFrame(() => {
-        if (!scrollContainerRef.current) {
-          scrollThrottleRef.current = null
-          return
-        }
-
-        const sectionWidth = scrollContainerRef.current.offsetWidth
-        const scrollLeft = scrollContainerRef.current.scrollLeft
-        const newSection = Math.round(scrollLeft / sectionWidth)
-
-        if (newSection !== currentSection && newSection >= 0 && newSection <= 4) {
-          setCurrentSection(newSection)
-        }
-
-        scrollThrottleRef.current = null
-      })
-    }
-
-    const container = scrollContainerRef.current
-    if (container) {
-      container.addEventListener("scroll", handleScroll, { passive: true })
-    }
-
-    return () => {
-      if (container) {
-        container.removeEventListener("scroll", handleScroll)
-      }
-      if (scrollThrottleRef.current) {
-        cancelAnimationFrame(scrollThrottleRef.current)
-      }
-    }
-  }, [currentSection])
-
+export default function HomePage() {
   return (
-    <main className="relative h-[100dvh] w-full overflow-hidden bg-background">
+    <main className="home">
       <HomeJsonLd />
-      <CustomCursor />
-      <GrainOverlay />
+      <DeskCanvas />
 
-      <div
-        ref={shaderContainerRef}
-        className={`fixed inset-0 z-0 transition-opacity duration-700 ${isLoaded ? "opacity-100" : "opacity-0"}`}
-        style={{ contain: "strict" }}
-      >
-        <Shader className="h-full w-full">
-          <Swirl
-            colorA="#1275d8"
-            colorB="#e19136"
-            speed={0.8}
-            detail={0.8}
-            blend={50}
-          />
-          <ChromaFlow
-            baseColor="#0066ff"
-            upColor="#0066ff"
-            downColor="#d1d1d1"
-            leftColor="#e19136"
-            rightColor="#e19136"
-            intensity={0.9}
-            radius={1.8}
-            momentum={25}
-            maskType="alpha"
-            opacity={0.97}
-          />
-        </Shader>
-        <div className="absolute inset-0 bg-black/20" />
-      </div>
-
-      <nav
-        className={`fixed left-0 right-0 top-0 z-50 flex items-center justify-between px-4 py-4 transition-opacity duration-700 sm:px-6 md:px-12 md:py-6 ${
-          isLoaded ? "opacity-100" : "opacity-0"
-        }`}
-      >
-        <button
-          onClick={() => scrollToSection(0)}
-          className="flex items-center gap-2 transition-transform hover:scale-105"
-        >
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-foreground/15 backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-foreground/25 md:h-10 md:w-10">
-            <span className="font-sans text-lg font-bold text-foreground md:text-xl">S</span>
+      <section id="home" className="hero">
+        <div className="hero-stage" data-stage="loose" />
+        <div className="hero-copy" data-avoid>
+          <h1>Turn repetitive operations into reliable AI workflows.</h1>
+          <p className="lead">
+            We find the workflows worth automating, build them into your systems and run them with human review, so your
+            team spends less time on manual work.
+          </p>
+          <div className="actions">
+            <Link className="btn" href="/#contact">
+              Discuss a workflow
+            </Link>
+            <Link className="link" href="/#automation">
+              See what we automate
+            </Link>
           </div>
-          <div className="flex flex-col">
-            <span className="font-sans text-base font-semibold leading-none tracking-tight text-foreground md:text-lg">
-              SmartCore
-            </span>
-            <span className="font-sans text-[10px] font-light leading-none tracking-tight text-foreground/70 md:text-xs">
-              Technologies Ltd
-            </span>
-          </div>
-        </button>
+        </div>
+      </section>
 
-        <div className="hidden items-center gap-8 lg:flex">
-          {["Home", "Automation", "How It Works", "AI Leadership", "Contact"].map((item, index) => (
-            <button
-              key={item}
-              onClick={() => scrollToSection(index)}
-              className={`group relative font-sans text-sm font-medium transition-colors ${
-                currentSection === index ? "text-foreground" : "text-foreground/80 hover:text-foreground"
-              }`}
-            >
-              {item}
-              <span
-                className={`absolute -bottom-1 left-0 h-px bg-foreground transition-all duration-300 ${
-                  currentSection === index ? "w-full" : "w-0 group-hover:w-full"
-                }`}
-              />
-            </button>
+      <section id="automation" className="air automate">
+        <div className="head">
+          <h2>What we automate</h2>
+          <p>
+            We start with one workflow that has clear volume, delay or rework. Sectors we know: e-commerce and
+            marketplaces, B2B SaaS, retail tech, logistics, insurance and professional services.{" "}
+            <Link href="/ai-workflow-automation">About the service</Link>
+          </p>
+        </div>
+        <ServiceTrays trays={trays} />
+      </section>
+
+      <section id="how-it-works" className="air">
+        <div className="head">
+          <h2>How a project runs</h2>
+          <p>One workflow first. Measured, then scaled.</p>
+        </div>
+        <Conveyor />
+        <JobCard stages={stages} measures={measures} />
+      </section>
+
+      <section id="review" className="air split">
+        <div>
+          <h2>You are the human in the loop</h2>
+          <p className="lead">AI prepared three results. Compare each one with its source, then decide where it goes.</p>
+          <div className="fan-stage" data-stage="fan">
+            <span className="pile-label pile-approved">Approved</span>
+            <span className="pile-label pile-returned">Sent back</span>
+          </div>
+        </div>
+        <ReviewDesk />
+      </section>
+
+      <section id="ai-leadership" className="air">
+        <div className="head">
+          <h2>Need someone to own AI?</h2>
+          <p>We step in as your fractional or interim AI lead and get the first use cases into production.</p>
+        </div>
+        <div
+          className="days"
+          data-stage="days"
+          role="img"
+          aria-label="Ninety sheets, one for each of the first 90 days, coloured by stage."
+        />
+        <ol className="key">
+          <li style={{ "--slip": "#fbfbf8" } as React.CSSProperties}>
+            <h3>Diagnose</h3>
+            <p>Weeks 1 to 4</p>
+          </li>
+          <li style={{ "--slip": "#f7dc62" } as React.CSSProperties}>
+            <h3>First pilot live</h3>
+            <p>By day 60</p>
+          </li>
+          <li style={{ "--slip": "#93c5ea" } as React.CSSProperties}>
+            <h3>Measured result and roadmap</h3>
+            <p>By day 90</p>
+          </li>
+        </ol>
+        <div className="formats">
+          <div>
+            <h3>Fractional AI lead</h3>
+            <p>1 to 3 days a week. Owns AI priorities, roadmap, vendors, governance and ICO and EU AI Act readiness.</p>
+          </div>
+          <div>
+            <h3>Interim head of AI</h3>
+            <p>3 to 12 months. Full-time cover while you hire or launch a programme, then a clean handover.</p>
+          </div>
+          <div>
+            <h3>AI Opportunity Sprint</h3>
+            <p>2 to 4 weeks. A smaller first step if you are not ready for a lead yet.</p>
+          </div>
+        </div>
+        <p className="after">
+          <Link className="link" href="/insights/fractional-ai-officer-vs-interim-head-of-ai">
+            Fractional, interim or full-time hire? Compare the options
+          </Link>
+        </p>
+      </section>
+
+      <section id="contact" className="air split contact">
+        <div>
+          <h2>Tell us what you need</h2>
+          <p className="lead">We reply within one working day. Remote by design, with UK and US teams.</p>
+          <div className="done-stage" data-stage="done" />
+        </div>
+        <ContactForm />
+      </section>
+
+      <section className="reads">
+        <h2>Read before you decide</h2>
+        <ul>
+          {reads.map((read) => (
+            <li key={read.slug}>
+              <Link href={`/insights/${read.slug}`}>{read.label}</Link>
+            </li>
           ))}
-          <Link
-            href="/insights"
-            className="group relative font-sans text-sm font-medium text-foreground/80 transition-colors hover:text-foreground"
-          >
-            Insights
-            <span className="absolute -bottom-1 left-0 h-px w-0 bg-foreground transition-all duration-300 group-hover:w-full" />
-          </Link>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Link
-            href="/insights"
-            className="hidden rounded-full border border-foreground/10 bg-foreground/5 px-4 py-2 text-sm font-medium text-foreground backdrop-blur-xl transition-colors hover:bg-foreground/10 sm:inline-flex lg:hidden"
-          >
-            Insights
-          </Link>
-          <MagneticButton className="hidden min-[360px]:inline-flex" variant="secondary" onClick={() => scrollToSection(4)}>
-            Get in Touch
-          </MagneticButton>
-        </div>
-      </nav>
-
-      <div
-        ref={scrollContainerRef}
-        data-scroll-container
-        className={`relative z-10 flex h-[100dvh] overflow-x-auto overflow-y-hidden transition-opacity duration-700 ${
-          isLoaded ? "opacity-100" : "opacity-0"
-        }`}
-        style={{
-          scrollbarWidth: "none",
-          msOverflowStyle: "none",
-          paddingTop: `calc(var(--header-height, 0px) + env(safe-area-inset-top))`,
-          paddingBottom: `calc(var(--footer-height, 0px) + env(safe-area-inset-bottom))`,
-        }}
-      >
-        <section className="flex h-full w-screen shrink-0 flex-col justify-start overflow-y-auto px-6 pb-8 pt-6 md:justify-center md:px-12 md:py-14 lg:px-16">
-          <div className="mx-auto grid w-full max-w-7xl items-center gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.7fr)] lg:gap-12 xl:gap-20">
-            <div>
-              <h1 className="mb-4 animate-in fade-in slide-in-from-bottom-8 font-sans text-4xl font-light leading-[1.08] tracking-tight text-foreground duration-1000 md:mb-6 md:text-6xl lg:text-[clamp(2.75rem,4.4vw,4.5rem)]">
-                <span className="text-balance lg:hidden">Turn repetitive operations into reliable AI workflows.</span>
-                <span className="hidden whitespace-nowrap lg:block">Turn repetitive</span>
-                <span className="hidden whitespace-nowrap lg:block">operations into reliable</span>
-                <span className="hidden whitespace-nowrap lg:block">AI workflows.</span>
-              </h1>
-              <p className="mb-6 max-w-xl animate-in fade-in slide-in-from-bottom-4 text-base leading-relaxed text-foreground/90 duration-1000 delay-200 md:mb-8 md:text-lg xl:text-xl">
-                <span className="text-pretty">
-                  We find the workflows worth automating, build them into your systems and run them with human review, so
-                  your team spends less time on manual work.
-                </span>
-              </p>
-              <div className="flex animate-in flex-col gap-3 fade-in duration-1000 delay-500 sm:flex-row sm:items-center sm:gap-4">
-                <MagneticButton size="lg" variant="primary" onClick={() => scrollToSection(4)}>
-                  Discuss a Workflow
-                </MagneticButton>
-                <MagneticButton size="lg" variant="secondary" onClick={() => scrollToSection(1)}>
-                  See What We Automate
-                </MagneticButton>
-              </div>
-            </div>
-
-            <div className="animate-in fade-in slide-in-from-bottom-4 duration-1000 delay-300">
-              <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-foreground/70 md:text-xs">
-                What we automate
-              </p>
-              <div className="grid grid-cols-2 gap-3">
-                {automationAreas.map((area) => (
-                  <button
-                    key={area.title}
-                    type="button"
-                    onClick={() => scrollToSection(1)}
-                    className="flex flex-col rounded-2xl border border-foreground/20 bg-foreground/10 p-3 text-left backdrop-blur-md transition-colors hover:border-foreground/40 hover:bg-foreground/15 md:p-5"
-                  >
-                    <span className="font-sans text-sm font-light leading-snug text-foreground md:text-lg">{area.title}</span>
-                    <span className="mt-2 font-mono text-[10px] text-foreground/70 md:text-xs">{area.metric}</span>
-                  </button>
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={() => scrollToSection(3)}
-                className="mt-4 text-left text-xs leading-relaxed text-foreground/80 transition-colors hover:text-foreground md:text-sm"
-              >
-                Need someone to own AI across the business?{" "}
-                <span className="text-foreground underline underline-offset-4">Fractional AI leadership →</span>
-              </button>
-            </div>
-          </div>
-
-          <div className="absolute bottom-20 left-1/2 hidden -translate-x-1/2 animate-in fade-in duration-1000 delay-500 md:bottom-8 2xl:block">
-            <div className="flex items-center gap-2">
-              <p className="font-mono text-xs text-foreground/80">Scroll to explore</p>
-              <div className="flex h-6 w-12 items-center justify-center rounded-full border border-foreground/20 bg-foreground/15 backdrop-blur-md">
-                <div className="h-2 w-2 animate-pulse rounded-full bg-foreground/80" />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <AutomationSection scrollToSection={scrollToSection} />
-        <HowWeWorkSection scrollToSection={scrollToSection} />
-        <LeadershipSection scrollToSection={scrollToSection} />
-        <ContactSection />
-      </div>
-
-      <style jsx global>{`
-        div::-webkit-scrollbar {
-          display: none;
-        }
-      `}</style>
+        </ul>
+      </section>
     </main>
   )
 }

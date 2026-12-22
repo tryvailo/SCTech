@@ -1,6 +1,7 @@
 import { getInsight, insights } from "@/lib/insights"
-import { getInsightTopic, insightTopics } from "@/lib/insight-topics"
+import { getInsightTopic, getPrimaryTopicForInsight, insightTopics } from "@/lib/insight-topics"
 import { renderOgCard } from "@/lib/og-card"
+import { getTopicColour } from "@/lib/topic-colours"
 
 export const alt = "SmartCore Technologies Insights"
 export const size = {
@@ -35,5 +36,7 @@ export default async function Image({ params }: ImageProps) {
   const { slug } = await params
   const { eyebrow, title } = getImageCopy(slug)
 
-  return renderOgCard({ label: "SmartCore Insights", eyebrow, title })
+  const topicSlug = getInsightTopic(slug)?.slug ?? getPrimaryTopicForInsight(slug)?.slug
+
+  return renderOgCard({ label: "SmartCore Insights", eyebrow, title, colour: getTopicColour(topicSlug) })
 }

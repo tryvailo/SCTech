@@ -14,7 +14,7 @@ export function InlineText({ text }: InlineTextProps) {
           <Link
             key={`${segment.href}-${index}`}
             href={segment.href}
-            className="text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground"
+            className="inline-link"
           >
             {segment.text}
           </Link>

@@ -1,12 +1,19 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import localFont from "next/font/local"
+import { SiteFooter } from "@/components/site/site-footer"
+import { SiteHeader } from "@/components/site/site-header"
 import "./globals.css"
-import HeaderFooterObserver from "@/components/header-footer-observer"
+import "./desk.css"
 import { siteConfig } from "@/lib/seo"
 
-const _geist = Geist({ subsets: ["latin"] })
-const _geistMono = Geist_Mono({ subsets: ["latin"] })
+const archivo = localFont({
+  src: "./fonts/archivo.woff2",
+  variable: "--font-archivo",
+  weight: "100 900",
+  display: "swap",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+})
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
 const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
@@ -76,8 +83,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#0b0b0b",
+  colorScheme: "light",
+  themeColor: "#bdc5af",
 }
 
 const jsonLd = {
@@ -216,16 +223,20 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`font-sans antialiased`}>
+    <html lang="en-GB" className={archivo.variable} data-scroll-behavior="smooth">
+      <body className="font-sans antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
           }}
         />
-        <HeaderFooterObserver />
-        {children}
+        <a className="skip" href="#content">
+          Skip to content
+        </a>
+        <SiteHeader />
+        <div id="content">{children}</div>
+        <SiteFooter />
       </body>
     </html>
   )

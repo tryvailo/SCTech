@@ -1,9 +1,14 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import { ArrowLeft, ArrowRight, Search } from "lucide-react"
+import { DeskCanvas } from "@/components/desk/desk-canvas"
+import { GuideList } from "@/components/insights/guide-list"
+import { TopicTrays } from "@/components/insights/topic-trays"
+import { ClosingCall } from "@/components/site/closing-call"
+import { JsonLd } from "@/components/site/json-ld"
 import { insights } from "@/lib/insights"
 import { getTopicInsights, insightTopics } from "@/lib/insight-topics"
 import { siteConfig } from "@/lib/seo"
+import { getTopicColour } from "@/lib/topic-colours"
 
 const pageDescription =
   "Practical guides on AI transformation, AI adoption, AI enablement, governance and AI workflow automation for UK and US operations teams."
@@ -148,170 +153,77 @@ export default function InsightsPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(collectionJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+    <main className="insights">
+      <JsonLd data={collectionJsonLd} />
+      <DeskCanvas />
 
-      <header className="sticky top-0 z-40 border-b border-foreground/10 bg-background/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8">
-          <Link href="/" className="flex items-center gap-3 text-foreground transition-opacity hover:opacity-80">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-foreground/10">
-              <span className="font-sans text-lg font-bold">S</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-sans text-sm font-semibold leading-none md:text-base">SmartCore</span>
-              <span className="font-sans text-[10px] leading-none text-foreground/60 md:text-xs">Insights</span>
-            </div>
-          </Link>
+      <section className="page-head">
+        <h1>Find the right path from AI interest to business value.</h1>
+        <p className="lead">
+          Start with the decision you need to make. Improve one measurable workflow, choose who should build it, or set the
+          direction for AI. Each path leads to a focused set of practical guides.
+        </p>
+      </section>
 
-          <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="hidden items-center gap-2 rounded-full border border-foreground/10 px-4 py-2 text-sm text-foreground/80 transition-colors hover:border-foreground/30 hover:text-foreground sm:inline-flex"
-            >
-              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-              Home
-            </Link>
-            <Link
-              href="/#contact"
-              className="whitespace-nowrap rounded-full bg-foreground px-3 py-2 text-xs font-medium text-background transition-transform hover:scale-[1.02] sm:px-4 sm:text-sm"
-            >
-              Assess One Workflow
-            </Link>
-          </div>
+      <section className="cabinet" aria-labelledby="areas-title">
+        <div className="head">
+          <h2 id="areas-title">Browse by area of work</h2>
+          <p>{insights.length} guides in {insightTopics.length} areas.</p>
         </div>
-      </header>
+        <TopicTrays
+          topics={insightTopics.map((topic) => ({
+            slug: topic.slug,
+            title: topic.groupTitle,
+            text: topic.groupDescription,
+            count: topic.articleSlugs.length,
+            colour: getTopicColour(topic.slug),
+          }))}
+        />
+      </section>
 
-      <section className="border-b border-foreground/10 px-5 py-16 md:px-8 md:py-24">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-          <div>
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-foreground/5 px-3 py-1 text-xs text-foreground/70">
-              <Search className="h-3.5 w-3.5" aria-hidden="true" />
-              Workflow automation and AI leadership
-            </div>
-            <h1 className="max-w-4xl font-sans text-4xl font-light leading-tight tracking-normal md:text-6xl">
-              Find the right path from AI interest to business value.
-            </h1>
-          </div>
-          <div className="max-w-2xl text-base leading-7 text-foreground/72 md:text-lg md:leading-8">
-            <p>
-              Start with the decision you need to make. Improve one measurable workflow, choose who should build it, or set
-              the direction for AI. Each path leads to a focused set of practical guides.
-            </p>
-          </div>
+      <section className="paths" aria-labelledby="paths-title">
+        <h2 id="paths-title">What decision are you making?</h2>
+        <div className="path-grid">
+          {paths.map((path) => (
+            <article key={path.title}>
+              <h3>{path.title}</h3>
+              <p>{path.description}</p>
+              <GuideList guides={path.resources} />
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="px-5 py-10 md:px-8 md:py-14">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-6 flex items-end justify-between gap-4 border-b border-foreground/10 pb-4">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-normal text-foreground/45">Choose your starting point</p>
-              <h2 className="mt-2 text-3xl font-light tracking-normal md:text-4xl">What decision are you making?</h2>
+      <section className="all-guides" aria-labelledby="all-title">
+        <h2 id="all-title">All guides</h2>
+        <div className="guide-groups">
+          {insightTopics.map((topic) => (
+            <div key={topic.slug} className="guide-group" style={{ "--slip": getTopicColour(topic.slug) } as React.CSSProperties}>
+              <h3>
+                <Link href={`/insights/${topic.slug}`}>{topic.groupTitle}</Link>
+              </h3>
+              <GuideList guides={getTopicInsights(topic)} />
             </div>
-            <span className="hidden text-sm text-foreground/45 md:block">Three curated paths</span>
-          </div>
-          <div className="grid gap-4 lg:grid-cols-3">
-            {paths.map((path, pathIndex) => (
-              <article key={path.title} className="border border-foreground/12 bg-foreground/[0.025] p-5 md:p-6">
-                <p className="font-mono text-[11px] uppercase tracking-normal text-foreground/45">
-                  0{pathIndex + 1} / {path.eyebrow}
-                </p>
-                <h3 className="mt-4 text-2xl font-light leading-tight tracking-normal">{path.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-foreground/65">{path.description}</p>
-                <div className="mt-6 border-t border-foreground/10">
-                  {path.resources.map((insight) => (
-                    <Link
-                      key={insight.slug}
-                      href={`/insights/${insight.slug}`}
-                      className="group flex items-start justify-between gap-4 border-b border-foreground/10 py-4 text-sm leading-5 text-foreground/78 transition-colors last:border-b-0 hover:text-foreground"
-                    >
-                      <span>{insight.title}</span>
-                      <ArrowRight
-                        className="mt-0.5 h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </Link>
-                  ))}
-                </div>
-              </article>
-            ))}
-          </div>
+          ))}
         </div>
       </section>
 
-      <section className="border-t border-foreground/10 px-5 py-10 md:px-8 md:py-14">
-        <div className="mx-auto max-w-7xl">
-          <div className="mb-8 flex items-end justify-between gap-4 border-b border-foreground/10 pb-4">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-normal text-foreground/45">All guides</p>
-              <h2 className="mt-2 text-3xl font-light tracking-normal md:text-4xl">Browse by area of work</h2>
+      <section className="outcomes" aria-labelledby="outcomes-title">
+        <h2 id="outcomes-title">What this work can change</h2>
+        <dl>
+          {representativeOutcomes.map((outcome) => (
+            <div key={outcome.label}>
+              <dt>{outcome.label}</dt>
+              <dd>
+                <strong>{outcome.value}</strong>
+                {outcome.detail}
+              </dd>
             </div>
-            <span className="text-xs text-foreground/45">{insights.length} guides</span>
-          </div>
-          <div className="grid gap-x-12 gap-y-12 md:grid-cols-2">
-            {insightTopics.map((topic) => (
-              <div key={topic.slug}>
-                <h3 className="text-2xl font-light leading-tight tracking-normal">
-                  <Link
-                    href={`/insights/${topic.slug}`}
-                    className="group inline-flex items-center gap-2 underline-offset-4 hover:underline"
-                  >
-                    {topic.groupTitle}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-                  </Link>
-                </h3>
-                <p className="mt-2 text-sm leading-6 text-foreground/62">{topic.groupDescription}</p>
-                <ul className="mt-4 border-t border-foreground/10">
-                  {getTopicInsights(topic).map((insight) => (
-                    <li key={insight.slug} className="border-b border-foreground/10">
-                      <Link
-                        href={`/insights/${insight.slug}`}
-                        className="block py-3 text-sm leading-6 text-foreground/78 transition-colors hover:text-foreground"
-                      >
-                        {insight.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
+          ))}
+        </dl>
       </section>
 
-      <section className="border-t border-foreground/10 px-5 py-10 md:px-8 md:py-14">
-        <div className="mx-auto max-w-7xl">
-          <div className="grid gap-4 md:grid-cols-4">
-            {representativeOutcomes.map((outcome) => (
-              <div key={outcome.label} className="border-l border-foreground/15 py-2 pl-4">
-                <strong className="block text-2xl font-light leading-none tracking-normal text-foreground">
-                  {outcome.value}
-                </strong>
-                <p className="mt-2 text-sm leading-5 text-foreground/72">{outcome.label}</p>
-                <p className="mt-2 text-xs leading-5 text-foreground/48">{outcome.detail}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-10 flex flex-col items-start justify-between gap-5 border-t border-foreground/10 pt-8 md:flex-row md:items-center">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-normal text-foreground/45">Have a workflow in mind?</p>
-              <h2 className="mt-2 text-2xl font-light tracking-normal md:text-3xl">Start with the operating problem.</h2>
-            </div>
-            <Link
-              href="/#contact"
-              className="inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-3 text-sm font-medium text-background transition-transform hover:scale-[1.02]"
-            >
-              Assess One Workflow
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ClosingCall title="Have a workflow in mind?" text="Start with the operating problem. We will tell you whether it is worth automating." />
     </main>
   )
 }

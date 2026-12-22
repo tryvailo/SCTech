@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
-import Link from "next/link"
+import { JsonLd } from "@/components/site/json-ld"
+import { PaperSheet } from "@/components/site/paper-sheet"
 import { siteConfig } from "@/lib/seo"
 
 export const metadata: Metadata = {
@@ -105,62 +106,40 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
-      <div className="mx-auto flex w-full max-w-5xl flex-col px-5 py-6 sm:px-8 md:px-12 md:py-10">
-        <header className="mb-12 flex items-center justify-between gap-6">
-          <Link href="/" className="flex items-center gap-3 transition-opacity hover:opacity-80">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-foreground/10 text-lg font-semibold">
-              S
-            </span>
-            <span>
-              <span className="block text-sm font-semibold leading-none">SmartCore</span>
-              <span className="block text-xs text-foreground/60">Technologies Ltd</span>
-            </span>
-          </Link>
-          <Link href="/#contact" className="text-sm text-foreground/70 underline underline-offset-4 hover:text-foreground">
-            Contact
-          </Link>
-        </header>
-
-        <section className="mb-12 max-w-3xl">
-          <p className="mb-3 font-mono text-xs uppercase text-foreground/50">Privacy Notice</p>
-          <h1 className="mb-5 text-4xl font-light leading-tight tracking-tight md:text-6xl">How we handle enquiry data</h1>
-          <p className="text-base leading-7 text-foreground/75 md:text-lg">
+    <main className="paper-page">
+      <JsonLd data={jsonLd} />
+      <PaperSheet colour="#93c5ea">
+        <header className="sheet-head">
+          <h1>How we handle enquiry data</h1>
+          <p className="lead">
             This notice explains how SmartCore Technologies handles personal data submitted through this website, email
             enquiries, and workflow assessment conversations.
           </p>
-        </section>
-
-        <div className="grid gap-10 md:grid-cols-[220px_1fr]">
-          <aside className="hidden text-sm text-foreground/50 md:block">
-            <p>{siteConfig.name}</p>
-            <p>{siteConfig.address.streetAddress}</p>
-            <p>
-              {siteConfig.address.addressLocality}, {siteConfig.address.addressRegion} {siteConfig.address.postalCode}
-            </p>
-            <p className="mt-4">{siteConfig.email}</p>
-          </aside>
-
-          <div className="space-y-9">
+        </header>
+        <div className="sheet-body">
+          <div className="prose">
             {sections.map((section) => (
               <section key={section.title}>
-                <h2 className="mb-3 text-xl font-medium tracking-tight">{section.title}</h2>
-                <div className="space-y-3 text-sm leading-7 text-foreground/75 md:text-base">
-                  {section.body.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
+                <h2>{section.title}</h2>
+                {section.body.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
               </section>
             ))}
           </div>
+          <aside className="sheet-side">
+            <h2>Who is responsible</h2>
+            <p>
+              {siteConfig.name}
+              <br />
+              {siteConfig.address.streetAddress}
+              <br />
+              {siteConfig.address.addressLocality}, {siteConfig.address.addressRegion} {siteConfig.address.postalCode}
+            </p>
+            <p>{siteConfig.email}</p>
+          </aside>
         </div>
-      </div>
+      </PaperSheet>
     </main>
   )
 }
