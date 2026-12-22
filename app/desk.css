@@ -51,7 +51,7 @@ main > section { position: relative; z-index: 1; padding-inline: var(--gut); }
 /* Header and footer */
 .site-header { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 28px; padding: 14px var(--gut); background: var(--desk); }
 .brand { font-weight: 760; font-stretch: 115%; letter-spacing: -0.03em; font-size: 1.25rem; line-height: 1.2; }
-.site-header .brand { margin-right: auto; }
+.site-header .brand { margin-right: auto; display: flex; align-items: center; gap: 10px; }
 .nav-wide { display: flex; gap: 26px; font-size: 0.98rem; font-weight: 520; }
 .nav-wide a { padding: 6px 0; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat; transition: background-size 0.3s var(--ease); }
 .nav-wide a:hover, .nav-wide a[aria-current] { background-size: 100% 2px; }
@@ -352,6 +352,12 @@ main > section { position: relative; z-index: 1; padding-inline: var(--gut); }
   .sheet { width: calc(100% - 20px); }
   .copy-front { translate: 4px 4px; rotate: 0.7deg; }
   .copy-back { translate: -4px 6px; rotate: -0.8deg; }
+}
+@media (max-width: 374px) {
+  .site-header { gap: 8px; }
+  .site-header .brand { gap: 7px; font-size: 1.05rem; }
+  .site-header .brand svg { width: 28px; height: 28px; }
+  .site-header .btn-small, .nav-small summary { padding: 8px; font-size: 0.88rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

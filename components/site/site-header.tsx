@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useEffect, useRef } from "react"
+import { BrandMark } from "@/components/site/brand-mark"
 
 const links = [
   { href: "/ai-workflow-automation", label: "Automation" },
@@ -34,6 +35,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <Link href="/" className="brand">
+        <BrandMark size={34} />
         SmartCore
       </Link>
       <nav className="nav-wide" aria-label="Main">
