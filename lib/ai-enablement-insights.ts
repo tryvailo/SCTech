@@ -76,7 +76,7 @@ const sources = {
 }
 
 const reviewer: InsightReviewer = {
-  name: "Alex Tryvailo, PhD",
+  name: "SmartCore Technologies editorial review",
   affiliation: "SmartCore Technologies",
 }
 
@@ -97,7 +97,7 @@ export const aiEnablementInsights: Insight[] = [
     searchIntent: "Informational",
     reviewer,
     editorialNote:
-      "Written by Alex Tryvailo, PhD, for SmartCore Technologies from the AI enablement operating model used in SmartCore engagements.",
+      "Written by SmartCore Technologies from the AI enablement operating model used in SmartCore engagements.",
     keywords: [
       "AI enablement",
       "AI enablement strategy",
@@ -257,7 +257,7 @@ export const aiEnablementInsights: Insight[] = [
     searchIntent: "Commercial Investigation",
     reviewer,
     editorialNote:
-      "Written by Alex Tryvailo, PhD, for SmartCore Technologies as a readiness scorecard for leadership and operations teams.",
+      "Written by SmartCore Technologies as a readiness scorecard for leadership and operations teams.",
     keywords: [
       "AI readiness assessment",
       "AI maturity assessment",
@@ -417,7 +417,7 @@ export const aiEnablementInsights: Insight[] = [
     searchIntent: "Implementation",
     reviewer,
     editorialNote:
-      "Written by Alex Tryvailo, PhD, for SmartCore Technologies as a practical governance guide aligned with the NIST AI RMF and UK ICO guidance.",
+      "Written by SmartCore Technologies as a practical governance guide aligned with the NIST AI RMF and UK ICO guidance.",
     keywords: [
       "AI governance framework",
       "responsible AI framework",
@@ -624,7 +624,7 @@ export const aiEnablementInsights: Insight[] = [
     searchIntent: "Commercial Investigation",
     reviewer,
     editorialNote:
-      "Written by Alex Tryvailo, PhD, for SmartCore Technologies, which offers fractional and interim AI leadership.",
+      "Written by SmartCore Technologies, which offers fractional and interim AI leadership.",
     keywords: [
       "fractional AI officer",
       "interim head of AI",
@@ -761,7 +761,7 @@ export const aiEnablementInsights: Insight[] = [
     searchIntent: "Commercial Investigation",
     reviewer,
     editorialNote:
-      "Written by Alex Tryvailo, PhD, for SmartCore Technologies as a guide for support and CX leaders. No client data is used.",
+      "Written by SmartCore Technologies as a guide for support and CX leaders. No client data is used.",
     keywords: [
       "customer service automation",
       "automated customer service",

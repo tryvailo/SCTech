@@ -16,6 +16,7 @@ export const metadata: Metadata = {
       "How SmartCore Technologies handles website enquiries, contact form data, and operational workflow assessment requests.",
     url: "/privacy",
     type: "website",
+    images: ["/opengraph-image"],
   },
 }
 

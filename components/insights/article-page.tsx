@@ -1,6 +1,8 @@
 import Link from "next/link"
 import { InlineText } from "@/components/inline-text"
+import { ArticleTable } from "@/components/insights/article-table"
 import { GuideList } from "@/components/insights/guide-list"
+import { HeadingText } from "@/components/insights/heading-text"
 import { ClosingCall } from "@/components/site/closing-call"
 import { FaqList } from "@/components/site/faq-list"
 import { JsonLd } from "@/components/site/json-ld"
@@ -10,9 +12,10 @@ import { buildArticleJsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd, buildWebPage
 import { getPrimaryTopicForInsight } from "@/lib/insight-topics"
 import { getInsightUrl, getRelatedInsights, type Insight, type InsightSection } from "@/lib/insights"
 import { siteConfig } from "@/lib/seo"
-import { getTopicColour } from "@/lib/topic-colours"
+import { getSheetColour } from "@/lib/topic-colours"
 
-const author = siteConfig.experts.alexTryvailo
+/** Titles above this length are set smaller so they do not push the summary off the first screen. */
+const LONG_TITLE = 70
 
 const toAnchor = (heading: string): string =>
   heading
@@ -36,20 +39,18 @@ export function ArticlePage({ insight }: ArticlePageProps) {
       <JsonLd data={buildFaqJsonLd(insight, url)} />
       <JsonLd data={buildBreadcrumbJsonLd(insight, url)} />
 
-      <PaperSheet colour={getTopicColour(topic?.slug)}>
+      <PaperSheet colour={getSheetColour(topic?.slug)}>
         <article>
           <header className="sheet-head">
             <nav className="crumbs" aria-label="Breadcrumb">
               <Link href="/insights">Insights</Link>
               {topic && <Link href={`/insights/${topic.slug}`}>{topic.groupTitle}</Link>}
             </nav>
-            <h1>{insight.title}</h1>
+            <h1 className={insight.title.length > LONG_TITLE ? "long" : undefined}>
+              <HeadingText text={insight.title} />
+            </h1>
             <p className="byline">
-              By{" "}
-              <Link href="/about/alex-tryvailo" rel="author">
-                {author.name}
-              </Link>
-              , {insight.readingTime}
+              By {siteConfig.shortName}, {insight.readingTime}
             </p>
             <p className="stamp stamp-head">
               {insight.reviewer ? "Reviewed" : "Updated"} {formatDate(insight.updatedAt)}
@@ -58,6 +59,13 @@ export function ArticlePage({ insight }: ArticlePageProps) {
           </header>
 
           {insight.answerBox && <AnswerSlip box={insight.answerBox} />}
+
+          <details className="contents-small">
+            <summary>On this page</summary>
+            <nav aria-label="On this page">
+              <ContentsList sections={insight.sections} />
+            </nav>
+          </details>
 
           <div className="sheet-body">
             <div className="prose">
@@ -97,34 +105,18 @@ export function ArticlePage({ insight }: ArticlePageProps) {
                 </ul>
               </section>
 
-              <section className="author">
-                <h2>About the author</h2>
-                <p>
-                  <Link href="/about/alex-tryvailo" rel="author">
-                    {author.name}
-                  </Link>
-                  , {author.role} at {siteConfig.shortName}. {author.bio}{" "}
-                  <a href={author.linkedin} target="_blank" rel="author me noreferrer">
-                    LinkedIn
-                  </a>
-                </p>
-                {insight.editorialNote && <p className="small">{insight.editorialNote}</p>}
-              </section>
+              {insight.editorialNote && (
+                <section>
+                  <h2>About this guide</h2>
+                  <p>{insight.editorialNote}</p>
+                </section>
+              )}
             </div>
 
             <aside className="sheet-side contents">
               <nav aria-label="On this page">
                 <h2>On this page</h2>
-                <ol>
-                  {insight.sections.map((section) => (
-                    <li key={section.heading}>
-                      <a href={`#${toAnchor(section.heading)}`}>{section.heading}</a>
-                    </li>
-                  ))}
-                  <li>
-                    <a href="#common-questions">Common questions</a>
-                  </li>
-                </ol>
+                <ContentsList sections={insight.sections} />
               </nav>
             </aside>
           </div>
@@ -139,6 +131,21 @@ export function ArticlePage({ insight }: ArticlePageProps) {
       )}
       <ClosingCall title="Have a workflow like this?" text="Tell us how it runs today. We will say whether it is worth automating." />
     </main>
+  )
+}
+
+function ContentsList({ sections }: { sections: readonly InsightSection[] }) {
+  return (
+    <ol>
+      {sections.map((section) => (
+        <li key={section.heading}>
+          <a href={`#${toAnchor(section.heading)}`}>{section.heading}</a>
+        </li>
+      ))}
+      <li>
+        <a href="#common-questions">Common questions</a>
+      </li>
+    </ol>
   )
 }
 
@@ -163,7 +170,9 @@ function AnswerSlip({ box }: { box: NonNullable<Insight["answerBox"]> }) {
 function ArticleSection({ section }: { section: InsightSection }) {
   return (
     <section id={toAnchor(section.heading)}>
-      <h2>{section.heading}</h2>
+      <h2>
+        <HeadingText text={section.heading} />
+      </h2>
       {section.paragraphs.map((paragraph) => (
         <p key={paragraph}>
           <InlineText text={paragraph} />
@@ -178,30 +187,7 @@ function ArticleSection({ section }: { section: InsightSection }) {
           ))}
         </ul>
       )}
-      {section.table && (
-        <div className="table-wrap" tabIndex={0} role="region" aria-label={`Table: ${section.heading}`}>
-          <table>
-            <thead>
-              <tr>
-                {section.table.columns.map((column, index) => (
-                  <th key={`${column}-${index}`} scope="col">
-                    {column}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {section.table.rows.map((row) => (
-                <tr key={row.join("|")}>
-                  {row.map((cell, index) => (
-                    <td key={`${index}-${cell}`}>{cell}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      {section.table && <ArticleTable heading={section.heading} table={section.table} />}
     </section>
   )
 }

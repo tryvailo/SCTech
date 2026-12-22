@@ -52,7 +52,7 @@ const sources = {
 }
 
 const reviewer: InsightReviewer = {
-  name: "Alex Tryvailo, PhD",
+  name: "SmartCore Technologies editorial review",
   affiliation: "SmartCore Technologies",
 }
 
@@ -73,7 +73,7 @@ export const aiOperationsInsights: Insight[] = [
     searchIntent: "Commercial Investigation",
     reviewer,
     editorialNote:
-      "Written by Alex Tryvailo, PhD, for SmartCore Technologies, which builds AI workflows for operations teams. Examples are illustrative and do not describe client work.",
+      "Written by SmartCore Technologies, which builds AI workflows for operations teams. Examples are illustrative and do not describe client work.",
     keywords: [
       "AI in ecommerce",
       "AI for ecommerce",
@@ -280,7 +280,7 @@ export const aiOperationsInsights: Insight[] = [
     searchIntent: "Informational",
     reviewer,
     editorialNote:
-      "Written by Alex Tryvailo, PhD, for SmartCore Technologies as a practical guide for operations teams. Examples are illustrative. It is not legal advice.",
+      "Written by SmartCore Technologies as a practical guide for operations teams. Examples are illustrative. It is not legal advice.",
     keywords: [
       "human in the loop AI",
       "human in the loop",

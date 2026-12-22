@@ -8,7 +8,6 @@ function toIsoDate(value: string): string {
 
 export function buildArticleJsonLd(insight: Insight, articleUrl: string) {
   const articleBody = getArticlePlainText(insight)
-  const author = siteConfig.experts.alexTryvailo
 
   return {
     "@context": "https://schema.org",
@@ -31,17 +30,10 @@ export function buildArticleJsonLd(insight: Insight, articleUrl: string) {
       "@id": `${articleUrl}#webpage`,
     },
     author: {
-      "@type": "Person",
-      "@id": `${author.url}#person`,
-      name: author.name,
-      jobTitle: author.role,
-      description: author.bio,
-      url: author.url,
-      sameAs: author.sameAs,
-      knowsAbout: author.expertise,
-      affiliation: {
-        "@id": `${siteConfig.url}/#organization`,
-      },
+      "@type": "Organization",
+      "@id": `${siteConfig.url}/#organization`,
+      name: siteConfig.name,
+      url: siteConfig.url,
     },
     publisher: {
       "@id": `${siteConfig.url}/#organization`,
@@ -77,7 +69,7 @@ export function buildWebPageJsonLd(insight: Insight, articleUrl: string) {
     ...(insight.reviewer
       ? {
           reviewedBy: {
-            "@id": `${siteConfig.experts.alexTryvailo.url}#person`,
+            "@id": `${siteConfig.url}/#organization`,
           },
           lastReviewed: insight.updatedAt,
         }

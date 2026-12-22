@@ -36,7 +36,7 @@ const sources = {
 }
 
 const reviewer: InsightReviewer = {
-  name: "Alex Tryvailo, PhD",
+  name: "SmartCore Technologies editorial review",
   affiliation: "SmartCore Technologies",
 }
 
@@ -82,7 +82,7 @@ export const aiTransformationInsights: Insight[] = [
     },
     reviewer,
     editorialNote:
-      "Written by Alex Tryvailo, PhD, from the operating model SmartCore uses for AI enablement and workflow automation engagements. No client data is used.",
+      "Written by SmartCore Technologies from the operating model SmartCore uses for AI enablement and workflow automation engagements. No client data is used.",
     takeaways: [
       "AI transformation changes workflows, ownership and decisions. Licences and training are inputs.",
       "Run two tracks together: governed automation for the biggest constraints, and team enablement for everyday friction.",
@@ -319,7 +319,7 @@ export const aiTransformationInsights: Insight[] = [
     },
     reviewer,
     editorialNote:
-      "Written by Alex Tryvailo, PhD, from the adoption method SmartCore uses in AI enablement work: capability tiers, a team enablement loop and outcome-based measurement.",
+      "Written by SmartCore Technologies from the adoption method SmartCore uses in AI enablement work: capability tiers, a team enablement loop and outcome-based measurement.",
     takeaways: [
       "Adoption is a change in how work gets done, not the number of people trained.",
       "Different roles need different depth: not everyone needs to build workflows, but everyone needs safe-use basics.",
@@ -502,7 +502,7 @@ export const aiTransformationInsights: Insight[] = [
     },
     reviewer,
     editorialNote:
-      "Adapted by Alex Tryvailo, PhD, from his 2026 article series 'TRIZ for Better Thinking' and from the scoring SmartCore uses in workflow audits and AI Opportunity Sprints.",
+      "Based on the 2026 article series 'TRIZ for Better Thinking' and on the scoring SmartCore uses in workflow audits and AI Opportunity Sprints.",
     takeaways: [
       "Open-ended 'what could we do with AI?' sessions produce long, weak lists. Sharper questions produce better candidates.",
       "No use case should be funded without a named owner who will run it after launch.",

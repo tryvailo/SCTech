@@ -20,7 +20,7 @@ const sources = {
 }
 
 const reviewer: InsightReviewer = {
-  name: "Alex Tryvailo, PhD",
+  name: "SmartCore Technologies editorial review",
   affiliation: "SmartCore Technologies",
 }
 
@@ -66,7 +66,7 @@ export const aiLeadershipInsights: Insight[] = [
     },
     reviewer,
     editorialNote:
-      "Written by Alex Tryvailo, PhD, from the fractional Chief AI Officer method SmartCore uses in AI leadership engagements: 13 steps, four parallel tracks and a scope sized to the company. No client data is used.",
+      "Written by SmartCore Technologies from the fractional Chief AI Officer method SmartCore uses in AI leadership engagements: 13 steps, four parallel tracks and a scope sized to the company. No client data is used.",
     takeaways: [
       "A Chief AI Officer owns AI outcomes across the business. A part-time version works when the mandate and decision rights are written down before day one.",
       "Quick wins by week six to eight buy the trust and time that serious pilots need.",

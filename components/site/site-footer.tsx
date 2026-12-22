@@ -3,7 +3,7 @@ import { insightTopics } from "@/lib/insight-topics"
 import { siteConfig } from "@/lib/seo"
 
 export function SiteFooter() {
-  const { address, experts } = siteConfig
+  const { address } = siteConfig
 
   return (
     <footer className="site-footer">
@@ -28,7 +28,6 @@ export function SiteFooter() {
         </nav>
         <nav aria-label="Company">
           <h2>Company</h2>
-          <Link href="/about/alex-tryvailo">{experts.alexTryvailo.name}</Link>
           <Link href="/insights">All insights</Link>
           <Link href="/privacy">Privacy notice</Link>
         </nav>

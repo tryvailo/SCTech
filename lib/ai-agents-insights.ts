@@ -40,7 +40,7 @@ const sources = {
 }
 
 const reviewer: InsightReviewer = {
-  name: "Alex Tryvailo, PhD",
+  name: "SmartCore Technologies editorial review",
   affiliation: "SmartCore Technologies",
 }
 
@@ -61,7 +61,7 @@ export const aiAgentsInsights: Insight[] = [
     searchIntent: "Commercial Investigation",
     reviewer,
     editorialNote:
-      "Written by Alex Tryvailo, PhD, for SmartCore Technologies, which builds AI workflows for operations teams. Examples are illustrative and do not describe client work.",
+      "Written by SmartCore Technologies, which builds AI workflows for operations teams. Examples are illustrative and do not describe client work.",
     keywords: [
       "AI agents for business",
       "AI agents vs workflows",
@@ -261,7 +261,7 @@ export const aiAgentsInsights: Insight[] = [
     searchIntent: "Informational",
     reviewer,
     editorialNote:
-      "Written by Alex Tryvailo, PhD, for SmartCore Technologies as a practical guide for operations and technology leaders. It is not legal advice.",
+      "Written by SmartCore Technologies as a practical guide for operations and technology leaders. It is not legal advice.",
     keywords: [
       "shadow AI",
       "what is shadow AI",

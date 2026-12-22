@@ -52,7 +52,7 @@ export const insightTopics: InsightTopic[] = [
     ],
     updatedAt: "2026-12-17",
     category: "Topic Hub",
-    primaryCta: "Assess One Support Workflow",
+    primaryCta: "Assess one support workflow",
     intro: [
       "Support teams handle the same questions every day, and the answers hold clues about what to fix. [Customer service automation](/insights/customer-service-automation-with-ai) takes on sorting, routing and drafting. [Voice of customer analysis](/insights/review-intelligence-automation) turns the same conversations into a list of problems worth solving.",
       "Start with work that helps agents, such as labelling tickets and drafting replies. Leave automatic answers to customers until you have measured the quality.",
@@ -109,7 +109,7 @@ export const insightTopics: InsightTopic[] = [
     targetQuery: "document processing automation",
     updatedAt: "2026-12-17",
     category: "Topic Hub",
-    primaryCta: "Assess One Document Workflow",
+    primaryCta: "Assess one document workflow",
     intro: [
       "Document automation becomes useful when extraction, validation, exceptions, and downstream export are designed as one workflow.",
       "This hub helps teams move from generic OCR or document AI demos to reviewable document-processing systems that preserve source evidence.",
@@ -165,7 +165,7 @@ export const insightTopics: InsightTopic[] = [
     targetQuery: "product data automation",
     updatedAt: "2026-12-17",
     category: "Topic Hub",
-    primaryCta: "Assess One Product Data Workflow",
+    primaryCta: "Assess one product data workflow",
     intro: [
       "Product data enrichment is not just filling missing fields. It is an operating loop for source priority, accepted values, validation, review, and import control.",
       "Use this hub to connect product attributes, image QA, catalogue compliance, ecommerce search quality, and PIM operations into a controlled workflow.",
@@ -222,7 +222,7 @@ export const insightTopics: InsightTopic[] = [
     targetQuery: "market intelligence automation",
     updatedAt: "2026-12-17",
     category: "Topic Hub",
-    primaryCta: "Assess One Monitoring Workflow",
+    primaryCta: "Assess one monitoring workflow",
     intro: [
       "Reports and market updates usually need the same work: collect from several places, check, summarise and send to the right person. [Reporting automation](/insights/reporting-coordination-automation) handles internal updates, and [competitive intelligence](/insights/market-competitor-monitoring-automation) does the same for the market.",
       "Market intelligence automation is useful when source monitoring, classification, confidence, anomaly review, and decision briefs are designed together.",
@@ -279,7 +279,7 @@ export const insightTopics: InsightTopic[] = [
     targetQuery: "AI workflow automation guides",
     updatedAt: "2026-12-17",
     category: "Topic Hub",
-    primaryCta: "Assess One Workflow",
+    primaryCta: "Assess one workflow",
     intro: [
       "[AI workflow automation](/insights/what-is-ai-workflow-automation) is strongest when a team starts with one recurring operational loop, such as support triage, document intake, product data or a weekly report, and measures it against a baseline.",
       "To see how SmartCore delivers this work, read about our [AI workflow automation services](/ai-workflow-automation). Use this hub to compare AI automation services, workflow automation tools, consultants, custom workflows, review controls, and first-pilot criteria before choosing a build path.",
@@ -370,7 +370,7 @@ export const insightTopics: InsightTopic[] = [
     ],
     updatedAt: "2026-12-17",
     category: "Topic Hub",
-    primaryCta: "Discuss an Enablement Programme",
+    primaryCta: "Discuss an enablement programme",
     intro: [
       "[AI enablement](/insights/what-is-ai-enablement) is the operating capability that turns AI interest into repeatable business outcomes. [AI transformation](/insights/ai-transformation-roadmap) is what happens when that capability changes how work is actually done, one workflow at a time.",
       "Use this hub to plan a 12-month roadmap, place teams on an adoption maturity model, choose and pressure-test use cases, set practical guardrails and decide who should own AI after the first programme.",

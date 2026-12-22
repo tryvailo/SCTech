@@ -30,7 +30,7 @@ export function GET() {
   <guid isPermaLink="true">${url}</guid>
   <description>${escapeXml(insight.seoDescription)}</description>
   <category>${escapeXml(insight.category)}</category>
-  <dc:creator>${escapeXml(siteConfig.experts.alexTryvailo.name)}</dc:creator>
+  <dc:creator>${escapeXml(siteConfig.shortName)}</dc:creator>
   <pubDate>${new Date(`${insight.publishedAt}T00:00:00Z`).toUTCString()}</pubDate>
 </item>`
     })

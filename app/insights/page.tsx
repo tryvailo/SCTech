@@ -46,6 +46,7 @@ export const metadata: Metadata = {
     description: pageDescription,
     siteName: siteConfig.name,
     locale: "en_GB",
+    images: ["/opengraph-image"],
   },
   twitter: {
     card: "summary_large_image",
@@ -76,6 +77,13 @@ const representativeOutcomes = [
     label: "lower image-production overhead",
     detail: "per-item visual workflow optimisation without exposing commercial terms",
   },
+]
+
+const editorialStandards = [
+  "Guides describe methods SmartCore uses in its own work. They do not name clients or publish confidential data.",
+  "Facts and statistics link to their original source. Where a study has a small sample, the guide says so.",
+  "No vendor pays for placement. Tools are named because they are used in practice.",
+  "Each guide shows when it was last reviewed, and is revisited when tools, regulation or practice change.",
 ]
 
 const readerPaths = [
@@ -221,6 +229,15 @@ export default function InsightsPage() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section className="signs standards" aria-labelledby="standards-title">
+        <h2 id="standards-title">How these guides are written</h2>
+        <ul className="ticks">
+          {editorialStandards.map((standard) => (
+            <li key={standard}>{standard}</li>
+          ))}
+        </ul>
       </section>
 
       <ClosingCall title="Have a workflow in mind?" text="Start with the operating problem. We will tell you whether it is worth automating." />

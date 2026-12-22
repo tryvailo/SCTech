@@ -7,7 +7,7 @@ import { PaperSheet } from "@/components/site/paper-sheet"
 import { formatDate } from "@/lib/format-date"
 import { buildTopicBreadcrumbJsonLd, buildTopicJsonLd } from "@/lib/insight-json-ld"
 import { getInsightTopicUrl, getSupportingInsights, getTopicInsights, type InsightTopic } from "@/lib/insight-topics"
-import { getTopicColour } from "@/lib/topic-colours"
+import { getSheetColour } from "@/lib/topic-colours"
 
 interface TopicPageProps {
   topic: InsightTopic
@@ -23,7 +23,7 @@ export function TopicPage({ topic }: TopicPageProps) {
       <JsonLd data={buildTopicJsonLd(topic, url, guides)} />
       <JsonLd data={buildTopicBreadcrumbJsonLd(topic, url)} />
 
-      <PaperSheet colour={getTopicColour(topic.slug)}>
+      <PaperSheet colour={getSheetColour(topic.slug)}>
         <header className="sheet-head">
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link href="/insights">Insights</Link>

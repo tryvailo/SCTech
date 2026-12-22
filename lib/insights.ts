@@ -223,8 +223,8 @@ const sharedSources = {
   },
 }
 
-const alexTryvailoReviewer: InsightReviewer = {
-  name: "Alex Tryvailo, PhD",
+const smartcoreReviewer: InsightReviewer = {
+  name: "SmartCore Technologies editorial review",
   affiliation: "SmartCore Technologies",
 }
 
@@ -276,9 +276,9 @@ export const insights: Insight[] = [
         "Avoid first: rare, subjective, high-risk decisions that cannot be reviewed before use.",
       ],
     },
-    reviewer: alexTryvailoReviewer,
+    reviewer: smartcoreReviewer,
     editorialNote:
-      "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as a workflow-design guide for operations, product, content, and reporting teams.",
+      "Reviewed by SmartCore Technologies as a workflow-design guide for operations, product, content, and reporting teams.",
     takeaways: [
       "Start with workflows that are frequent, measurable, and reviewable before moving into high-risk automation.",
       "A useful AI workflow has inputs, rules, model tasks, review points, outputs, and monitoring, not just a chatbot or prompt library.",
@@ -539,9 +539,9 @@ export const insights: Insight[] = [
     readingTime: "10 min read",
     publishedAt: "2026-07-23",
     updatedAt: "2026-12-17",
-    reviewer: alexTryvailoReviewer,
+    reviewer: smartcoreReviewer,
     editorialNote:
-      "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as an AI workflow automation definition guide for operations teams.",
+      "Reviewed by SmartCore Technologies as an AI workflow automation definition guide for operations teams.",
     targetQuery: "what is AI workflow automation",
     searchIntent: "Informational",
     keywords: [
@@ -743,9 +743,9 @@ export const insights: Insight[] = [
         "A high score supports a pilot; a low score points to cleanup or redesign first.",
       ],
     },
-    reviewer: alexTryvailoReviewer,
+    reviewer: smartcoreReviewer,
     editorialNote:
-      "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as an implementation checklist for workflow diagnostics and AI readiness decisions.",
+      "Reviewed by SmartCore Technologies as an implementation checklist for workflow diagnostics and AI readiness decisions.",
     takeaways: [
       "Assess one workflow at a time; broad AI readiness work is less useful when the operational loop is still undefined.",
       "Strong candidates have repeatable inputs, clear outputs, visible drag, and errors that can be reviewed before they matter.",
@@ -994,9 +994,9 @@ export const insights: Insight[] = [
         "Best tool fit: known task, clean source, simple owner, and built-in approval path.",
       ],
     },
-    reviewer: alexTryvailoReviewer,
+    reviewer: smartcoreReviewer,
     editorialNote:
-      "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as a commercial guide for operations teams comparing consulting, tools, and controlled workflow builds.",
+      "Reviewed by SmartCore Technologies as a commercial guide for operations teams comparing consulting, tools, and controlled workflow builds.",
     takeaways: [
       "Use a tool when the workflow is standard, low-risk, and already fits the tool's data model.",
       "Use a consultant when the workflow is valuable but unclear, cross-functional, sensitive, or difficult to scope internally.",
@@ -1237,9 +1237,9 @@ export const insights: Insight[] = [
         "Avoid first: broad autonomous workflows where no one owns corrections, monitoring, or approval.",
       ],
     },
-    reviewer: alexTryvailoReviewer,
+    reviewer: smartcoreReviewer,
     editorialNote:
-      "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as a tool-selection guide for operations teams evaluating AI workflow automation stacks.",
+      "Reviewed by SmartCore Technologies as a tool-selection guide for operations teams evaluating AI workflow automation stacks.",
     takeaways: [
       "Start by mapping one workflow before comparing workflow automation tools or AI automation tools.",
       "Tool categories matter: integration automation, AI agents, RPA, document processing, and workflow orchestration solve different parts of the operating loop.",
@@ -1508,9 +1508,9 @@ export const insights: Insight[] = [
         "Best consultant fit: unclear first workflow, messy inputs, sensitive output, or tool-vs-custom decision.",
       ],
     },
-    reviewer: alexTryvailoReviewer,
+    reviewer: smartcoreReviewer,
     editorialNote:
-      "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as a commercial decision guide for teams comparing AI automation agencies, consultants, and internal delivery.",
+      "Reviewed by SmartCore Technologies as a commercial decision guide for teams comparing AI automation agencies, consultants, and internal delivery.",
     takeaways: [
       "Do not choose a delivery partner before deciding what kind of workflow problem you have.",
       "AI automation agencies are strongest when scope, systems, output, and approval criteria are already defined.",
@@ -1717,9 +1717,9 @@ export const insights: Insight[] = [
         "Avoid first: invoices with unclear ownership, missing source records, or no review path for mismatches.",
       ],
     },
-    reviewer: alexTryvailoReviewer,
+    reviewer: smartcoreReviewer,
     editorialNote:
-      "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as an invoice workflow guide for finance and operations teams evaluating controlled automation.",
+      "Reviewed by SmartCore Technologies as an invoice workflow guide for finance and operations teams evaluating controlled automation.",
     outcome: {
       value: "5",
       label: "control points before production",
@@ -2002,9 +2002,9 @@ export const insights: Insight[] = [
         "Avoid first: vague AI transformation work with no named workflow, owner, or measurable output.",
       ],
     },
-    reviewer: alexTryvailoReviewer,
+    reviewer: smartcoreReviewer,
     editorialNote:
-      "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as a buying guide for US and UK operations teams evaluating AI automation consulting support.",
+      "Reviewed by SmartCore Technologies as a buying guide for US and UK operations teams evaluating AI automation consulting support.",
     takeaways: [
       "An AI automation consultant is most useful before the team commits to a tool, internal build, or custom workflow.",
       "The first deliverable should be a workflow assessment, not a generic AI strategy deck.",
@@ -2217,9 +2217,9 @@ export const insights: Insight[] = [
         "Production requirement: confidence, source evidence, validation rules, and an exception queue.",
       ],
     },
-    reviewer: alexTryvailoReviewer,
+    reviewer: smartcoreReviewer,
     editorialNote:
-      "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as a workflow guide for document extraction, validation, and reviewable operations.",
+      "Reviewed by SmartCore Technologies as a workflow guide for document extraction, validation, and reviewable operations.",
     takeaways: [
       "The workflow should classify the document, extract fields, validate the result, and route exceptions instead of only running OCR.",
       "Good first candidates have repeated document types, clear target fields, known downstream systems, and reviewers who can verify errors.",
@@ -2426,9 +2426,9 @@ export const insights: Insight[] = [
     readingTime: "9 min read",
     publishedAt: "2026-07-23",
     updatedAt: "2026-12-17",
-    reviewer: alexTryvailoReviewer,
+    reviewer: smartcoreReviewer,
     editorialNote:
-      "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as an automation example for catalogue image QA and compliance workflows.",
+      "Reviewed by SmartCore Technologies as an automation example for catalogue image QA and compliance workflows.",
     targetQuery: "AI image QA automation",
     searchIntent: "Commercial Investigation",
     keywords: [
@@ -2620,9 +2620,9 @@ export const insights: Insight[] = [
         "Production requirement: source evidence, allowed values, exception reasons, and approval history.",
       ],
     },
-    reviewer: alexTryvailoReviewer,
+    reviewer: smartcoreReviewer,
     editorialNote:
-      "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as an ecommerce operations guide for PIM data quality, enrichment, and reviewable catalogue updates.",
+      "Reviewed by SmartCore Technologies as an ecommerce operations guide for PIM data quality, enrichment, and reviewable catalogue updates.",
     takeaways: [
       "Start with one catalogue segment or attribute family so source rules, accepted values, and reviewer decisions are easy to validate.",
       "AI product data cleanup should create evidence-linked suggestions and exception queues, not silent PIM rewrites.",
@@ -2894,9 +2894,9 @@ export const insights: Insight[] = [
     readingTime: "10 min read",
     publishedAt: "2026-07-23",
     updatedAt: "2026-12-17",
-    reviewer: alexTryvailoReviewer,
+    reviewer: smartcoreReviewer,
     editorialNote:
-      "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as a production LLM case study for review monitoring, market signals, and workflow evaluation.",
+      "Reviewed by SmartCore Technologies as a production LLM case study for review monitoring, market signals, and workflow evaluation.",
     targetQuery: "voice of customer analysis",
     searchIntent: "Commercial Investigation",
     keywords: [
@@ -3075,9 +3075,9 @@ export const insights: Insight[] = [
     readingTime: "9 min read",
     publishedAt: "2026-07-23",
     updatedAt: "2026-12-17",
-    reviewer: alexTryvailoReviewer,
+    reviewer: smartcoreReviewer,
     editorialNote:
-      "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as an implementation guide for source-grounded content verification workflows.",
+      "Reviewed by SmartCore Technologies as an implementation guide for source-grounded content verification workflows.",
     targetQuery: "AI fact-checking workflow",
     searchIntent: "Implementation",
     keywords: [
@@ -3231,9 +3231,9 @@ export const insights: Insight[] = [
     readingTime: "11 min read",
     publishedAt: "2026-07-23",
     updatedAt: "2026-11-28",
-    reviewer: alexTryvailoReviewer,
+    reviewer: smartcoreReviewer,
     editorialNote:
-      "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as an automation example for internal reporting and coordination workflows.",
+      "Reviewed by SmartCore Technologies as an automation example for internal reporting and coordination workflows.",
     targetQuery: "reporting automation",
     searchIntent: "Commercial Investigation",
     keywords: [
@@ -3455,9 +3455,9 @@ export const insights: Insight[] = [
         "Production requirement: evidence links, source snapshots, confidence labels, and escalation rules.",
       ],
     },
-    reviewer: alexTryvailoReviewer,
+    reviewer: smartcoreReviewer,
     editorialNote:
-      "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as a market-intelligence workflow guide for public-source monitoring and decision-ready competitor briefs.",
+      "Reviewed by SmartCore Technologies as a market-intelligence workflow guide for public-source monitoring and decision-ready competitor briefs.",
     outcome: {
       value: "74.4%",
       label: "public review signal coverage",
@@ -3841,9 +3841,9 @@ export const insights: Insight[] = [
         "Avoid first: broad AI transformation work with no named workflow, owner, or acceptance criteria.",
       ],
     },
-    reviewer: alexTryvailoReviewer,
+    reviewer: smartcoreReviewer,
     editorialNote:
-      "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as a buyer guide for teams evaluating AI automation services and workflow automation services.",
+      "Reviewed by SmartCore Technologies as a buyer guide for teams evaluating AI automation services and workflow automation services.",
     takeaways: [
       "The strongest AI automation services combine workflow assessment, implementation, review design, and production monitoring.",
       "A service provider should ask for real examples before recommending tools, agents, or custom development.",
@@ -4053,9 +4053,9 @@ export const insights: Insight[] = [
         "Custom fit: multi-source, review-heavy, company-specific workflows that a tool cannot represent cleanly.",
       ],
     },
-    reviewer: alexTryvailoReviewer,
+    reviewer: smartcoreReviewer,
     editorialNote:
-      "Reviewed by Alex Tryvailo, PhD, for SmartCore Technologies as a tool-comparison guide for operations teams choosing between no-code automation, low-code automation, and custom AI workflows.",
+      "Reviewed by SmartCore Technologies as a tool-comparison guide for operations teams choosing between no-code automation, low-code automation, and custom AI workflows.",
     takeaways: [
       "Zapier is often strong for broad SaaS connectivity and fast business-user automation.",
       "Make is useful for visual multi-step scenarios and agent-style workflow orchestration.",
