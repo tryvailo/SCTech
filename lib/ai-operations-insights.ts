@@ -66,7 +66,6 @@ export const aiOperationsInsights: Insight[] = [
     seoDescription:
       "Where AI in e-commerce pays off: support, product data, returns, supplier documents and reviews. How to choose a first project and what to keep manual.",
     category: "Guide",
-    readingTime: "10 min read",
     publishedAt: "2026-12-17",
     updatedAt: "2026-12-17",
     targetQuery: "AI in ecommerce",
@@ -273,9 +272,8 @@ export const aiOperationsInsights: Insight[] = [
     seoDescription:
       "What human in the loop AI means, why approvals turn into rubber stamps, where to put human checks in a workflow, and how to know when to check less.",
     category: "Guide",
-    readingTime: "10 min read",
     publishedAt: "2026-12-17",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-23",
     targetQuery: "human in the loop AI",
     searchIntent: "Informational",
     reviewer,
@@ -378,14 +376,14 @@ export const aiOperationsInsights: Insight[] = [
         heading: "How much reviewer time will you need?",
         paragraphs: [
           "Work this out before you build, because review time can be the largest running cost. If reviewers do not have these hours, reduce the number of cases the system takes. Do not ask people to check faster.",
-          "Here is an illustrative process with 1,000 cases a week and two minutes per review.",
+          "Here is an illustrative process. Checking every case is the starting point, at 100 per cent of the reviewer time.",
         ],
         table: {
-          columns: ["Approach", "Cases reviewed", "Reviewer time per week"],
+          columns: ["Approach", "Share of cases reviewed", "Reviewer time saved"],
           rows: [
-            ["Check everything", "1,000", "About 33 hours"],
-            ["Check the 20 per cent that meet a trigger", "200", "About 7 hours"],
-            ["The same, plus 5 per cent of the rest", "240", "8 hours"],
+            ["Check everything", "100%", "None"],
+            ["Check only cases that meet a trigger", "20%", "80%"],
+            ["The same, plus 5 per cent of the rest", "24%", "76%"],
           ],
         },
       },

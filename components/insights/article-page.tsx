@@ -10,7 +10,7 @@ import { PaperSheet } from "@/components/site/paper-sheet"
 import { formatDate } from "@/lib/format-date"
 import { buildArticleJsonLd, buildBreadcrumbJsonLd, buildFaqJsonLd, buildWebPageJsonLd } from "@/lib/insight-json-ld"
 import { getPrimaryTopicForInsight } from "@/lib/insight-topics"
-import { getInsightUrl, getRelatedInsights, type Insight, type InsightSection } from "@/lib/insights"
+import { getInsightUrl, getReadingTime, getRelatedInsights, type Insight, type InsightSection } from "@/lib/insights"
 import { siteConfig } from "@/lib/seo"
 import { getSheetColour } from "@/lib/topic-colours"
 
@@ -56,7 +56,7 @@ export function ArticlePage({ insight }: ArticlePageProps) {
               <Link href="/about/alex-tryvailo" rel="author">
                 {author.name}
               </Link>
-              , {insight.readingTime}
+              , {getReadingTime(insight)}
             </p>
             <p className="stamp stamp-head">
               {insight.reviewer ? "Reviewed" : "Updated"} {formatDate(insight.updatedAt)}

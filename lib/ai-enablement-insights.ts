@@ -62,15 +62,15 @@ const sources = {
     url: "https://www.itjobswatch.co.uk/contracts/uk/head%20of%20ai.do",
   },
   nberSupport: {
-    title: "NBER: Generative AI at Work",
-    url: "https://www.nber.org/papers/w31161",
+    title: "Quarterly Journal of Economics: Generative AI at Work (2025)",
+    url: "https://doi.org/10.1093/qje/qjae044",
   },
   mckinseyStateAi: {
     title: "McKinsey: The State of AI in 2026, Global Survey",
     url: "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai",
   },
   ukAdoptionResearch: {
-    title: "UK Government: AI Adoption Research 2026",
+    title: "UK Government: AI adoption survey report 2025",
     url: "https://www.gov.uk/government/publications/ai-adoption-research/ai-adoption-research",
   },
 }
@@ -90,9 +90,8 @@ export const aiEnablementInsights: Insight[] = [
     seoDescription:
       "Learn what AI enablement means, how it differs from AI strategy, training, and implementation, and what a practical 12–20 week enablement programme delivers.",
     category: "Operating Model",
-    readingTime: "10 min read",
     publishedAt: "2026-08-19",
-    updatedAt: "2026-08-19",
+    updatedAt: "2026-12-23",
     targetQuery: "AI enablement",
     searchIntent: "Informational",
     reviewer,
@@ -133,7 +132,7 @@ export const aiEnablementInsights: Insight[] = [
         paragraphs: [
           "Most organisations do not lack AI ideas. They lack a reliable way to decide which ideas deserve investment, what evidence is required, who approves risk, who owns the workflow after launch, and how value will be measured.",
           "This creates a familiar pattern: employees use tools informally, several teams run overlapping pilots, security and legal teams intervene late, and leadership sees activity without a credible portfolio of outcomes. AI enablement replaces that pattern with an operating loop. When that loop starts changing how work is done across functions, it becomes an [AI transformation roadmap](/insights/ai-transformation-roadmap).",
-          "The UK Government's 2026 AI adoption guidance describes the practical challenge in similar terms: firms need to integrate AI into workflows, systems, and products while establishing clear guardrails, vendor expectations, and data controls.",
+          "An independent report for the UK Government by the AI Champion for the digital and technologies sector, updated in November 2026, describes a similar gap. It says firms want to integrate AI across workflows, systems and products, and recommends clearer guidance on governance, guardrails and responsible use.",
         ],
       },
       {
@@ -199,7 +198,7 @@ export const aiEnablementInsights: Insight[] = [
       {
         heading: "When an interim enablement model fits",
         paragraphs: [
-          "An interim model fits when leadership needs one accountable lead but the work spans strategy, product, automation, data, governance, and adoption. The options are compared in [fractional AI officer vs interim head of AI](/insights/fractional-ai-officer-vs-interim-head-of-ai), and SmartCore offers both as [fractional AI leadership](/#ai-leadership). A coordinated team can provide those capabilities for the cost envelope of a senior hire while keeping one commercial and delivery owner.",
+          "An interim model fits when leadership needs one accountable lead but the work spans strategy, product, automation, data, governance, and adoption. The options are compared in [fractional AI officer vs interim head of AI](/insights/fractional-ai-officer-vs-interim-head-of-ai), and SmartCore offers both as [fractional AI leadership](/#ai-leadership). A coordinated team can cover those capabilities while the client still deals with one accountable owner.",
           "It is a poor fit when the real requirement is frontier-model research, a permanent platform engineering function, or an undefined request to 'do AI'. In those cases, a specialist hire or a narrower technical supplier is more honest.",
         ],
       },
@@ -250,9 +249,8 @@ export const aiEnablementInsights: Insight[] = [
     seoDescription:
       "Use this practical AI readiness assessment to score strategy, use cases, workflows, data, risk, skills, adoption, and ownership before investing in AI pilots.",
     category: "Guide",
-    readingTime: "11 min read",
     publishedAt: "2026-08-19",
-    updatedAt: "2026-08-19",
+    updatedAt: "2026-12-23",
     targetQuery: "AI readiness assessment",
     searchIntent: "Commercial Investigation",
     reviewer,
@@ -354,7 +352,7 @@ export const aiEnablementInsights: Insight[] = [
           "Risk tiers and minimum controls for the first candidates.",
           "A 90-day roadmap with owners, dependencies, decision points, and stop conditions.",
           "One pilot brief containing baseline, target metric, sample, workflow, review process, and handover owner.",
-          "Capability gaps to hire, train, borrow, or source through a partner.",
+          "Capability gaps to hire, train, borrow, or source through a partner such as an [AI automation agency](/insights/ai-automation-agency-vs-consultant).",
         ],
       },
       {
@@ -410,7 +408,6 @@ export const aiEnablementInsights: Insight[] = [
     seoDescription:
       "Build a practical AI governance framework: risk tiers, human oversight, AI agent controls, ICO automated decision rules and the current EU AI Act dates.",
     category: "Guide",
-    readingTime: "12 min read",
     publishedAt: "2026-08-19",
     updatedAt: "2026-12-17",
     targetQuery: "AI governance framework",
@@ -617,9 +614,8 @@ export const aiEnablementInsights: Insight[] = [
     seoDescription:
       "Compare a fractional AI officer, an interim head of AI, a full-time hire and an AI consultancy by mandate, accountability, delivery capacity and handover.",
     category: "Guide",
-    readingTime: "10 min read",
     publishedAt: "2026-08-19",
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-23",
     targetQuery: "fractional AI officer vs interim head of AI",
     searchIntent: "Commercial Investigation",
     reviewer,
@@ -671,10 +667,10 @@ export const aiEnablementInsights: Insight[] = [
         },
       },
       {
-        heading: "What current market signals show",
+        heading: "When the role is needed: what adoption data shows",
         paragraphs: [
-          "The UK market for contract and interim AI leadership is real but still specialised. IT Jobs Watch publishes live UK vacancy and rate data for Head of AI contract roles, and the Institute of Interim Management publishes an annual survey of the interim market. Check both for current benchmarks before you set a budget.",
-          "Market benchmarks are signals, not a guaranteed figure for a particular person. Sector knowledge, executive credibility, delivery evidence, onsite requirements, IR35 status and the ability to own outcomes all affect the commercial terms. For companies that are not ready for a full appointment, a fixed-scope [AI Opportunity Sprint](/#ai-leadership) or a [12-month AI transformation roadmap](/insights/ai-transformation-roadmap) with fractional ownership is often the lower-risk start.",
+          "In the UK Government's 2025 survey, 16 per cent of businesses with five or more employees used AI. The share was 23 per cent for mid-sized businesses and 36 per cent for large ones. The most common reasons not to adopt it were no identified need and limited AI skills. Both are leadership gaps before they are technology gaps, which is why a part-time leader is often enough to start.",
+          "If you do need a contract or interim hire, IT Jobs Watch publishes live UK data for Head of AI contract roles, and the Institute of Interim Management runs a survey of the interim market. In the UK, settle IR35 status before you agree terms. For companies that are not ready for a full appointment, a fixed-scope [AI Opportunity Sprint](/#ai-leadership) or a [12-month AI transformation roadmap](/insights/ai-transformation-roadmap) with fractional ownership is often the lower-risk start.",
         ],
       },
       {
@@ -754,15 +750,16 @@ export const aiEnablementInsights: Insight[] = [
     seoDescription:
       "Automate customer service beyond the chatbot: ticket triage, agent assist, risk-based QA, knowledge gaps and feedback analysis, all with human review built in.",
     category: "Guide",
-    readingTime: "14 min read",
     publishedAt: "2026-08-19",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-23",
     targetQuery: "customer service automation",
     searchIntent: "Commercial Investigation",
     reviewer,
     editorialNote:
       "Written by SmartCore Technologies as a guide for support and CX leaders. No client data is used.",
     keywords: [
+      "AI for customer service",
+      "AI customer service",
       "customer service automation",
       "automated customer service",
       "customer support automation",
@@ -801,7 +798,7 @@ export const aiEnablementInsights: Insight[] = [
         heading: "Why customer service is a strong first workflow",
         paragraphs: [
           "Customer support produces repeated, text-rich work with visible queues, service levels, rework, and escalation. That makes it easier to build a baseline and test whether AI improves an operational outcome.",
-          "In an NBER field study involving 5,179 customer-support agents, access to a generative AI assistant increased productivity, measured as issues resolved per hour, by about 14 per cent on average, with larger gains among less experienced workers. This is evidence for agent assistance in a specific environment, not a universal promise for every contact centre.",
+          "In a large field study published in the Quarterly Journal of Economics in 2025, customer-support agents with a generative AI assistant were about 15 per cent more productive on average, with larger gains among less experienced workers and little effect for the most skilled. This is evidence for agent assistance in a specific environment, not a universal promise for every contact centre.",
           "McKinsey's 2026 global survey puts service operations among the three functions where respondents most often report cost reductions from AI. The same survey found that only 37 per cent of respondents see any effect on company profit, so a gain in one queue still has to be measured and carried through.",
         ],
       },

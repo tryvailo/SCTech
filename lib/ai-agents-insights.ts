@@ -54,7 +54,6 @@ export const aiAgentsInsights: Insight[] = [
     seoDescription:
       "What AI agents for business can do, how they differ from AI workflows, a five-question test for choosing between them, and the controls to set before launch.",
     category: "Guide",
-    readingTime: "10 min read",
     publishedAt: "2026-12-17",
     updatedAt: "2026-12-17",
     targetQuery: "AI agents for business",
@@ -254,7 +253,6 @@ export const aiAgentsInsights: Insight[] = [
     seoDescription:
       "What shadow AI is, why employees use unapproved AI tools, the risks that matter most, and a 30-day plan to find it and offer a safe alternative.",
     category: "Guide",
-    readingTime: "9 min read",
     publishedAt: "2026-12-17",
     updatedAt: "2026-12-17",
     targetQuery: "shadow AI",
