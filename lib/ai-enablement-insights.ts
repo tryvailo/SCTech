@@ -826,7 +826,7 @@ export const aiEnablementInsights: Insight[] = [
           "Ticket triage: classify intent, product, language, urgency, vulnerability, and escalation risk.",
           "Agent assistance: summarise history, retrieve approved knowledge, and prepare evidence-linked drafts.",
           "Quality assurance: score more interactions against a defined rubric and route uncertain cases to reviewers.",
-          "Knowledge-gap detection: identify repeated questions that produce low-confidence or inconsistent answers.",
+          "Knowledge-gap detection: identify repeated questions that produce low-confidence or inconsistent answers, and use them to improve your [AI knowledge base](/insights/ai-knowledge-base).",
           "Escalation intelligence: detect complaint, churn, regulatory, safeguarding, or reputational signals earlier.",
           "Voice of Customer: combine support conversations with reviews, surveys, and public feedback into traceable themes.",
         ],

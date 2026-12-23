@@ -50,7 +50,7 @@ export const insightTopics: InsightTopic[] = [
       "ticket triage automation",
       "support quality assurance automation",
     ],
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-23",
     category: "Topic Hub",
     primaryCta: "Assess one support workflow",
     intro: [
@@ -69,6 +69,7 @@ export const insightTopics: InsightTopic[] = [
     ],
     articleSlugs: [
       "customer-service-automation-with-ai",
+      "ai-knowledge-base",
       "review-intelligence-automation",
     ],
     supportingSlugs: [
@@ -107,7 +108,7 @@ export const insightTopics: InsightTopic[] = [
       "Compare document processing automation, invoice extraction, validation workflows, review queues, and production controls for operations teams.",
     eyebrow: "Topic hub",
     targetQuery: "document processing automation",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-23",
     category: "Topic Hub",
     primaryCta: "Assess one document workflow",
     intro: [
@@ -126,6 +127,7 @@ export const insightTopics: InsightTopic[] = [
     ],
     articleSlugs: [
       "invoice-processing-automation",
+      "3-way-matching",
       "document-processing-data-extraction-automation",
     ],
     supportingSlugs: [
@@ -163,7 +165,7 @@ export const insightTopics: InsightTopic[] = [
       "Explore product data enrichment, PIM cleanup, catalogue image QA, attribute validation, and review workflows for ecommerce teams.",
     eyebrow: "Topic hub",
     targetQuery: "product data automation",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-23",
     category: "Topic Hub",
     primaryCta: "Assess one product data workflow",
     intro: [
@@ -182,6 +184,7 @@ export const insightTopics: InsightTopic[] = [
     ],
     articleSlugs: [
       "ai-in-ecommerce",
+      "agentic-commerce",
       "product-data-cleanup-automation",
       "image-qa-compliance-automation",
     ],
