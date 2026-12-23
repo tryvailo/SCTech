@@ -21,7 +21,9 @@ export const metadata: Metadata = {
     "AI transformation",
     "AI transformation roadmap",
     "AI adoption framework",
-    "AI use case prioritization",
+    "AI use cases",
+    "AI automation examples",
+    "custom AI solutions",
     "AI enablement",
     "AI readiness assessment",
     "AI governance framework",
@@ -29,11 +31,12 @@ export const metadata: Metadata = {
     "AI automation services",
     "workflow automation tools",
     "workflow automation services",
-    "AI automation consulting",
+    "AI automation agency",
+    "AI consultant",
     "operational workflow automation",
     "product data automation",
     "review intelligence automation",
-    "content fact checking automation",
+    "AI fact checking",
     "AI reporting automation",
   ],
   alternates: {
@@ -75,7 +78,7 @@ const representativeOutcomes = [
   {
     value: "Up to 96%",
     label: "lower image-production overhead",
-    detail: "per-item visual workflow optimisation without exposing commercial terms",
+    detail: "time and effort per item in a prior visual workflow",
   },
 ]
 
@@ -105,7 +108,7 @@ const readerPaths = [
     slugs: [
       "fractional-chief-ai-officer",
       "fractional-ai-officer-vs-interim-head-of-ai",
-      "ai-workflow-automation-services",
+      "ai-automation-agency-vs-consultant",
       "ai-automation-consulting-tool-or-custom-workflow",
     ],
   },

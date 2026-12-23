@@ -38,7 +38,6 @@ export const aiKnowledgeBaseInsights: Insight[] = [
     seoDescription:
       "What is an AI knowledge base? How it finds answers in your documents, how to prepare content, control access, test accuracy and launch one in six weeks.",
     category: "Guide",
-    readingTime: "7 min read",
     publishedAt: "2026-12-23",
     updatedAt: "2026-12-23",
     targetQuery: "AI knowledge base",

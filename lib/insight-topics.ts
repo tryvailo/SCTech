@@ -277,15 +277,15 @@ export const insightTopics: InsightTopic[] = [
     description:
       "Guides, examples, buying questions, and implementation controls for teams evaluating AI workflow automation.",
     seoDescription:
-      "AI workflow automation guides for operations teams: definitions, examples, support and reporting automation, tools, services, checklists and review controls.",
+      "AI workflow automation guides for operations teams: 12 examples, tools compared, agents vs workflows, build vs buy, and how to choose an agency or consultant.",
     eyebrow: "Topic hub",
     targetQuery: "AI workflow automation guides",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-23",
     category: "Topic Hub",
     primaryCta: "Assess one workflow",
     intro: [
       "[AI workflow automation](/insights/what-is-ai-workflow-automation) is strongest when a team starts with one recurring operational loop, such as support triage, document intake, product data or a weekly report, and measures it against a baseline.",
-      "To see how SmartCore delivers this work, read about our [AI workflow automation services](/ai-workflow-automation). Use this hub to compare AI automation services, workflow automation tools, consultants, custom workflows, review controls, and first-pilot criteria before choosing a build path.",
+      "To see how SmartCore delivers this work, read about our [AI workflow automation services](/ai-workflow-automation). Use these guides to see examples, compare tools, choose between an agency, a consultant and your own team, and decide what to test first.",
     ],
     fit: [
       "Operations teams with repeated document, data, reporting, feedback, or monitoring work.",
@@ -306,7 +306,6 @@ export const insightTopics: InsightTopic[] = [
       "ai-workflow-automation-tools",
       "zapier-make-n8n-vs-custom-ai-automation",
       "ai-automation-consulting-tool-or-custom-workflow",
-      "ai-workflow-automation-services",
       "ai-automation-agency-vs-consultant",
       "ai-automation-consultant-us-uk-operations-teams",
     ],
@@ -337,7 +336,7 @@ export const insightTopics: InsightTopic[] = [
       },
       {
         label: "Compare build paths",
-        detail: "Separate tool fit, consulting fit, custom workflow fit, and internal ownership.",
+        detail: "Decide between a ready-made tool, a custom AI solution and a mix of both.",
         href: "/insights/ai-automation-consulting-tool-or-custom-workflow",
       },
       {

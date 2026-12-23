@@ -34,7 +34,6 @@ export const aiLeadershipInsights: Insight[] = [
     seoDescription:
       "What a fractional Chief AI Officer does in the first six months: mandate, diagnosis, portfolio, quick wins, pilots signed off by finance, and a clean handover.",
     category: "Operating Model",
-    readingTime: "13 min read",
     publishedAt: "2026-11-28",
     updatedAt: "2026-11-28",
     targetQuery: "fractional chief AI officer",

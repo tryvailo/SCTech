@@ -1,5 +1,5 @@
 import Link from "next/link"
-import type { Insight } from "@/lib/insights"
+import { getReadingTime, type Insight } from "@/lib/insights"
 
 interface GuideListProps {
   guides: readonly Insight[]
@@ -14,7 +14,7 @@ export function GuideList({ guides, detailed = false }: GuideListProps) {
           <Link href={`/insights/${guide.slug}`}>
             <span>{guide.title}</span>
             {detailed && <small>{guide.seoDescription}</small>}
-            {detailed && <small className="guide-time">{guide.readingTime}</small>}
+            {detailed && <small className="guide-time">{getReadingTime(guide)}</small>}
           </Link>
         </li>
       ))}

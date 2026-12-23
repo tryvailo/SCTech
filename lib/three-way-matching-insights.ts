@@ -34,7 +34,6 @@ export const threeWayMatchingInsights: Insight[] = [
     seoDescription:
       "What is 3-way matching? See how to compare a purchase order, receipt and invoice, with an example, tolerance rules, common mismatches and how to automate it.",
     category: "Guide",
-    readingTime: "7 min read",
     publishedAt: "2026-12-23",
     updatedAt: "2026-12-23",
     targetQuery: "3 way matching",

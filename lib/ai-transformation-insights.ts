@@ -1,6 +1,10 @@
 import type { Insight, InsightReviewer } from "@/lib/insights"
 
 const sources = {
+  mitCisrMaturityUpdate: {
+    title: "MIT CISR: Grow Enterprise AI Maturity for Bottom-Line Impact (2025)",
+    url: "https://cisr.mit.edu/publication/2025_0801_EnterpriseAIMaturityUpdate_WoernerSebastianWeillKaganer",
+  },
   mitCisrMaturity: {
     title: "MIT CISR: Building Enterprise AI Maturity (Weill, Woerner and Sebastian, 2024)",
     url: "https://cisr.mit.edu/publication/2024_1201_EnterpriseAIMaturityModel_WeillWoernerSebastian",
@@ -18,12 +22,12 @@ const sources = {
     url: "https://www.nist.gov/itl/ai-risk-management-framework",
   },
   owaspLlm: {
-    title: "OWASP: Top 10 for Large Language Model Applications",
-    url: "https://genai.owasp.org/llm-top-10/",
+    title: "OWASP: GenAI LLM Top 10 2026",
+    url: "https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/",
   },
   nberSupport: {
-    title: "NBER: Generative AI at Work",
-    url: "https://www.nber.org/papers/w31161",
+    title: "Quarterly Journal of Economics: Generative AI at Work (2025)",
+    url: "https://doi.org/10.1093/qje/qjae044",
   },
   mckinseyStateAi: {
     title: "McKinsey: The State of AI in 2026, Global Survey",
@@ -50,7 +54,6 @@ export const aiTransformationInsights: Insight[] = [
     seoDescription:
       "Plan an AI transformation in 12 months: two delivery tracks, a 90-day start with one measured workflow, the AI operating model, metrics and traps to avoid.",
     category: "Operating Model",
-    readingTime: "14 min read",
     publishedAt: "2026-11-28",
     updatedAt: "2026-12-17",
     targetQuery: "AI transformation roadmap",
@@ -265,7 +268,7 @@ export const aiTransformationInsights: Insight[] = [
       {
         question: "Can our own team run the roadmap without outside help?",
         answer:
-          "Yes, if someone has the time and authority to own it. Outside help is most useful at the start, to run the first audit and pilot quickly and leave behind the playbooks, guardrails and measurement the internal team will use.",
+          "Yes, if someone has the time and authority to own it. Outside help, such as an [AI consultant](/insights/ai-automation-consultant-us-uk-operations-teams), is most useful at the start, to run the first audit and pilot quickly and leave behind the playbooks, guardrails and measurement the internal team will use.",
       },
     ],
     sources: [sources.mckinseyStateAi, sources.fortuneMitNanda, sources.mitCisrMaturity, sources.tocInstitute],
@@ -285,9 +288,8 @@ export const aiTransformationInsights: Insight[] = [
     seoDescription:
       "Use a five-stage AI adoption framework and maturity model to move teams from experiments to redesigned workflows, with capability tiers, rituals and metrics.",
     category: "Guide",
-    readingTime: "12 min read",
     publishedAt: "2026-11-28",
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-23",
     targetQuery: "AI adoption framework",
     searchIntent: "Informational",
     keywords: [
@@ -331,7 +333,7 @@ export const aiTransformationInsights: Insight[] = [
         heading: "What an AI adoption framework is for",
         paragraphs: [
           "An AI adoption framework gives leaders a shared picture of where teams are today, what the next step looks like and what support each step needs. Without one, adoption tends to split in two: a few power users get far ahead using unapproved tools, while most people try AI once, get a poor answer and stop.",
-          "External maturity models point in the same direction. MIT CISR's Enterprise AI Maturity model, based on a 2022 survey of 721 companies, describes four stages from experimentation to enterprise-wide use; in that survey, financial performance improved at each stage. Carnegie Mellon's Software Engineering Institute has published an overview of a preliminary AI adoption maturity model with five levels across several capability dimensions. The framework below is narrower and more operational, and it assumes the basics from an [AI readiness assessment](/insights/ai-readiness-assessment) are in place: it describes adoption at the level of teams and workflows, which is where mid-sized companies can act.",
+          "External maturity models point in the same direction. MIT CISR's Enterprise AI Maturity model, based on a 2022 survey of 721 companies, describes four stages from experimentation to enterprise-wide use; in that survey, financial performance improved at each stage. MIT CISR's 2025 update, based on a smaller survey, found that companies are moving up the stages. The largest financial gain came from the step between running pilots and building AI into the way people work, which is roughly the move from stage three to stage four in the model below. Carnegie Mellon's Software Engineering Institute has published an overview of a preliminary AI adoption maturity model with five levels across several capability dimensions. The framework below is narrower and more operational, and it assumes the basics from an [AI readiness assessment](/insights/ai-readiness-assessment) are in place: it describes adoption at the level of teams and workflows, which is where mid-sized companies can act.",
         ],
       },
       {
@@ -353,7 +355,7 @@ export const aiTransformationInsights: Insight[] = [
       {
         heading: "Capability tiers: not everyone needs the same training",
         paragraphs: [
-          "One of the most common adoption mistakes is giving everyone the same course. Beginners are overwhelmed and advanced users learn nothing. Depth matters too: in an NBER field study of customer-support agents, a generative AI assistant helped less experienced workers most, which argues for investing in the foundational and self-serve tiers early. Four tiers cover most organisations.",
+          "One of the most common adoption mistakes is giving everyone the same course. Beginners are overwhelmed and advanced users learn nothing. Depth matters too: in a large field study of customer-support agents, a generative AI assistant helped less experienced workers most, which argues for investing in the foundational and self-serve tiers early. Four tiers cover most organisations.",
         ],
         table: {
           columns: ["Tier", "Who", "What they can do"],
@@ -453,6 +455,7 @@ export const aiTransformationInsights: Insight[] = [
       },
     ],
     sources: [
+      sources.mitCisrMaturityUpdate,
       sources.mitCisrMaturity,
       sources.seiMaturity,
       sources.nberSupport,
@@ -466,19 +469,20 @@ export const aiTransformationInsights: Insight[] = [
   },
   {
     slug: "ai-use-case-prioritization",
-    title: "How to Prioritise AI Use Cases: Five Questions Before You Build",
-    seoTitle: "AI Use Case Prioritization Framework",
+    title: "AI Use Cases: How To Find, Score and Prioritise Them",
+    seoTitle: "AI Use Cases: How To Find and Prioritise Them",
     description:
       "A practical method to find, score and pressure-test AI use cases before building anything, including when an AI agent is the wrong answer.",
     seoDescription:
-      "Find, score and pressure-test AI use cases before you build. A practical prioritization framework with scoring criteria, five questions and a worked example.",
+      "Find, score and prioritise AI use cases for your business: common examples by team, scoring criteria, five questions to test an idea and a worked example.",
     category: "Guide",
-    readingTime: "11 min read",
     publishedAt: "2026-11-28",
-    updatedAt: "2026-11-28",
-    targetQuery: "AI use case prioritization",
+    updatedAt: "2026-12-23",
+    targetQuery: "AI use cases",
     searchIntent: "Implementation",
     keywords: [
+      "AI use cases",
+      "AI use cases in business",
       "AI use case prioritization",
       "AI use case prioritisation",
       "how to identify AI use cases",
@@ -510,6 +514,22 @@ export const aiTransformationInsights: Insight[] = [
       "Test the riskiest assumption first, often whether low-risk cases can be identified reliably.",
     ],
     sections: [
+      {
+        heading: "Common AI use cases by team",
+        paragraphs: [
+          "Use this list to start the conversation, not to finish it. The best use case for your company is the one that removes work your own teams complain about.",
+        ],
+        table: {
+          columns: ["Team", "Common use cases", "Read more"],
+          rows: [
+            ["Customer support", "Ticket triage, reply drafts, quality checks", "[Customer service automation](/insights/customer-service-automation-with-ai)"],
+            ["Finance and back office", "Invoice intake, order entry, supplier documents", "[Invoice processing](/insights/invoice-processing-automation)"],
+            ["E-commerce and product", "Missing attributes, image checks, return reasons", "[AI in e-commerce](/insights/ai-in-ecommerce)"],
+            ["Operations leaders", "Weekly reports, exception summaries", "[Reporting automation](/insights/reporting-coordination-automation)"],
+            ["Marketing and content", "Fact-checking drafts, competitor briefs", "[AI fact-checking](/insights/content-fact-checking-automation)"],
+          ],
+        },
+      },
       {
         heading: "Why AI use cases fail before anyone builds them",
         paragraphs: [
@@ -571,7 +591,7 @@ export const aiTransformationInsights: Insight[] = [
           "Function: the need is for more customer requests to be resolved correctly without waiting for a human agent. An autonomous agent is one possible design, not the requirement.",
           "Contradiction: more AI autonomy brings faster resolution and lower cost, but also less predictable behaviour, wrong actions and compliance risk. The useful statement is that the system must be autonomous enough to resolve requests and controlled enough not to make unsafe decisions.",
           "Resources: the support operation already has a knowledge base, helpdesk history in a tool such as Zendesk, customer records, business rules, permissions, escalation paths and experienced agents. All of these can be part of the solution.",
-          "Separate: autonomy and control do not have to apply equally to every request. Low-risk requests can be answered automatically, as in most [customer service automation](/insights/customer-service-automation-with-ai) that works. Medium-risk requests can have AI propose an answer that deterministic rules check. High-risk requests can have AI gather context and prepare a recommendation while a person decides. OWASP lists excessive agency among the top risks for LLM applications, so at this point it is fair to ask whether one autonomous agent is needed at all, or whether retrieval, an LLM, rules, existing workflows and human escalation do the job better.",
+          "Separate: autonomy and control do not have to apply equally to every request. Low-risk requests can be answered automatically, as in most [customer service automation](/insights/customer-service-automation-with-ai) that works. Medium-risk requests can have AI propose an answer that deterministic rules check. High-risk requests can have AI gather context and prepare a recommendation while a person decides. OWASP moved excessive agency from sixth to third place in its 2026 list of risks for LLM applications, so at this point it is fair to ask whether one autonomous agent is needed at all, or whether retrieval, an LLM, rules, existing workflows and human escalation do the job better.",
           "Complexity check: the redesign introduces request classification, routing, evaluation, policy rules and monitoring. That is real work, but it is easier to test and reverse than an unrestricted agent. It also tells you what to test first.",
         ],
       },

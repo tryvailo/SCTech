@@ -62,7 +62,6 @@ export const agenticCommerceInsights: Insight[] = [
     seoDescription:
       "What is agentic commerce? A plain guide to the Agentic Commerce Protocol (ACP) and Universal Commerce Protocol (UCP), what works today, and how to prepare.",
     category: "Guide",
-    readingTime: "7 min read",
     publishedAt: "2026-12-23",
     updatedAt: "2026-12-23",
     targetQuery: "what is agentic commerce",
