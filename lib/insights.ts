@@ -4,6 +4,9 @@ import { aiTransformationInsights } from "@/lib/ai-transformation-insights"
 import { aiLeadershipInsights } from "@/lib/ai-leadership-insights"
 import { aiAgentsInsights } from "@/lib/ai-agents-insights"
 import { aiOperationsInsights } from "@/lib/ai-operations-insights"
+import { agenticCommerceInsights } from "@/lib/agentic-commerce-insights"
+import { aiKnowledgeBaseInsights } from "@/lib/ai-knowledge-base-insights"
+import { threeWayMatchingInsights } from "@/lib/three-way-matching-insights"
 
 export type InsightCategory =
   | "Guide"
@@ -234,6 +237,9 @@ export const insights: Insight[] = [
   ...aiEnablementInsights,
   ...aiAgentsInsights,
   ...aiOperationsInsights,
+  ...agenticCommerceInsights,
+  ...aiKnowledgeBaseInsights,
+  ...threeWayMatchingInsights,
   {
     slug: "ai-workflow-automation-examples",
     title: "AI Workflow Automation Examples for Operations Teams",
@@ -1682,7 +1688,7 @@ export const insights: Insight[] = [
     category: "Automation Example",
     readingTime: "10 min read",
     publishedAt: "2026-07-26",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-23",
     targetQuery: "invoice processing automation",
     searchIntent: "Commercial Investigation",
     keywords: [
@@ -1807,7 +1813,7 @@ export const insights: Insight[] = [
           "Required-field check: no invoice should proceed with missing critical fields.",
           "Duplicate check: invoice number and supplier should be compared against existing records.",
           "Arithmetic check: line totals, tax, subtotal, and grand total should reconcile.",
-          "Reference check: purchase order, department, project, or approver should be valid where required.",
+          "Reference check: purchase order, department, project, or approver should be valid where required. For goods, compare the order, receipt and invoice with [3-way matching](/insights/3-way-matching).",
           "Confidence check: uncertain extracted fields should route to human review.",
         ],
       },
