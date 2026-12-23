@@ -68,7 +68,7 @@ export const aiOperationsInsights: Insight[] = [
     category: "Guide",
     readingTime: "10 min read",
     publishedAt: "2026-12-17",
-    updatedAt: "2026-12-17",
+    updatedAt: "2026-12-23",
     targetQuery: "AI in ecommerce",
     searchIntent: "Commercial Investigation",
     reviewer,
@@ -82,7 +82,6 @@ export const aiOperationsInsights: Insight[] = [
       "ecommerce workflow automation",
       "AI use cases in ecommerce",
       "AI in ecommerce examples",
-      "agentic commerce",
       "generative AI in ecommerce",
     ],
     summary:
@@ -168,7 +167,7 @@ export const aiOperationsInsights: Insight[] = [
         heading: "Agentic commerce: product data that AI assistants can read",
         paragraphs: [
           "Agentic commerce means that an AI assistant finds, compares and sometimes buys a product for the customer. ChatGPT and Google both accept product feeds for this. Shopify reports that orders referred by AI tools grew nearly 13 times in the year to the first quarter of 2026. That figure shows growth, and it does not tell you the share of total sales, so treat this as preparation.",
-          "The good news is that the preparation is ordinary product data work, and it also helps your own search, filters and adverts.",
+          "The good news is that the preparation is ordinary product data work, and it also helps your own search, filters and adverts. Our guide to [agentic commerce](/insights/agentic-commerce) explains the ACP and UCP standards and what works today.",
         ],
         bullets: [
           "Cover the basics. OpenAI's feed asks for nine basic fields: item ID, title, description, link, brand, seller name, image, availability and price. It also needs the target countries and the store country.",
