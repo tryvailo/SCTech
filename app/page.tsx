@@ -19,7 +19,7 @@ const trays: readonly Tray[] = automationAreas.map((area) => ({
 }))
 
 const stages: readonly JobStage[] = [
-  { title: "Workflow audit", timing: "1 to 2 weeks", text: "We pick the process, map the systems, and agree the metric and expected return." },
+  { title: "Workflow audit", timing: "1 to 2 weeks", text: "We find where work really waits, then agree the fix and the metric." },
   { title: "Pilot", timing: "3 to 6 weeks", text: "We build it ourselves on real data, with human review." },
   { title: "Run and improve", timing: "Ongoing", text: "Monthly support and improvements, or a full handover to your team." },
 ]
@@ -44,8 +44,7 @@ export default function HomePage() {
         <div className="hero-copy" data-avoid>
           <h1>Turn repetitive operations into reliable AI workflows.</h1>
           <p className="lead">
-            We find the workflows worth automating, build them into your systems and run them with human review, so your
-            team spends less time on manual work.
+            Some work needs automating. Some needs rethinking. We find out which, then build it with human review.
           </p>
           <div className="actions">
             <Link className="btn" href="/#contact">
@@ -94,7 +93,7 @@ export default function HomePage() {
       <section id="ai-leadership" className="air">
         <div className="head">
           <h2>Need someone to own AI?</h2>
-          <p>We step in as your fractional or interim AI lead and get the first use cases into production.</p>
+          <p>We decide with you what to automate, redesign or skip, then get it live.</p>
         </div>
         <div
           className="days"
