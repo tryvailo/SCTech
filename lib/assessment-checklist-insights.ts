@@ -22,9 +22,9 @@ export const assessmentChecklistInsights: Insight[] = [
     title: "AI Automation Assessment Checklist: Should You Automate This at All?",
     seoTitle: "AI Automation Assessment Checklist for Workflows",
     description:
-      "A checklist for deciding whether to automate a workflow, fix it first or leave it alone, with a 12-point score and two worked examples.",
+      "A checklist and calculator for deciding whether to automate a workflow, fix it first or leave it alone, with a 12-point score and three worked examples.",
     seoDescription:
-      "Use this AI automation assessment checklist to score a workflow from 0 to 12 and decide whether to automate it, fix it first or leave it manual.",
+      "Free AI automation assessment checklist and calculator. Answer six questions, get a score from 0 to 12 and see whether to automate, fix or leave a workflow.",
     category: "Guide",
     publishedAt: "2026-07-23",
     updatedAt: "2026-12-26",
@@ -41,7 +41,7 @@ export const assessmentChecklistInsights: Insight[] = [
       "automation feasibility checklist",
     ],
     summary:
-      "The most useful result of an automation assessment can be 'leave it alone'. Automating a process that nobody owns, or that happens twice a year, creates a second problem on top of the first. This checklist gives you a score from 0 to 12 and one of four answers: automate, fix it first, collect better data, or keep it manual.",
+      "The most useful result of an automation assessment can be 'leave it alone'. Automating a process that nobody owns, or that happens twice a year, creates a second problem on top of the first. The calculator below gives you a score from 0 to 12 and one of four answers: automate, fix it first, collect better data, or keep it manual.",
     answerBox: {
       heading: "How do you know if a workflow is worth automating?",
       paragraphs: [
@@ -94,26 +94,16 @@ export const assessmentChecklistInsights: Insight[] = [
         },
       },
       {
-        heading: "The checklist: score six questions",
+        heading: "Workflow Fit Score calculator: six questions",
         paragraphs: [
-          "This is the SmartCore Workflow Fit Score. Give 0, 1 or 2 points for each question. Score it together with the person who does the work, because managers often remember the process as it was designed.",
+          "Think of one workflow and choose one answer for each question. Do it together with the person who does the work, because managers often remember the process as it was designed. Your answers stay in your browser.",
         ],
-        table: {
-          columns: ["Question", "0 points", "1 point", "2 points"],
-          rows: [
-            ["How often does it happen?", "A few times a year", "Every month, or unevenly", "Every week or more"],
-            ["Can you get the information it needs?", "It is missing or locked away", "It exists but is messy", "You have real examples ready to use"],
-            ["Is the right answer clear?", "People disagree", "Mostly clear", "Two people would give the same answer"],
-            ["Can someone check the result?", "Errors appear much later", "Some cases can be checked", "Seconds to check, before it is used"],
-            ["What happens when it is wrong?", "Serious harm, hard to undo", "Costly but repairable", "Easy to correct"],
-            ["What is it worth?", "Little would change", "Some benefit, not measured", "Clear cost in time, errors or delay"],
-          ],
-        },
+        tool: "workflow-fit-score",
       },
       {
         heading: "How to read your score",
         paragraphs: [
-          "Add the points. Then look at the lowest answer, because it usually matters more than the total. A zero for 'Is the right answer clear?' or 'What happens when it is wrong?' means stop, even if the other questions score well.",
+          "The calculator adds the points for you. Look at the lowest answer, because it usually matters more than the total. A zero for 'Is the right answer clear?' or 'What happens when it is wrong?' means stop, even if the other questions score well.",
         ],
         table: {
           columns: ["Score", "What it means", "Next step"],

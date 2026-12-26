@@ -331,7 +331,7 @@ export const insightTopics: InsightTopic[] = [
       },
       {
         label: "Score one candidate",
-        detail: "Use the checklist to decide whether a workflow is ready for AI automation.",
+        detail: "Answer six questions in the calculator and get a score from 0 to 12.",
         href: "/insights/how-to-know-if-a-workflow-is-worth-automating",
       },
       {

@@ -3,6 +3,7 @@ import { InlineText } from "@/components/inline-text"
 import { ArticleTable } from "@/components/insights/article-table"
 import { GuideList } from "@/components/insights/guide-list"
 import { HeadingText } from "@/components/insights/heading-text"
+import { WorkflowFitCalculator } from "@/components/insights/workflow-fit-calculator"
 import { ClosingCall } from "@/components/site/closing-call"
 import { FaqList } from "@/components/site/faq-list"
 import { JsonLd } from "@/components/site/json-ld"
@@ -200,6 +201,7 @@ function ArticleSection({ section }: { section: InsightSection }) {
           ))}
         </ul>
       )}
+      {section.tool === "workflow-fit-score" && <WorkflowFitCalculator />}
       {section.table && <ArticleTable heading={section.heading} table={section.table} />}
     </section>
   )
