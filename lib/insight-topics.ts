@@ -196,7 +196,7 @@ export const insightTopics: InsightTopic[] = [
     nextSteps: [
       {
         label: "Start with enrichment",
-        detail: "Map missing, stale, duplicate, inconsistent, and source-backed fields.",
+        detail: "Fill gaps in product records, with a source for every value.",
         href: "/insights/product-data-cleanup-automation",
       },
       {

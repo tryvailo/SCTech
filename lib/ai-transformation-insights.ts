@@ -524,7 +524,7 @@ export const aiTransformationInsights: Insight[] = [
           rows: [
             ["Customer support", "Ticket triage, reply drafts, quality checks", "[Customer service automation](/insights/customer-service-automation-with-ai)"],
             ["Finance and back office", "Invoice intake, order entry, supplier documents", "[Invoice processing](/insights/invoice-processing-automation)"],
-            ["E-commerce and product", "Missing attributes, image checks, return reasons", "[AI in e-commerce](/insights/ai-in-ecommerce)"],
+            ["E-commerce and product", "Missing attributes, image checks, return reasons", "[AI in e-commerce](/insights/ai-in-ecommerce) and [agentic commerce](/insights/agentic-commerce)"],
             ["Operations leaders", "Weekly reports, exception summaries", "[Reporting automation](/insights/reporting-coordination-automation)"],
             ["Marketing and content", "Fact-checking drafts, competitor briefs", "[AI fact-checking](/insights/content-fact-checking-automation)"],
           ],
