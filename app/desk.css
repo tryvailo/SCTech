@@ -155,6 +155,22 @@ main > section { position: relative; z-index: 1; padding-inline: var(--gut); }
 .slip [aria-invalid="true"] { border-color: var(--stop) !important; }
 .slip ::placeholder { color: #55636a; opacity: 1; }
 .note { font-weight: 560; }
+
+/* Workflow Fit Score calculator */
+.fit { margin-top: 24px; display: grid; gap: 22px; padding: clamp(18px, 2.4vw, 32px); border-radius: 3px; box-shadow: inset 0 0 0 2px var(--ink); }
+.fit fieldset { min-width: 0; }
+.fit legend { font-weight: 640; margin-bottom: 9px; }
+.fit-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.fit .pick { display: grid; }
+.fit .pick span { display: flex; flex-direction: column; justify-content: space-between; gap: 6px; line-height: 1.3; }
+.fit .pick small { font-size: 0.86rem; color: var(--ink-soft); }
+.fit .pick input:checked + span small { color: inherit; }
+.fit-result { position: relative; background: var(--slip); margin-inline: calc(clamp(18px, 2.4vw, 32px) * -1); padding: clamp(18px, 2.4vw, 28px) clamp(18px, 2.4vw, 32px); }
+.fit-result p + p, .fit-result h3 + p { margin-top: 10px; }
+.fit-score strong { margin-right: 5px; font-size: 2.6rem; font-stretch: 112%; letter-spacing: -0.035em; line-height: 1; }
+.fit-result .stamp { position: absolute; top: 22px; right: 26px; margin: 0; animation: thump 0.34s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.fit-result h3 { margin-top: 12px; }
+.fit .actions { margin-top: 0; }
 .note:empty { display: none; }
 .note[data-bad="true"] { color: var(--stop); }
 
@@ -331,6 +347,9 @@ main > section { position: relative; z-index: 1; padding-inline: var(--gut); }
   .guide-groups { columns: 1; }
 }
 @media (max-width: 640px) {
+  .fit-options { grid-template-columns: 1fr; }
+  .fit .pick span { flex-direction: row; align-items: baseline; gap: 12px; padding-block: 11px; }
+  .fit .pick small { white-space: nowrap; }
   .sheet h1 { font-size: 1.95rem; line-height: 1.02; }
   .sheet h1.long { font-size: 1.65rem; }
   .prose h2, .sheet-columns h2 { font-size: 1.42rem; }

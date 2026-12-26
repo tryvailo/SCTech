@@ -37,6 +37,8 @@ export interface InsightSection {
     columns: string[]
     rows: string[][]
   }
+  /** Interactive tool shown after the text of the section. */
+  tool?: "workflow-fit-score"
 }
 
 export interface InsightOutcome {
