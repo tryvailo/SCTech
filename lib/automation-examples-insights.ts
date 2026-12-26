@@ -105,7 +105,7 @@ export const automationExamplesInsights: Insight[] = [
           columns: ["Example", "What AI does", "What a person checks", "What to measure"],
           rows: [
             ["1. Ticket triage", "Reads the message and labels topic, urgency and language", "Uncertain labels, complaints, legal topics", "Time to first response, wrong routing"],
-            ["2. Reply drafting", "Finds the approved article and drafts an answer", "Every reply before it is sent", "Handling time, share of drafts sent with small edits"],
+            ["2. Reply drafting", "Finds the approved article in an [AI knowledge base](/insights/ai-knowledge-base) and drafts an answer", "Every reply before it is sent", "Handling time, share of drafts sent with small edits"],
             ["3. Feedback analysis", "Groups comments by cause and keeps the quotes", "The categories and any surprising finding", "Share of feedback read, fixes made"],
           ],
         },
@@ -119,7 +119,7 @@ export const automationExamplesInsights: Insight[] = [
         table: {
           columns: ["Example", "What AI does", "What a person checks", "What to measure"],
           rows: [
-            ["4. Invoice intake", "Reads supplier, lines, tax and totals", "Mismatches with the order, new suppliers, bank details", "Share of invoices passed without retyping"],
+            ["4. Invoice intake", "Reads supplier, lines, tax and totals", "Mismatches found by [3-way matching](/insights/3-way-matching), new suppliers, bank details", "Share of invoices passed without retyping"],
             ["5. Order entry from email", "Turns free text into order lines and matches product codes", "Unknown products, unusual quantities", "Time from email to confirmed order"],
             ["6. Supplier onboarding", "Extracts company details and expiry dates, lists what is missing", "Certificates and risk decisions", "Time to a complete file"],
           ],
